@@ -11,21 +11,21 @@ const TOOLS = [
   {id:'img-convert',  group:'image',  icon:'🔄', name:'图片格式转换', desc:'JPG/PNG/WebP/BMP 格式互转'},
   {id:'img-resize',   group:'image',  icon:'📐', name:'图片缩放',     desc:'按比例或指定尺寸缩放图片'},
   {id:'img-exif',     group:'image',  icon:'🔒', name:'去除 EXIF',    desc:'一键清除图片元数据与隐私信息'},
-  // PDF
-  {id:'pdf-merge',    group:'pdf',    icon:'📎', name:'PDF 合并',     desc:'多个 PDF 按顺序合并为一个'},
-  {id:'pdf-split',    group:'pdf',    icon:'✂️', name:'PDF 拆分',     desc:'按页码拆分或提取指定页'},
-  {id:'img-to-pdf',   group:'pdf',    icon:'🖼️', name:'图片转 PDF',   desc:'多张图片合成一个 PDF 文件'},
   // 程序员工具
   {id:'dev-json',     group:'dev',    icon:'🧩', name:'JSON 格式化',  desc:'格式化、压缩、校验 JSON'},
   {id:'dev-base64',   group:'dev',    icon:'🔤', name:'Base64 编解码',desc:'文本与 Base64 相互转换，支持 UTF-8'},
   {id:'dev-hash',     group:'dev',    icon:'#️⃣', name:'哈希计算',     desc:'SHA-1/256/384/512 文本哈希'},
   {id:'dev-qrcode',   group:'dev',    icon:'🔳', name:'二维码生成',   desc:'生成二维码，可导出 PNG/SVG'},
   {id:'dev-uuid',     group:'dev',    icon:'🎲', name:'UUID 生成',    desc:'批量生成 UUID v4'},
+  // PDF（保留入口，暂未开放，置于最下方）
+  {id:'pdf-merge',    group:'pdf',    icon:'📎', name:'PDF 合并',     desc:'多个 PDF 按顺序合并为一个'},
+  {id:'pdf-split',    group:'pdf',    icon:'✂️', name:'PDF 拆分',     desc:'按页码拆分或提取指定页'},
+  {id:'img-to-pdf',   group:'pdf',    icon:'🖼️', name:'图片转 PDF',   desc:'多张图片合成一个 PDF 文件'},
 ];
 const GROUPS = [
   {id:'image', name:'图片工具', desc:'全部在浏览器本地处理'},
-  {id:'pdf',   name:'PDF 工具', desc:'基于 pdf-lib 本地生成'},
   {id:'dev',   name:'程序员工具', desc:'零后端，数据不出浏览器'},
+  {id:'pdf',   name:'PDF 工具', desc:'基于 pdf-lib 本地生成'},
 ];
 const byId = id => TOOLS.find(t=>t.id===id);
 /* 保留入口但暂不放开的功能 */
