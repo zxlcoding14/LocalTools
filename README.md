@@ -1,0 +1,53 @@
+# LocalTools · 纯本地工具站
+
+一组**完全在浏览器本地运行**的实用工具：文件不上传、不等待、无水印、免注册。纯静态、零构建，可直接部署到 Cloudflare Pages 或任意静态服务器。断网也能用（首次加载后）。
+
+## 工具清单
+
+| 分类 | 工具 |
+|---|---|
+| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF |
+| PDF | PDF 合并、PDF 拆分、图片转 PDF |
+| 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成 |
+
+## 本地运行
+
+```bash
+python -m http.server 8899
+# 浏览器打开 http://127.0.0.1:8899
+```
+
+> 直接双击 `index.html` 也可打开；但部分浏览器对 `file://` 下的 Worker/Canvas 有限制，建议用本地服务器。
+
+## 部署到 Cloudflare Pages
+
+- **Build command**：留空
+- **Build output directory**：`.`（站点文件在根目录）
+- 连接 Git 仓库或把整个目录拖上去均可
+- `_headers` 会被 Cloudflare 自动识别（安全响应头 + CSP）
+
+## 目录结构
+
+```
+LocalTools/
+├── index.html              # 单页入口（SPA，hash 路由）
+├── _headers                # Cloudflare 安全响应头
+├── assets/
+│   ├── style.css           # 设计系统
+│   ├── app.js              # 框架：路由、主题、通用能力
+│   ├── tools.js            # 图片工具实现
+│   └── tools2.js           # PDF + 程序员工具实现
+└── vendor/                 # 本地依赖（离线可用）
+    ├── pdf-lib.min.js      # PDF 生成/合并/拆分
+    ├── jszip.min.js        # 批量打包下载
+    ├── qrcode.js           # 二维码生成
+    └── qrcode_utf8.js      # 二维码 UTF-8（中文）支持
+```
+
+## 隐私说明
+
+所有文件处理都通过浏览器 API（Canvas、Web Crypto、FileReader）和本地 WASM/JS 库完成，**不会发送到任何服务器**。唯一的外部请求发生在首次加载页面时读取本地静态资源；运行期间无上传行为。
+
+## 依赖许可
+
+pdf-lib (MIT)、JSZip (MIT)、qrcode-generator (MIT)。详见各库许可证。

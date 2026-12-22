@@ -1,0 +1,185 @@
+/* LocalTools · 纯本地工具站 主逻辑
+ * 所有文件处理均在浏览器内完成，零上传。
+ */
+(function(){
+'use strict';
+
+/* ---------- 工具注册 ---------- */
+const TOOLS = [
+  // 图片
+  {id:'img-compress', group:'image',  icon:'🗜️', name:'图片压缩',     desc:'按质量压缩 JPG/PNG/WebP，实时预览体积'},
+  {id:'img-convert',  group:'image',  icon:'🔄', name:'图片格式转换', desc:'JPG/PNG/WebP/BMP 格式互转'},
+  {id:'img-resize',   group:'image',  icon:'📐', name:'图片缩放',     desc:'按比例或指定尺寸缩放图片'},
+  {id:'img-exif',     group:'image',  icon:'🔒', name:'去除 EXIF',    desc:'一键清除图片元数据与隐私信息'},
+  // PDF
+  {id:'pdf-merge',    group:'pdf',    icon:'📎', name:'PDF 合并',     desc:'多个 PDF 按顺序合并为一个'},
+  {id:'pdf-split',    group:'pdf',    icon:'✂️', name:'PDF 拆分',     desc:'按页码拆分或提取指定页'},
+  {id:'img-to-pdf',   group:'pdf',    icon:'🖼️', name:'图片转 PDF',   desc:'多张图片合成一个 PDF 文件'},
+  // 程序员工具
+  {id:'dev-json',     group:'dev',    icon:'🧩', name:'JSON 格式化',  desc:'格式化、压缩、校验 JSON'},
+  {id:'dev-base64',   group:'dev',    icon:'🔤', name:'Base64 编解码',desc:'文本与 Base64 相互转换，支持 UTF-8'},
+  {id:'dev-hash',     group:'dev',    icon:'#️⃣', name:'哈希计算',     desc:'SHA-1/256/384/512 文本哈希'},
+  {id:'dev-qrcode',   group:'dev',    icon:'🔳', name:'二维码生成',   desc:'生成二维码，可导出 PNG/SVG'},
+  {id:'dev-uuid',     group:'dev',    icon:'🎲', name:'UUID 生成',    desc:'批量生成 UUID v4'},
+];
+const GROUPS = [
+  {id:'image', name:'图片工具', desc:'全部在浏览器本地处理'},
+  {id:'pdf',   name:'PDF 工具', desc:'基于 pdf-lib 本地生成'},
+  {id:'dev',   name:'程序员工具', desc:'零后端，数据不出浏览器'},
+];
+const byId = id => TOOLS.find(t=>t.id===id);
+/* 保留入口但暂不放开的功能 */
+const COMING_SOON = new Set(['pdf-merge','pdf-split','img-to-pdf']);
+
+/* ---------- 主题 ---------- */
+function initTheme(){
+  const saved = localStorage.getItem('lt-theme');
+  const dark = saved ? saved==='dark' : (window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark?'dark':'light');
+}
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('lt-theme',next);
+}
+
+/* ---------- 通用工具 ---------- */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB';}
+let toastTimer;
+function toast(msg){
+  let t=$('#toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function privacyNote(){
+  return `<div class="note privacy"><span class="ic">🔒</span><div><b>本地处理 · 零上传</b><br>所有文件都在你的浏览器内计算，不会发送到任何服务器。关闭页面即清除，可断网使用。</div></div>`;
+}
+function readFileAsArrayBuffer(f){return f.arrayBuffer();}
+function readFileAsDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
+function loadImage(src){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=src;});}
+function download(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function canvasToBlob(canvas,type,quality){
+  return new Promise(res=>canvas.toBlob(b=>res(b),type,quality));
+}
+
+/* 通用拖放+文件选择绑定 */
+function bindDrop(zone,input,onFiles,accept){
+  if(accept) input.accept=accept;
+  zone.addEventListener('click',()=>input.click());
+  input.addEventListener('change',()=>{if(input.files.length)onFiles([...input.files]);input.value='';});
+  ['dragenter','dragover'].forEach(e=>zone.addEventListener(e,ev=>{ev.preventDefault();zone.classList.add('over');}));
+  ['dragleave','drop'].forEach(e=>zone.addEventListener(e,ev=>{ev.preventDefault();zone.classList.remove('over');}));
+  zone.addEventListener('drop',ev=>{
+    const files=[...(ev.dataTransfer?.files||[])];
+    if(files.length)onFiles(files);
+  });
+}
+function dropHTML(title,sub,accept){
+  return `<div class="drop" id="drop"><div class="big">📁</div><div class="t">${title}</div><div class="s">${sub}</div></div>
+          <input type="file" id="file" multiple ${accept?`accept="${accept}"`:''}>`;
+}
+
+/* ---------- 布局 ---------- */
+function shell(){
+  return `<header class="topbar"><div class="wrap">
+    <a class="brand" href="#/" onclick="return LT.go('/')"><span class="logo">🛠</span>LocalTools<small>纯本地工具站</small></a>
+    <span class="spacer"></span>
+    <span class="badge"><span class="dot"></span>零上传 · 离线可用</span>
+    <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">🌙</button>
+  </div></header>
+  <main id="main"></main>
+  <footer class="foot"><div class="wrap"><span>LocalTools · 文件永不离开你的设备</span><span>纯静态 · 可部署 Cloudflare Pages</span></div></footer>
+  <div class="toast" id="toast"></div>`;
+}
+function renderHome(){
+  const groups = GROUPS.map(g=>{
+    const cards = TOOLS.filter(t=>t.group===g.id).map(t=>{
+      const soon = COMING_SOON.has(t.id);
+      return `<button class="card${soon?' soon':''}" onclick="LT.go('/tool/${t.id}')">
+        <span class="ic">${t.icon}</span>
+        <span><h3>${t.name}${soon?' <span class="tag-soon">即将开放</span>':''}</h3><p>${t.desc}</p></span>
+      </button>`;
+    }).join('');
+    return `<section class="group"><div class="group-head"><h2>${g.name}</h2><span class="desc">${g.desc}</span></div><div class="grid">${cards}</div></section>`;
+  }).join('');
+  $('#main').innerHTML = `<div class="wrap">
+    <section class="hero">
+      <h1>文件不出浏览器，<em>工具即刻用</em></h1>
+      <p>图片压缩、PDF 合并拆分、开发工具——全部在本地浏览器完成。不上传、不等待、无水印、免注册。</p>
+      <div class="trust">
+        <span>✅ 文件零上传</span><span>⚡ 即开即用</span><span>🌐 离线可用</span><span>🔓 开源静态</span>
+      </div>
+    </section>
+    ${privacyNote()}
+    ${groups}
+  </div>`;
+}
+function renderTool(id){
+  const t = byId(id);
+  if(!t){renderHome();return;}
+  if(COMING_SOON.has(id)){
+    $('#main').innerHTML = `<div class="tool">
+      <div class="crumb"><a href="#/" onclick="return LT.go('/')">首页</a> / ${t.name}</div>
+      <div class="tool-head"><span class="ic">${t.icon}</span><h1>${t.name}</h1></div>
+      <p class="sub">${t.desc}</p>
+      <div class="soon-page">
+        <div class="soon-ic">🚧</div>
+        <h2>该工具即将开放</h2>
+        <p>「${t.name}」功能正在准备中，目前暂未开放。<br>其他图片与程序员工具均可正常使用。</p>
+        <button class="btn primary" onclick="return LT.go('/')">← 返回工具箱</button>
+      </div>
+    </div>`;
+    return;
+  }
+  $('#main').innerHTML = `<div class="tool">
+    <div class="crumb"><a href="#/" onclick="return LT.go('/')">首页</a> / ${t.name}</div>
+    <div class="tool-head"><span class="ic">${t.icon}</span><h1>${t.name}</h1></div>
+    <p class="sub">${t.desc}</p>
+    ${privacyNote()}
+    <div id="toolBody"></div>
+  </div>`;
+  const fn = TOOL_RENDERERS[id];
+  if(fn) fn($('#toolBody'));
+}
+
+/* ---------- 路由 ---------- */
+function parseHash(){
+  const h = location.hash.replace(/^#/,'') || '/';
+  return h;
+}
+function route(){
+  const p = parseHash();
+  if(p.startsWith('/tool/')) renderTool(p.slice(6));
+  else renderHome();
+  window.scrollTo(0,0);
+}
+function go(path){location.hash=path;return false;}
+
+/* ---------- 工具渲染器（在 tools.js 中填充） ---------- */
+const TOOL_RENDERERS = {};
+
+/* 暴露给 tools.js 注册 */
+window.LT = {
+  TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast, privacyNote,
+  readFileAsArrayBuffer, readFileAsDataURL, loadImage, download, canvasToBlob,
+  bindDrop, dropHTML, go,
+  register(id, fn){ TOOL_RENDERERS[id]=fn; },
+  boot(){
+    document.body.innerHTML = shell();
+    initTheme();
+    $('#themeBtn')?.addEventListener('click',toggleTheme);
+    route();
+    window.addEventListener('hashchange', route);
+    window.LT_READY = true;
+  }
+};
+
+})();
