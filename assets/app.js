@@ -102,7 +102,7 @@ function shell(){
     <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">🌙</button>
   </div></header>
   <main id="main"></main>
-  <footer class="foot"><div class="wrap"><span>LocalTools · 文件永不离开你的设备</span><span>纯静态 · 可部署 Cloudflare Pages</span></div></footer>
+  <footer class="foot"><div class="wrap"><span>LocalTools · 文件永不离开你的设备</span></div></footer>
   <div class="toast" id="toast"></div>`;
 }
 function renderHome(){
