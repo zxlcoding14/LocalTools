@@ -265,7 +265,4 @@ L.register('dev-uuid', root=>{
   $('#copy',root).onclick=async()=>{const out=$('#out',root);if(out.classList.contains('empty'))return;await navigator.clipboard.writeText(out.textContent);toast('已复制');};
 });
 
-/* 全部工具注册完成后启动 */
-window.LT.boot();
-
 })();

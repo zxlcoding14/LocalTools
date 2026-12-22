@@ -18,14 +18,20 @@ const TOOLS = [
   {id:'dev-qrcode',   group:'dev',    icon:'🔳', name:'二维码生成',   desc:'生成二维码，可导出 PNG/SVG'},
   {id:'dev-uuid',     group:'dev',    icon:'🎲', name:'UUID 生成',    desc:'批量生成 UUID v4'},
   // PDF（置于最下方）
-  {id:'pdf-merge',    group:'pdf',    icon:'📎', name:'PDF 合并',     desc:'多个 PDF 按顺序合并为一个'},
-  {id:'pdf-split',    group:'pdf',    icon:'✂️', name:'PDF 拆分',     desc:'按页码拆分或提取指定页'},
-  {id:'img-to-pdf',   group:'pdf',    icon:'🖼️', name:'图片转 PDF',   desc:'多张图片合成一个 PDF 文件'},
+  {id:'pdf-merge',      group:'pdf', icon:'📎', name:'PDF 合并',     desc:'多个 PDF 按顺序合并为一个'},
+  {id:'pdf-split',      group:'pdf', icon:'✂️', name:'PDF 拆分',     desc:'按页码拆分或提取指定页'},
+  {id:'img-to-pdf',     group:'pdf', icon:'🖼️', name:'图片转 PDF',   desc:'多张图片合成一个 PDF 文件'},
+  {id:'pdf-to-image',   group:'pdf', icon:'📸', name:'PDF 转图片',   desc:'每页导出 PNG/JPG，可打包 ZIP'},
+  {id:'pdf-compress',   group:'pdf', icon:'🗜️', name:'PDF 压缩',     desc:'有损重编码，显著减小体积'},
+  {id:'pdf-rotate',     group:'pdf', icon:'🔃', name:'PDF 旋转',     desc:'90/180/270° 批量旋转页面'},
+  {id:'pdf-delete',     group:'pdf', icon:'🗑️', name:'删除 PDF 页面', desc:'按页码或范围删除指定页'},
+  {id:'pdf-watermark',  group:'pdf', icon:'💧', name:'PDF 添加水印', desc:'叠加文字水印，支持中文'},
+  {id:'pdf-text',       group:'pdf', icon:'📝', name:'PDF 提取文字', desc:'提取可复制文本，导出 TXT'},
 ];
 const GROUPS = [
   {id:'image', name:'图片工具', desc:'全部在浏览器本地处理'},
   {id:'dev',   name:'程序员工具', desc:'零后端，数据不出浏览器'},
-  {id:'pdf',   name:'PDF 工具', desc:'基于 pdf-lib 本地生成'},
+  {id:'pdf',   name:'PDF 工具', desc:'全部在浏览器本地处理'},
 ];
 const byId = id => TOOLS.find(t=>t.id===id);
 /* 保留入口但暂不放开的功能（当前全部开放） */

@@ -7,7 +7,7 @@
 | 分类 | 工具 |
 |---|---|
 | 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF |
-| PDF | PDF 合并、PDF 拆分、图片转 PDF |
+| PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字 |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成 |
 
 ## 本地运行
@@ -36,9 +36,12 @@ LocalTools/
 │   ├── style.css           # 设计系统
 │   ├── app.js              # 框架：路由、主题、通用能力
 │   ├── tools.js            # 图片工具实现
-│   └── tools2.js           # PDF + 程序员工具实现
+│   ├── tools2.js           # PDF 基础 + 程序员工具实现
+│   └── tools3.js           # 常用 PDF 扩展工具实现
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
+    ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
+    ├── pdf.worker.min.js   # pdf.js Worker
     ├── jszip.min.js        # 批量打包下载
     ├── qrcode.js           # 二维码生成
     └── qrcode_utf8.js      # 二维码 UTF-8（中文）支持
@@ -50,4 +53,4 @@ LocalTools/
 
 ## 依赖许可
 
-pdf-lib (MIT)、JSZip (MIT)、qrcode-generator (MIT)。详见各库许可证。
+pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)。详见各库许可证。
