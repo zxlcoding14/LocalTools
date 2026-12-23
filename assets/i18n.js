@@ -83,6 +83,7 @@ function refresh(root){
     if(meta) meta.content=t('图片压缩、PDF 与 Office 互转、程序员常用工具，全部在浏览器本地完成，文件零上传。');
     const sel=document.getElementById('langSelect');
     if(sel) sel.value=lang;
+    try{ window.dispatchEvent(new CustomEvent('lt-langchange',{detail:lang})); }catch(e){}
     if(onChange) onChange();
   }finally{ applying=false; }
 }

@@ -48,8 +48,28 @@ a{color:var(--accent);text-decoration:none}
   padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ok) 25%,transparent);
 }
 .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
-.lang-select{height:36px;width:auto;flex:none;padding:0 26px 0 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%238a94a6' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 8px center;color:var(--text-2);font:600 12.5px var(--font);cursor:pointer;appearance:none}
-.lang-select:hover{border-color:var(--accent);color:var(--accent)}
+.lang-picker{position:relative;flex:none}
+.lang-native{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip-path:inset(50%);overflow:hidden}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 10px 0 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-2);font:600 13px/1 var(--font);cursor:pointer;white-space:nowrap;user-select:none;transition:border-color .16s,color .16s,background .16s,box-shadow .16s}
+.lang-btn:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 55%,var(--surface))}
+.lang-btn:focus-visible{outline:none;border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lang-picker.open .lang-btn{border-color:var(--accent);color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px var(--accent-soft)}
+.lang-globe{width:15px;height:15px;flex:none;opacity:.9}
+.lang-current{max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.lang-chev{width:11px;height:11px;flex:none;margin-left:1px;opacity:.85;transition:transform .18s}
+.lang-picker.open .lang-chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:176px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:0 14px 38px rgba(16,24,40,.14),0 2px 8px rgba(16,24,40,.06);z-index:60;opacity:0;visibility:hidden;transform:translateY(-5px) scale(.97);transform-origin:top right;transition:opacity .15s,transform .15s,visibility .15s}
+.lang-picker.open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-opt{display:flex;align-items:center;gap:9px;width:100%;padding:8px 9px;border:0;border-radius:9px;background:transparent;color:var(--text-2);font:600 13px/1.25 var(--font);text-align:left;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s}
+.lang-opt:hover,.lang-opt.active{background:var(--bg-soft);color:var(--text)}
+.lang-opt.selected{color:var(--accent)}
+.lang-opt.selected:hover,.lang-opt.selected.active{background:var(--accent-soft)}
+.lang-code{display:grid;place-items:center;width:27px;height:22px;flex:none;border-radius:6px;background:var(--bg-soft);color:var(--text-3);font:700 10px/1 var(--font);letter-spacing:.4px;transition:background .12s,color .12s}
+.lang-opt.selected .lang-code{background:var(--accent);color:#fff}
+.lang-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lang-check{width:14px;height:14px;flex:none;opacity:0;transform:scale(.7);transition:opacity .12s,transform .12s}
+.lang-opt.selected .lang-check{opacity:1;transform:none}
+:root[data-theme="dark"] .lang-menu{box-shadow:0 16px 40px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.35)}
 .icon-btn{
   width:36px;height:36px;border-radius:9px;border:1px solid var(--border);
   background:var(--surface);color:var(--text-2);cursor:pointer;display:grid;place-items:center;
@@ -330,7 +350,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .brand{font-size:16px;gap:8px}
   .brand .logo{width:30px;height:30px}
   .badge{display:none}
-  .lang-select{height:34px;padding:0 24px 0 8px;font-size:12px}
+  .lang-btn{height:34px;padding:0 9px;gap:5px;font-size:12px}
+  .lang-globe{width:14px;height:14px}
+  .lang-current{max-width:72px}
+  .lang-menu{min-width:164px}
   .hero h1{font-size:30px;letter-spacing:-.8px}
   .hero .trust{gap:12px;font-size:12px}
   .search-box kbd{display:none}

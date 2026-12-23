@@ -115,6 +115,74 @@ function toggleTheme(){
   localStorage.setItem('lt-theme',next);
 }
 
+/* ---------- 语言选择器（自定义下拉，原生 select 仅作值同步与测试兼容） ---------- */
+const LANG_CODES = {en:'EN', zh:'ZH', ru:'RU'};
+function initLangPicker(){
+  const picker=$('#langPicker'), btn=$('#langBtn'), menu=$('#langMenu'), cur=$('#langCurrent'), sel=$('#langSelect');
+  if(!picker||!btn||!menu||!sel) return;
+  const list = (window.LT_I18N&&window.LT_I18N.LANGS) || [{id:'en',label:'English'},{id:'zh',label:'中文'},{id:'ru',label:'Русский'}];
+  menu.innerHTML = list.map(l=>`<button type="button" class="lang-opt" id="langOpt-${esc(l.id)}" role="option" data-lang="${esc(l.id)}" aria-selected="false">
+      <span class="lang-code">${esc(LANG_CODES[l.id]||String(l.id).toUpperCase())}</span>
+      <span class="lang-name">${esc(l.label||l.native||l.id)}</span>
+      <svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>`).join('');
+  const opts=$$('.lang-opt',menu);
+  let activeIdx=0, open=false;
+  const current=()=> (window.LT_I18N&&window.LT_I18N.getLang()) || sel.value || 'en';
+  function markActive(){
+    opts.forEach((o,i)=>o.classList.toggle('active',i===activeIdx));
+    if(open && opts[activeIdx]) btn.setAttribute('aria-activedescendant',opts[activeIdx].id);
+  }
+  function sync(){
+    const l=current();
+    const item=list.find(x=>x.id===l)||list[0];
+    if(cur) cur.textContent=item.label||item.native||item.id;
+    if(sel.value!==l) sel.value=l;
+    opts.forEach(o=>{ const on=o.dataset.lang===l; o.classList.toggle('selected',on); o.setAttribute('aria-selected',on?'true':'false'); });
+    picker.dataset.lang=l;
+  }
+  function setOpen(v){
+    open=!!v;
+    picker.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    menu.setAttribute('aria-hidden',open?'false':'true');
+    if(open){
+      activeIdx=Math.max(0,opts.findIndex(o=>o.dataset.lang===current()));
+      markActive();
+    }else{
+      btn.removeAttribute('aria-activedescendant');
+    }
+  }
+  function choose(id){
+    if(!id) return;
+    setOpen(false);
+    if(id!==current()){
+      sel.value=id;
+      sel.dispatchEvent(new Event('change',{bubbles:true}));
+    }else sync();
+  }
+  btn.addEventListener('click',e=>{ e.stopPropagation(); setOpen(!open); });
+  menu.addEventListener('click',e=>{ const o=e.target.closest('.lang-opt'); if(o) choose(o.dataset.lang); });
+  document.addEventListener('click',e=>{ if(open && !picker.contains(e.target)) setOpen(false); });
+  picker.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ if(open){ e.preventDefault(); setOpen(false); btn.focus(); } return; }
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      if(!open){ setOpen(true); return; }
+      activeIdx=(activeIdx+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;
+      markActive();
+      return;
+    }
+    if(e.key==='Home'||e.key==='End'){ if(!open) return; e.preventDefault(); activeIdx=e.key==='Home'?0:opts.length-1; markActive(); return; }
+    if(e.key==='Enter'||e.key===' '){ if(open){ e.preventDefault(); choose(opts[activeIdx]?.dataset.lang); } else if(document.activeElement===btn){ e.preventDefault(); setOpen(true); } return; }
+    if(e.key==='Tab'){ setOpen(false); }
+  });
+  opts.forEach((o,i)=>o.addEventListener('mouseenter',()=>{ activeIdx=i; markActive(); }));
+  sel.addEventListener('change',()=>{ window.LT_I18N?.setLang(sel.value); sync(); });
+  window.addEventListener('lt-langchange',sync);
+  sync();
+}
+
 /* ---------- 通用工具 ---------- */
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
@@ -154,6 +222,18 @@ function zipDownload(rows,filename){
 let previewURLs=[];
 function clearPreviewURLs(){previewURLs.forEach(u=>URL.revokeObjectURL(u));previewURLs=[];}
 function makeThumbURL(blob){const u=URL.createObjectURL(blob);previewURLs.push(u);return u;}
+/* 离开当前工具时的清理回调：用于停止离开 DOM 的播放器（如 new Audio / 自定义 AudioContext） */
+const leaveHandlers=[];
+function onLeave(fn){ if(typeof fn==='function') leaveHandlers.push(fn); }
+/* 切换工具/返回首页前停掉所有正在播放的音视频，避免后台继续出声 */
+function stopActiveMedia(){
+  while(leaveHandlers.length){ const fn=leaveHandlers.pop(); try{ fn(); }catch(e){} }
+  document.querySelectorAll('audio,video').forEach(m=>{ try{ m.pause(); }catch(e){} });
+}
+/* 浏览器切换到其他标签页时暂停正在播放的结果音频/视频（录制中的 srcObject 预览不处理） */
+function pausePlayback(){
+  document.querySelectorAll('audio,video').forEach(m=>{ try{ if(!m.paused && !m.srcObject) m.pause(); }catch(e){} });
+}
 /* 批量任务统一结果渲染：缩略图预览 + 逐个下载 + ZIP，失败项列出原因，不让界面卡在「处理中」 */
 function batchResult(res,rows,failed,zipName,note){
   clearPreviewURLs(); closeCompare();
@@ -256,9 +336,17 @@ function shell(){
     <a class="brand" href="#/" onclick="return LT.go('/')"><span class="logo">🛠</span>LocalTools<small>纯本地工具站</small></a>
     <span class="spacer"></span>
     <span class="badge"><span class="dot"></span>零上传 · 离线可用</span>
-    <select class="lang-select" id="langSelect" aria-label="Language">
-      <option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option>
-    </select>
+    <div class="lang-picker" id="langPicker" data-no-i18n>
+      <select class="lang-native" id="langSelect" tabindex="-1" aria-hidden="true">
+        <option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option>
+      </select>
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" aria-label="Language">
+        <svg class="lang-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.8 8h12.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="8" cy="8" rx="2.7" ry="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span class="lang-current" id="langCurrent">English</span>
+        <svg class="lang-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" aria-hidden="true"></div>
+    </div>
     <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">🌙</button>
   </div></header>
   <main id="main"></main>
@@ -400,7 +488,7 @@ function parseHash(){
   return h;
 }
 function route(){
-  clearPreviewURLs(); closeCompare();
+  stopActiveMedia(); clearPreviewURLs(); closeCompare();
   const p = parseHash();
   if(p.startsWith('/tool/')){
     renderTool(p.slice(6));
@@ -440,13 +528,14 @@ const TOOL_RENDERERS = {};
 window.LT = {
   TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast,
   readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, zipDownload, batchResult, canvasToBlob,
-  bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL, loadVendor,
+  bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL, loadVendor, onLeave,
   register(id, fn){ TOOL_RENDERERS[id]=fn; },
   boot(){
     document.body.innerHTML = shell();
     initTheme();
     $('#themeBtn')?.addEventListener('click',toggleTheme);
-    $('#langSelect')?.addEventListener('change',e=>window.LT_I18N?.setLang(e.target.value));
+    initLangPicker();
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden) pausePlayback(); });
     route();
     window.LT_I18N?.refresh();
     setTimeout(()=>window.LT_I18N?.refresh(),80);

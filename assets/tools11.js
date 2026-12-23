@@ -499,6 +499,7 @@ L.register('audio-trim',root=>{
       <h2><span class="n">2</span>裁剪选区</h2>
       <div id="waveMeta" class="au-wave-head"></div>
       <div class="au-wave-box"><canvas id="wave" aria-label="waveform"></canvas></div>
+      <audio id="previewAudio" preload="auto" hidden></audio>
       <div class="au-wave-meta"><span id="wStart">0:00.0</span><span id="wSel"></span><span id="wEnd">0:00.0</span></div>
       <div class="row au-range-row" style="margin-top:12px">
         <div class="field-wrap"><label class="field">起始时间（秒）</label><input type="number" id="sNum" min="0" step="0.1" value="0"></div>
@@ -541,9 +542,13 @@ L.register('audio-trim',root=>{
   const sNum=$('#sNum',root),eNum=$('#eNum',root);
   const fmtSel=$('#fmt',root),brWrap=$('#brWrap',root),brSel=$('#bitrate',root),fadeOn=$('#fadeOn',root);
   const runBtn=$('#run',root),resetBtn=$('#reset',root);
-  const queue=[]; let activeIndex=-1,busy=false,player=null;
+  const previewAudio=$('#previewAudio',root);
+  const queue=[]; let activeIndex=-1,busy=false;
 
-  function stopPlay(){ if(player){ try{player.pause();}catch(e){} player.ontimeupdate=null; player=null; } }
+  function stopPlay(){
+    try{ previewAudio.pause(); }catch(e){}
+    previewAudio.ontimeupdate=null; previewAudio.onloadedmetadata=null; previewAudio.onended=null;
+  }
   function syncFmt(){ brWrap.hidden=fmtSel.value!=='mp3'; }
 
   function renderQueue(){
@@ -650,13 +655,12 @@ L.register('audio-trim',root=>{
 
   $('#playSel',root).onclick=()=>{
     const it=active(); if(!it)return; stopPlay();
-    try{ player=new Audio(it.url); }catch(e){ return; }
-    player.preload='auto';
+    previewAudio.src=it.url;
     const stopAt=it.end;
-    player.ontimeupdate=()=>{ if(player&&player.currentTime>=stopAt){ stopPlay(); } };
-    player.onended=()=>{ stopPlay(); };
-    const seek=()=>{ try{player.currentTime=it.start;}catch(e){} const p=player.play(); if(p&&p.catch)p.catch(()=>{}); };
-    if(player.readyState>=1)seek(); else player.onloadedmetadata=seek;
+    previewAudio.ontimeupdate=()=>{ if(previewAudio.currentTime>=stopAt){ stopPlay(); } };
+    previewAudio.onended=()=>{ stopPlay(); };
+    const seek=()=>{ try{previewAudio.currentTime=it.start;}catch(e){} const p=previewAudio.play(); if(p&&p.catch)p.catch(()=>{}); };
+    if(previewAudio.readyState>=1)seek(); else previewAudio.onloadedmetadata=seek;
   };
   $('#stopPlay',root).onclick=stopPlay;
   $('#resetSel',root).onclick=()=>{ const it=active(); if(it){ it.start=0; it.end=it.buffer.duration; syncInputs(); drawWave(); renderQueue(); } };
@@ -687,6 +691,7 @@ L.register('audio-trim',root=>{
   resetBtn.onclick=()=>{
     if(busy)return; stopPlay(); clearPreviewURLs();
     queue.length=0; activeIndex=-1; editPanel.hidden=true; expPanel.hidden=true; outPanel.hidden=true; out.innerHTML='';
+    previewAudio.removeAttribute('src'); try{previewAudio.load();}catch(e){}
     renderQueue();
   };
   let ro=null;
@@ -718,6 +723,9 @@ L.register('audio-trim',root=>{
     }catch(e){ out.innerHTML=errNote(errMsg(e)); }
     finally{ busy=false; runBtn.disabled=false; }
   };
+
+  /* 离开工具时停止试听播放器与波形监听，避免切到其他页面后继续出声 */
+  L.onLeave(()=>{ stopPlay(); if(ro){ try{ro.disconnect();}catch(e){} } });
 });
 
 /* =========================================================

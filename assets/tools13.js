@@ -527,6 +527,8 @@ L.register('video-trim',root=>{
       busy=false; token=null; runBtn.disabled=false; resetBtn.disabled=false; updateEst();
     }
   };
+  /* 离开工具时取消正在进行的实时录制，并暂停输入预览，避免后台继续播放/录制 */
+  L.onLeave(()=>{ if(token) token.cancelled=true; if(st){ try{ st.video.pause(); }catch(e){} } });
 });
 
 /* =========================================================
@@ -657,6 +659,8 @@ L.register('video-compress',root=>{
       busy=false; token=null; runBtn.disabled=false; resetBtn.disabled=false; updateEst();
     }
   };
+  /* 离开工具时取消正在进行的实时录制，并暂停输入预览，避免后台继续播放/录制 */
+  L.onLeave(()=>{ if(token) token.cancelled=true; if(st){ try{ st.video.pause(); }catch(e){} } });
 });
 
 /* =========================================================
@@ -793,6 +797,8 @@ L.register('video-audio',root=>{
       busy=false; token=null; runBtn.disabled=false; resetBtn.disabled=false; updateEst();
     }
   };
+  /* 离开工具时取消正在进行的实时录制，并暂停输入预览，避免后台继续播放/录制 */
+  L.onLeave(()=>{ if(token) token.cancelled=true; if(st){ try{ st.video.pause(); }catch(e){} } });
 });
 
 /* =========================================================
@@ -1045,6 +1051,8 @@ L.register('images-to-video',root=>{
       busy=false; token=null; runBtn.disabled=false; resetBtn.disabled=false; updateEst();
     }
   };
+  /* 离开工具时取消正在进行的编码任务 */
+  L.onLeave(()=>{ if(token) token.cancelled=true; });
 });
 })();
 
