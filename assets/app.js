@@ -123,7 +123,7 @@ function renderHome(){
   $('#main').innerHTML = `<div class="wrap">
     <section class="hero">
       <h1>文件不出浏览器，<em>工具即刻用</em></h1>
-      <p>图片压缩、PDF 合并拆分、开发工具——全部在本地浏览器完成。不上传、不等待、无水印、免注册。</p>
+      <p>图片压缩、PDF 合并拆分、开发工具——全部在本地浏览器完成。<span class="nowrap">不上传、不等待、无水印、免注册。</span></p>
       <div class="trust">
         <span>✅ 文件零上传</span><span>⚡ 即开即用</span><span>🌐 离线可用</span>
       </div>

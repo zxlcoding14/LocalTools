@@ -58,7 +58,8 @@ a{color:var(--accent);text-decoration:none}
 .hero{padding:56px 0 30px;text-align:center}
 .hero h1{font-size:40px;line-height:1.2;margin:0 0 14px;letter-spacing:-1px}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{font-size:16px;color:var(--text-2);max-width:640px;margin:0 auto 8px}
+.hero p{font-size:16px;color:var(--text-2);max-width:780px;margin:0 auto 8px}
+.nowrap{white-space:nowrap}
 .hero .trust{
   display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px;
   font-size:13px;color:var(--text-3);
