@@ -1,0 +1,116 @@
+/* LocalTools · 多语言运行时（默认英语，可切换中文 / English / Русский）
+ * 源文案保持中文；界面渲染后按词典转换为目标语言，切换时恢复原文。
+ */
+(function(){
+'use strict';
+const LANGS = [
+  {id:'en', label:'English',  native:'English'},
+  {id:'zh', label:'中文',     native:'中文'},
+  {id:'ru', label:'Русский', native:'Русский'}
+];
+const DICT = window.LT_I18N_DICT || {};
+const ATTRS = ['placeholder','title','aria-label','alt'];
+const SKIP_TAGS = /^(SCRIPT|STYLE)$/;
+const CJK = /[\u4e00-\u9fff]/;
+let lang = 'en';
+try{ const saved=localStorage.getItem('lt-lang'); if(saved && LANGS.some(l=>l.id===saved)) lang=saved; }catch(e){}
+let applying = false;
+let onChange = null;
+const textOrig = new WeakMap();
+const attrOrig = new WeakMap();
+
+const PARTIAL_KEYS = Object.keys(DICT)
+  .filter(k => k.length >= 2 && CJK.test(k) && DICT[k] && DICT[k].en && DICT[k].ru)
+  .sort((a,b) => b.length - a.length);
+
+function t(s){
+  if(lang==='zh' || !s || typeof s!=='string') return s;
+  const exact = DICT[s] && DICT[s][lang];
+  if(exact) return exact;
+  if(!CJK.test(s)) return s;
+  let out=s;
+  for(const key of PARTIAL_KEYS){
+    if(out.includes(key)) out=out.split(key).join(DICT[key][lang]);
+  }
+  return out;
+}
+function translateTextNode(node){
+  const parent=node.parentElement;
+  if(parent && SKIP_TAGS.test(parent.tagName)) return;
+  if(!textOrig.has(node)) textOrig.set(node,node.nodeValue);
+  const next=t(textOrig.get(node));
+  if(next!==node.nodeValue) node.nodeValue=next;
+}
+function translateAttrs(el){
+  if(SKIP_TAGS.test(el.tagName)) return;
+  let map=attrOrig.get(el);
+  if(!map){map=new Map();attrOrig.set(el,map);}
+  for(const a of ATTRS){
+    const cur=el.getAttribute(a);
+    if(cur===null) continue;
+    if(!map.has(a)) map.set(a,cur);
+    const next=t(map.get(a));
+    if(next!==cur) el.setAttribute(a,next);
+  }
+}
+function walkTree(root,fn){
+  if(!root) return;
+  if(root.nodeType===3){fn(root);return;}
+  if(root.nodeType!==1) return;
+  if(SKIP_TAGS.test(root.tagName)) return;
+  fn(root);
+  if(root.querySelectorAll){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+    let n;while(n=w.nextNode()) translateTextNode(n);
+    const els=root.querySelectorAll('*');
+    for(const el of els) translateAttrs(el);
+  }
+}
+function refresh(root){
+  if(applying) return;
+  applying=true;
+  try{
+    walkTree(root||document.body,node=>{
+      if(node.nodeType===3) translateTextNode(node);
+      else translateAttrs(node);
+    });
+    document.documentElement.lang=lang;
+    document.title=t('LocalTools · 纯本地工具站');
+    const meta=document.querySelector('meta[name="description"]');
+    if(meta) meta.content=t('图片压缩、PDF 与 Office 互转、程序员常用工具，全部在浏览器本地完成，文件零上传。');
+    const sel=document.getElementById('langSelect');
+    if(sel) sel.value=lang;
+    if(onChange) onChange();
+  }finally{ applying=false; }
+}
+function setLang(next){
+  if(!LANGS.some(l=>l.id===next)) return;
+  lang=next;
+  try{ localStorage.setItem('lt-lang',lang); }catch(e){}
+  refresh();
+}
+function init(){
+  document.documentElement.lang=lang;
+  const mo=new MutationObserver(mutations=>{
+    if(applying) return;
+    const touched=new Set();
+    for(const m of mutations){
+      if(m.type==='childList'){
+        for(const n of m.addedNodes) if(n.nodeType===1||n.nodeType===3) touched.add(n);
+      }else if(m.type==='characterData'){
+        touched.add(m.target);
+      }else if(m.type==='attributes' && m.target.nodeType===1){
+        translateAttrs(m.target);
+      }
+    }
+    if(!touched.size) return;
+    applying=true;
+    try{ for(const n of touched) walkTree(n,()=>{}); }
+    finally{ applying=false; }
+  });
+  mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+  refresh();
+}
+window.LT_I18N = {LANGS, t, setLang, getLang:()=>lang, refresh, init, setOnChange:fn=>{onChange=fn;}};
+init();
+})();

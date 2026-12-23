@@ -49,8 +49,8 @@ const TOOLS = [
 ];
 const GROUPS = [
   {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印', note:'全部在浏览器本地处理'},
-  {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成', note:'零后端，数据不出浏览器'},
   {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转', note:'转换全程在本地完成'},
+  {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成', note:'零后端，数据不出浏览器'},
 ];
 const TOOL_META = {
   'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
@@ -228,6 +228,9 @@ function shell(){
     <a class="brand" href="#/" onclick="return LT.go('/')"><span class="logo">🛠</span>LocalTools<small>纯本地工具站</small></a>
     <span class="spacer"></span>
     <span class="badge"><span class="dot"></span>零上传 · 离线可用</span>
+    <select class="lang-select" id="langSelect" aria-label="Language">
+      <option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option>
+    </select>
     <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">🌙</button>
   </div></header>
   <main id="main"></main>
@@ -292,11 +295,13 @@ function renderHome(){
   const search=$('#toolSearch'), clear=$('#searchClear'), summary=$('#searchSummary'), title=$('#catalogTitle');
   const featured=$('#featured'), noResults=$('#noResults');
   search.value=homeState.q;
+  const tr = s => window.LT_I18N ? window.LT_I18N.t(s) : s;
   function applyFilter(){
     const q=homeState.q.trim().toLowerCase();
     let visible=0;
     $$('.tool-card').forEach(card=>{
-      const ok=(!q||card.dataset.search.includes(q))&&(homeState.group==='all'||card.dataset.group===homeState.group);
+      const hay=`${card.dataset.search} ${card.textContent} ${tr(groupName(card.dataset.group))}`.toLowerCase();
+      const ok=(!q||hay.includes(q))&&(homeState.group==='all'||card.dataset.group===homeState.group);
       card.hidden=!ok; if(ok)visible++;
     });
     $$('[data-group-section]').forEach(section=>{
@@ -310,9 +315,10 @@ function renderHome(){
     featured.hidden=!!q||homeState.group!=='all';
     noResults.hidden=visible>0;
     clear.hidden=!homeState.q;
-    title.textContent=q?'搜索结果':homeState.group==='all'?'全部工具':groupName(homeState.group);
-    summary.textContent=q?`找到 ${visible} 个匹配工具`:`显示 ${visible} / ${TOOLS.length} 个工具`;
+    title.textContent=tr(q?'搜索结果':homeState.group==='all'?'全部工具':groupName(homeState.group));
+    summary.textContent=q?`${tr('找到 ')}${visible}${tr(' 个匹配工具')}`:`${tr('显示 ')}${visible} / ${TOOLS.length}${tr(' 个工具')}`;
   }
+  window.LT_I18N?.setOnChange(applyFilter);
   search.oninput=e=>{homeState.q=e.target.value;applyFilter();};
   search.onkeydown=e=>{if(e.key==='Escape'){homeState.q='';search.value='';applyFilter();search.blur();}};
   clear.onclick=()=>{homeState.q='';search.value='';applyFilter();search.focus();};
@@ -333,6 +339,7 @@ function relatedHTML(t){
 }
 function renderTool(id){
   const t = byId(id);
+  window.LT_I18N?.setOnChange(null);
   if(!t){renderHome();return;}
   if(COMING_SOON.has(id)){
     $('#main').innerHTML = `<div class="tool">
@@ -411,7 +418,10 @@ window.LT = {
     document.body.innerHTML = shell();
     initTheme();
     $('#themeBtn')?.addEventListener('click',toggleTheme);
+    $('#langSelect')?.addEventListener('change',e=>window.LT_I18N?.setLang(e.target.value));
     route();
+    window.LT_I18N?.refresh();
+    setTimeout(()=>window.LT_I18N?.refresh(),80);
     window.addEventListener('hashchange', route);
     document.addEventListener('keydown',e=>{
       const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||document.activeElement?.isContentEditable;

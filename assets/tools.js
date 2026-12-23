@@ -249,6 +249,7 @@ L.register('img-convert', root=>{
     const def=supportedMime(['image/webp','image/jpeg','image/png']);
     fmtSel.innerHTML=formatOptions(def);
     $('#fmtHint',root).textContent=`当前浏览器支持 ${fmtSel.options.length} 种输出格式（PNG/JPG/WebP 跨浏览器可靠，其余视浏览器而定）`;
+    window.LT_I18N?.refresh();
   });
   function renderList(){
     list.innerHTML=files.map((f,i)=>`<div class="fileitem"><span>🖼️</span><span class="fn">${esc(f.name)}</span><span class="sz">${fmtSize(f.size)}</span><button class="x" data-i="${i}">✕</button></div>`).join('');

@@ -10,6 +10,10 @@
 | PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换 |
 
+## 多语言
+
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、37 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+
 ## 本地运行
 
 ```bash
@@ -34,6 +38,8 @@ LocalTools/
 ├── _headers                # Cloudflare 安全响应头
 ├── assets/
 │   ├── style.css           # 设计系统
+│   ├── i18n-dict.js        # 中 / 英 / 俄 词典
+│   ├── i18n.js             # 多语言运行时（默认英语）
 │   ├── app.js              # 框架：路由、主题、通用能力
 │   ├── tools.js            # 图片工具实现
 │   ├── tools2.js           # PDF 基础 + 程序员工具实现
