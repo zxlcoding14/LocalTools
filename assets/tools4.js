@@ -323,7 +323,6 @@ L.register('img-grid', root=>{
   };
 });
 
-/* 全部工具注册完成后启动 */
-window.LT.boot();
+/* 启动已移至最后一个工具脚本（assets/tools13.js）末尾，确保全部工具注册完成后再路由 */
 
 })();

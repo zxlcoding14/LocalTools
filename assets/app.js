@@ -52,6 +52,21 @@ const TOOLS = [
   // 音频与视频
   {id:'audio-ai-detect', group:'media', icon:'🎧', name:'AI 音频识别', desc:'解析 ID3/Vorbis/C2PA/XMP，识别 Suno 等 AI 生成依据'},
   {id:'video-ai-detect', group:'media', icon:'🎬', name:'AI 视频识别', desc:'解析 MP4/MOV/WebM 元数据与 C2PA，识别 AI 视频生成依据'},
+  {id:'video-frames', group:'media', icon:'🎞️', name:'视频取帧', desc:'按时间点或均匀抽帧，支持九宫格拼图与单帧下载'},
+  {id:'video-to-gif', group:'media', icon:'🌀', name:'视频转 GIF', desc:'截取视频片段生成循环 GIF，可调帧率、宽度与画质'},
+  {id:'audio-convert', group:'media', icon:'🔄', name:'音频格式转换', desc:'MP3 / WAV / FLAC / OGG / M4A 互转，支持采样率与声道调整'},
+  {id:'audio-trim', group:'media', icon:'✂️', name:'音频裁剪拼接', desc:'波形选区试听、多文件按序拼接，支持淡入淡出'},
+  {id:'audio-compress', group:'media', icon:'🗜️', name:'音频压缩', desc:'按码率或目标大小压缩 MP3，可降采样与单声道'},
+  {id:'audio-volume', group:'media', icon:'🎚️', name:'音量调整', desc:'增益、峰值标准化、淡入淡出、倒放与变速'},
+  {id:'audio-denoise', group:'media', icon:'🔇', name:'音频降噪', desc:'频谱门限抑制背景噪声，适合语音与环境录音'},
+  {id:'audio-metadata-clean', group:'media', icon:'🧹', name:'音频元数据清除', desc:'查看并无损移除 ID3 / RIFF INFO / Vorbis 等音频标签'},
+  {id:'video-extract-audio', group:'media', icon:'🎵', name:'视频提取音频', desc:'从 MP4 / MOV / WebM 提取音轨，导出 WAV 或 MP3'},
+  {id:'video-trim', group:'media', icon:'⏱️', name:'视频裁剪', desc:'按起止时间裁剪视频片段，实时导出 WebM'},
+  {id:'video-compress', group:'media', icon:'📉', name:'视频压缩与转码', desc:'调整分辨率、帧率与码率压缩视频，MP4 可转 WebM'},
+  {id:'video-audio', group:'media', icon:'🔀', name:'视频静音与替换音轨', desc:'移除视频音轨，或用新音频替换原音轨'},
+  {id:'images-to-video', group:'media', icon:'🎥', name:'图片合成视频', desc:'多张图片按顺序合成 MP4，支持转场与背景色'},
+  {id:'media-recorder', group:'media', icon:'🎙️', name:'录音与录屏', desc:'浏览器录制麦克风、摄像头或屏幕，导出 WebM'},
+  {id:'subtitle-convert', group:'media', icon:'📝', name:'字幕转换', desc:'SRT / VTT 互转，支持时间轴偏移与缩放'},
 ];
 const GROUPS = [
   {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印', note:'全部在浏览器本地处理'},
@@ -73,7 +88,12 @@ const TOOL_META = {
   'pdf-delete':['页码','删除'], 'pdf-watermark':['中文','水印'], 'pdf-text':['文本','TXT'],
   'pdf-to-word':['DOCX','可编辑'], 'pdf-to-excel':['XLSX','表格'], 'pdf-to-ppt':['PPTX','高保真'],
   'word-to-pdf':['DOCX','A4'], 'excel-to-pdf':['XLSX','CSV'], 'pdf-metadata':['隐私','XMP'],
-  'audio-ai-detect':['音频','取证','AI 检测'], 'video-ai-detect':['视频','C2PA','AI 检测']
+  'audio-ai-detect':['音频','取证','AI 检测'], 'video-ai-detect':['视频','C2PA','AI 检测'],
+  'video-frames':['封面','九宫格','批量'], 'video-to-gif':['GIF','循环','压缩'],
+  'audio-convert':['格式','采样率','WAV'], 'audio-trim':['波形','拼接','淡入淡出'], 'audio-compress':['目标大小','MP3'],
+  'audio-volume':['增益','标准化','倒放'], 'audio-denoise':['降噪','语音'], 'audio-metadata-clean':['隐私','ID3','无损'],
+  'video-extract-audio':['音轨','WAV'], 'video-trim':['片段','WebM'], 'video-compress':['压缩','目标大小'],
+  'video-audio':['静音','替换音轨'], 'images-to-video':['MP4','转场'], 'media-recorder':['录音','录屏'], 'subtitle-convert':['SRT','VTT','时间轴']
 };
 TOOLS.forEach(t=>{t.tags=TOOL_META[t.id]||[];});
 const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-split','dev-json','dev-base64'];

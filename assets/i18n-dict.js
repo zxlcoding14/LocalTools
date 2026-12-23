@@ -3059,5 +3059,1517 @@ window.LT_I18N_DICT = {
   "AI 生成软件签名": {
     "en": "AI generator software signature",
     "ru": "Подпись ПО для AI-генерации"
+  },
+  "视频取帧": {
+    "en": "Video Frames",
+    "ru": "Кадры из видео"
+  },
+  "视频转 GIF": {
+    "en": "Video to GIF",
+    "ru": "Видео в GIF"
+  },
+  "按时间点或均匀抽帧，支持九宫格拼图与单帧下载": {
+    "en": "Extract frames by timestamp or at even intervals, with grid collage and single-frame downloads",
+    "ru": "Извлечение кадров по времени или равномерно: сетка и скачивание отдельных кадров"
+  },
+  "截取视频片段生成循环 GIF，可调帧率、宽度与画质": {
+    "en": "Turn a video clip into a looping GIF with adjustable frame rate, width and quality",
+    "ru": "Превращение фрагмента видео в зацикленный GIF с настройкой частоты кадров, ширины и качества"
+  },
+  "封面": {
+    "en": "Cover",
+    "ru": "Обложка"
+  },
+  "九宫格": {
+    "en": "Grid",
+    "ru": "Сетка"
+  },
+  "选择视频": {
+    "en": "Select video",
+    "ru": "Выберите видео"
+  },
+  "支持 MP4 / MOV / WebM / MKV，在本地按时间点或均匀抽帧": {
+    "en": "Supports MP4 / MOV / WebM / MKV; extract frames locally by timestamp or at even intervals",
+    "ru": "Поддержка MP4 / MOV / WebM / MKV; локальное извлечение кадров по времени или равномерно"
+  },
+  "支持 MP4 / MOV / WebM，可先拖动预览并设置起止时间": {
+    "en": "Supports MP4 / MOV / WebM; preview and scrub first to set start and end times",
+    "ru": "Поддержка MP4 / MOV / WebM; сначала просмотрите видео и задайте начало и конец"
+  },
+  "取帧设置": {
+    "en": "Frame settings",
+    "ru": "Настройки кадров"
+  },
+  "取帧方式": {
+    "en": "Extraction mode",
+    "ru": "Способ извлечения"
+  },
+  "均匀取帧": {
+    "en": "Even intervals",
+    "ru": "Равномерно"
+  },
+  "指定时间点": {
+    "en": "Specific timestamp",
+    "ru": "Заданный момент"
+  },
+  "取帧数量": {
+    "en": "Frame count",
+    "ru": "Количество кадров"
+  },
+  "1 帧": {
+    "en": "1 frame",
+    "ru": "1 кадр"
+  },
+  "2 帧": {
+    "en": "2 frames",
+    "ru": "2 кадра"
+  },
+  "3 帧": {
+    "en": "3 frames",
+    "ru": "3 кадра"
+  },
+  "4 帧": {
+    "en": "4 frames",
+    "ru": "4 кадра"
+  },
+  "6 帧": {
+    "en": "6 frames",
+    "ru": "6 кадров"
+  },
+  "8 帧": {
+    "en": "8 frames",
+    "ru": "8 кадров"
+  },
+  "9 帧": {
+    "en": "9 frames",
+    "ru": "9 кадров"
+  },
+  "12 帧": {
+    "en": "12 frames",
+    "ru": "12 кадров"
+  },
+  "16 帧": {
+    "en": "16 frames",
+    "ru": "16 кадров"
+  },
+  "时间点（秒）": {
+    "en": "Timestamp (seconds)",
+    "ru": "Момент времени (сек)"
+  },
+  "输出宽度": {
+    "en": "Output width",
+    "ru": "Ширина вывода"
+  },
+  "原尺寸": {
+    "en": "Original size",
+    "ru": "Исходный размер"
+  },
+  "拼成网格图": {
+    "en": "Combine into grid",
+    "ru": "Собрать в сетку"
+  },
+  "列数": {
+    "en": "Columns",
+    "ru": "Столбцы"
+  },
+  "标注时间": {
+    "en": "Timestamp labels",
+    "ru": "Метки времени"
+  },
+  "均匀取帧会按视频时长等分取帧；开启网格后按列数拼成一张图，拼图总宽超过 4096px 时会自动等比缩小。": {
+    "en": "Even extraction samples the video duration uniformly. With grid enabled, frames are tiled by columns; grids wider than 4096px are scaled down proportionally.",
+    "ru": "Равномерное извлечение делит длительность видео на равные части. При включённой сетке кадры собираются по столбцам; сетка шире 4096 px пропорционально уменьшается."
+  },
+  "开始取帧": {
+    "en": "Extract frames",
+    "ru": "Извлечь кадры"
+  },
+  "取帧结果": {
+    "en": "Frame results",
+    "ru": "Результат извлечения"
+  },
+  "正在读取视频…": {
+    "en": "Reading video…",
+    "ru": "Чтение видео…"
+  },
+  "网格拼图": {
+    "en": "Frame grid",
+    "ru": "Сетка кадров"
+  },
+  "拼图尺寸过大，已自动等比缩小（单帧下载保持所选宽度）。": {
+    "en": "The grid was too large and has been scaled down proportionally (single-frame downloads keep the selected width).",
+    "ru": "Сетка была слишком большой и пропорционально уменьшена (отдельные кадры сохраняют выбранную ширину)."
+  },
+  "单帧图片": {
+    "en": "Frames",
+    "ru": "Кадры"
+  },
+  "下载网格图": {
+    "en": "Download grid",
+    "ru": "Скачать сетку"
+  },
+  "打包下载 (ZIP)": {
+    "en": "Download all (ZIP)",
+    "ru": "Скачать все (ZIP)"
+  },
+  "正在取帧…": {
+    "en": "Extracting frames…",
+    "ru": "Извлечение кадров…"
+  },
+  "取帧失败": {
+    "en": "Frame extraction failed",
+    "ru": "Не удалось извлечь кадры"
+  },
+  "GIF 设置": {
+    "en": "GIF settings",
+    "ru": "Настройки GIF"
+  },
+  "开始时间（秒）": {
+    "en": "Start time (seconds)",
+    "ru": "Начало (сек)"
+  },
+  "结束时间（秒）": {
+    "en": "End time (seconds)",
+    "ru": "Конец (сек)"
+  },
+  "设为当前": {
+    "en": "Use current",
+    "ru": "Текущее время"
+  },
+  "宽度": {
+    "en": "Width",
+    "ru": "Ширина"
+  },
+  "画质": {
+    "en": "Quality",
+    "ru": "Качество"
+  },
+  "高画质": {
+    "en": "High quality",
+    "ru": "Высокое качество"
+  },
+  "标准": {
+    "en": "Standard",
+    "ru": "Стандарт"
+  },
+  "小体积": {
+    "en": "Smaller file",
+    "ru": "Меньший размер"
+  },
+  "循环": {
+    "en": "Loop",
+    "ru": "Цикл"
+  },
+  "无限循环": {
+    "en": "Loop forever",
+    "ru": "Бесконечный цикл"
+  },
+  "播放一次": {
+    "en": "Play once",
+    "ru": "Один раз"
+  },
+  "预计帧数": {
+    "en": "Estimated frames",
+    "ru": "Ожидаемые кадры"
+  },
+  "输出尺寸": {
+    "en": "Output size",
+    "ru": "Размер вывода"
+  },
+  "帧数": {
+    "en": "Frames",
+    "ru": "Кадров"
+  },
+  "帧率": {
+    "en": "Frame rate",
+    "ru": "Частота кадров"
+  },
+  "结束时间需大于开始时间": {
+    "en": "End time must be greater than start time",
+    "ru": "Время окончания должно быть больше времени начала"
+  },
+  "帧数过多，请缩短时长或降低帧率": {
+    "en": "Too many frames; shorten the clip or lower the frame rate",
+    "ru": "Слишком много кадров; сократите фрагмент или снизьте частоту кадров"
+  },
+  "分辨率与时长组合过大，请降低宽度或缩短时长": {
+    "en": "Resolution and duration are too large; lower the width or shorten the clip",
+    "ru": "Слишком большие разрешение и длительность; уменьшите ширину или сократите фрагмент"
+  },
+  "GIF 最多 256 色，帧率越高、宽度越大文件越大；单次建议不超过 150 帧，长视频请先缩短起止时间。": {
+    "en": "GIF supports up to 256 colors. Higher frame rate and width increase file size. Keep clips under 150 frames; shorten long videos first.",
+    "ru": "GIF поддерживает до 256 цветов. Чем выше частота кадров и ширина, тем больше файл. Рекомендуется не более 150 кадров; длинные видео сначала сокращайте."
+  },
+  "生成 GIF": {
+    "en": "Generate GIF",
+    "ru": "Создать GIF"
+  },
+  "取消": {
+    "en": "Cancel",
+    "ru": "Отмена"
+  },
+  "正在生成…": {
+    "en": "Generating…",
+    "ru": "Генерация…"
+  },
+  "GIF 结果": {
+    "en": "GIF result",
+    "ru": "Результат GIF"
+  },
+  "正在生成 GIF…": {
+    "en": "Generating GIF…",
+    "ru": "Создание GIF…"
+  },
+  "正在编码 GIF…": {
+    "en": "Encoding GIF…",
+    "ru": "Кодирование GIF…"
+  },
+  "生成 GIF 失败": {
+    "en": "Failed to generate GIF",
+    "ru": "Не удалось создать GIF"
+  },
+  "已取消": {
+    "en": "Cancelled",
+    "ru": "Отменено"
+  },
+  "已取消生成": {
+    "en": "Generation cancelled",
+    "ru": "Создание отменено"
+  },
+  "下载 GIF": {
+    "en": "Download GIF",
+    "ru": "Скачать GIF"
+  },
+  "正在处理，请稍候": {
+    "en": "Processing, please wait",
+    "ru": "Идёт обработка, подождите"
+  },
+  "视频加载失败": {
+    "en": "Failed to load video",
+    "ru": "Не удалось загрузить видео"
+  },
+  "视频加载超时": {
+    "en": "Video loading timed out",
+    "ru": "Время загрузки видео истекло"
+  },
+  "视频解码失败，可能格式不受支持或文件损坏": {
+    "en": "Video decoding failed; the format may be unsupported or the file is corrupted",
+    "ru": "Не удалось декодировать видео: формат не поддерживается или файл повреждён"
+  },
+  "未读取到视频画面尺寸": {
+    "en": "Could not read video dimensions",
+    "ru": "Не удалось получить размеры видео"
+  },
+  "无法读取视频时长": {
+    "en": "Could not read video duration",
+    "ru": "Не удалось определить длительность видео"
+  },
+  "视频定位失败": {
+    "en": "Failed to seek in video",
+    "ru": "Не удалось перейти к позиции видео"
+  },
+  "视频定位超时，可能不支持随机定位": {
+    "en": "Seeking timed out; random access may not be supported",
+    "ru": "Время перехода истекло; возможно, произвольный доступ не поддерживается"
+  },
+  "GIF 编码结果为空": {
+    "en": "GIF encoding returned an empty result",
+    "ru": "Кодирование GIF вернуло пустой результат"
+  },
+  "-1 dBFS（推荐）": {
+    "en": "-1 dBFS (recommended)",
+    "ru": "-1 dBFS (рекомендуется)"
+  },
+  "⚠️ 无损清除直接重写音频容器中的标签块，不重新编码音频，不会改变音质。MP3 的编码器信息、FLAC 的 STREAMINFO / 封面图 / 时间索引等技术字段会保留；OGG 与 M4A 暂不支持无损清除。": {
+    "en": "⚠️ Lossless removal rewrites the tag blocks of the audio container without re-encoding audio, so sound quality is unchanged. Technical fields such as the MP3 encoder info and FLAC STREAMINFO / cover art / seek table are kept. OGG and M4A lossless removal is not supported yet.",
+    "ru": "⚠️ Удаление без потерь перезаписывает блоки тегов аудиоконтейнера без перекодирования звука, поэтому качество не меняется. Технические поля — информация о кодере MP3, FLAC STREAMINFO / обложка / таблица поиска — сохраняются. Для OGG и M4A удаление без потерь пока не поддерживается."
+  },
+  "1.0× 原速": {
+    "en": "1.0× Normal speed",
+    "ru": "1.0× Обычная скорость"
+  },
+  "1080×1920（9:16 竖屏）": {
+    "en": "1080×1920 (9:16 portrait)",
+    "ru": "1080×1920 (9:16 вертикально)"
+  },
+  "按码率或目标大小压缩 MP3，可降采样与单声道": {
+    "en": "Compress to MP3 by bitrate or target size, with optional downsampling and mono",
+    "ru": "Сжатие в MP3 по битрейту или целевому размеру, с понижением частоты и моно"
+  },
+  "按起止时间裁剪视频片段，实时导出 WebM": {
+    "en": "Trim a video clip by start and end time and export WebM in real time",
+    "ru": "Обрезка фрагмента видео по времени начала и конца с экспортом WebM в реальном времени"
+  },
+  "按图片原始尺寸": {
+    "en": "Original image size",
+    "ru": "Исходный размер изображения"
+  },
+  "保持原样": {
+    "en": "Keep original",
+    "ru": "Оставить как есть"
+  },
+  "保留的技术信息": {
+    "en": "Technical info kept",
+    "ru": "Сохранённая техническая информация"
+  },
+  "保留音频": {
+    "en": "Keep audio",
+    "ru": "Сохранить аудио"
+  },
+  "背景色": {
+    "en": "Background color",
+    "ru": "Цвет фона"
+  },
+  "变速（倍速）": {
+    "en": "Speed (×)",
+    "ru": "Скорость (×)"
+  },
+  "变速会改变音调（非保持音高的时间伸缩）；峰值标准化会把最大音量调整到所选目标，不改变动态比例。": {
+    "en": "Speed change also shifts pitch (it is not pitch-preserving time stretching). Peak normalization raises or lowers the loudest point to the selected target without changing dynamics.",
+    "ru": "Изменение скорости меняет и высоту тона (это не растяжение времени с сохранением тона). Нормализация по пику приводит максимальный уровень к выбранной цели, не меняя динамику."
+  },
+  "标准化": {
+    "en": "Normalize",
+    "ru": "Нормализация"
+  },
+  "波形": {
+    "en": "Waveform",
+    "ru": "Волна"
+  },
+  "波形选区试听、多文件按序拼接，支持淡入淡出": {
+    "en": "Select a region on the waveform to preview, concatenate multiple files in order, with fade in/out",
+    "ru": "Выбор области на волновой форме для прослушивания, склейка нескольких файлов по порядку, плавное появление/затухание"
+  },
+  "部分图片无法解码，已跳过": {
+    "en": "Some images could not be decoded and were skipped",
+    "ru": "Некоторые изображения не удалось декодировать, они пропущены"
+  },
+  "裁剪范围为空": {
+    "en": "The selected range is empty",
+    "ru": "Выбранный диапазон пуст"
+  },
+  "裁剪结果": {
+    "en": "Trim result",
+    "ru": "Результат обрезки"
+  },
+  "裁剪失败": {
+    "en": "Trim failed",
+    "ru": "Не удалось обрезать видео"
+  },
+  "裁剪完成": {
+    "en": "Trimmed",
+    "ru": "Обрезка завершена"
+  },
+  "裁剪选区": {
+    "en": "Trim selection",
+    "ru": "Область обрезки"
+  },
+  "采样率": {
+    "en": "Sample rate",
+    "ru": "Частота дискретизации"
+  },
+  "采用频谱门限降噪：自动估计背景噪声谱并压制噪声频段。强度越高降噪越明显，但过高可能让语音发闷或产生轻微「水声」；不会上传音频，全部在本地计算。": {
+    "en": "Uses spectral-gating noise reduction: it estimates the background noise spectrum and suppresses noisy bands. Higher strength removes more noise, but may make speech sound muffled or add slight watery artifacts. Audio is never uploaded; all processing is local.",
+    "ru": "Используется спектральное шумоподавление с порогом: оценивается спектр фонового шума и подавляются шумные полосы. Чем выше сила, тем сильнее подавление, но речь может стать глухой или появиться лёгкий «водянистый» призвук. Аудио не загружается на сервер, всё считается локально."
+  },
+  "残留项目": {
+    "en": "Remaining items",
+    "ru": "Осталось элементов"
+  },
+  "查看并无损移除 ID3 / RIFF INFO / Vorbis 等音频标签": {
+    "en": "Inspect and losslessly remove ID3 / RIFF INFO / Vorbis and other audio tags",
+    "ru": "Просмотр и удаление без потерь тегов ID3 / RIFF INFO / Vorbis и других аудиотегов"
+  },
+  "处理方式": {
+    "en": "Mode",
+    "ru": "Режим"
+  },
+  "处理结果": {
+    "en": "Result",
+    "ru": "Результат"
+  },
+  "处理完成": {
+    "en": "Done",
+    "ru": "Готово"
+  },
+  "从 MP4 / MOV / M4V / WebM / MKV 中提取音轨，本地导出为 WAV 或 MP3": {
+    "en": "Extract the audio track from MP4 / MOV / M4V / WebM / MKV and export WAV or MP3 locally",
+    "ru": "Извлечение звуковой дорожки из MP4 / MOV / M4V / WebM / MKV и экспорт WAV или MP3 локально"
+  },
+  "从 MP4 / MOV / WebM 提取音轨，导出 WAV 或 MP3": {
+    "en": "Extract audio from MP4 / MOV / WebM and export WAV or MP3",
+    "ru": "Извлечение звука из MP4 / MOV / WebM с экспортом WAV или MP3"
+  },
+  "单声道": {
+    "en": "Mono",
+    "ru": "Моно"
+  },
+  "淡出（秒）": {
+    "en": "Fade out (seconds)",
+    "ru": "Затухание (сек)"
+  },
+  "淡入（秒）": {
+    "en": "Fade in (seconds)",
+    "ru": "Плавное появление (сек)"
+  },
+  "淡入淡出": {
+    "en": "Fade",
+    "ru": "Плавный переход"
+  },
+  "当前格式暂不支持无损清除": {
+    "en": "This format does not support lossless removal yet",
+    "ru": "Для этого формата удаление без потерь пока не поддерживается"
+  },
+  "当前浏览器不支持 MP4 编码，正在使用 WebM 实时录制…": {
+    "en": "This browser does not support MP4 encoding; recording WebM in real time instead…",
+    "ru": "Браузер не поддерживает кодирование MP4; идёт запись WebM в реальном времени…"
+  },
+  "当前浏览器不支持 WebM 录制": {
+    "en": "This browser does not support WebM recording",
+    "ru": "Браузер не поддерживает запись WebM"
+  },
+  "当前浏览器不支持该录制方式": {
+    "en": "This browser does not support this recording mode",
+    "ru": "Браузер не поддерживает этот режим записи"
+  },
+  "当前浏览器不支持画布录制": {
+    "en": "This browser does not support canvas recording",
+    "ru": "Браузер не поддерживает запись с холста"
+  },
+  "当前浏览器不支持媒体录制": {
+    "en": "This browser does not support media recording",
+    "ru": "Браузер не поддерживает запись медиа"
+  },
+  "当前浏览器不支持媒体录制，无法使用该工具。": {
+    "en": "This browser does not support media recording, so this tool is unavailable.",
+    "ru": "Браузер не поддерживает запись медиа, поэтому инструмент недоступен."
+  },
+  "当前浏览器不支持媒体录制（需要 HTTPS 或 localhost）": {
+    "en": "This browser does not support media recording (HTTPS or localhost is required)",
+    "ru": "Браузер не поддерживает запись медиа (нужен HTTPS или localhost)"
+  },
+  "当前浏览器不支持屏幕录制": {
+    "en": "This browser does not support screen recording",
+    "ru": "Браузер не поддерживает запись экрана"
+  },
+  "当前浏览器不支持视频编码": {
+    "en": "This browser does not support video encoding",
+    "ru": "Браузер не поддерживает кодирование видео"
+  },
+  "当前浏览器不支持所选录制格式": {
+    "en": "This browser does not support the selected recording format",
+    "ru": "Браузер не поддерживает выбранный формат записи"
+  },
+  "当前浏览器不支持音频处理": {
+    "en": "This browser does not support audio processing",
+    "ru": "Браузер не поддерживает обработку аудио"
+  },
+  "当前页面环境不允许录制": {
+    "en": "Recording is not allowed in the current page context",
+    "ru": "Запись запрещена в текущем контексте страницы"
+  },
+  "导出结果": {
+    "en": "Export result",
+    "ru": "Результат экспорта"
+  },
+  "导出失败": {
+    "en": "Export failed",
+    "ru": "Не удалось экспортировать"
+  },
+  "导出完成": {
+    "en": "Exported",
+    "ru": "Экспорт завершён"
+  },
+  "导出音频": {
+    "en": "Export audio",
+    "ru": "Экспортировать аудио"
+  },
+  "倒放": {
+    "en": "Reverse",
+    "ru": "Воспроизвести наоборот"
+  },
+  "点击预览结果": {
+    "en": "Click to preview the result",
+    "ru": "Нажмите, чтобы посмотреть результат"
+  },
+  "调整分辨率、帧率与码率压缩视频，MP4 可转 WebM": {
+    "en": "Compress video by adjusting resolution, frame rate and bitrate; MP4 can be converted to WebM",
+    "ru": "Сжатие видео за счёт разрешения, частоты кадров и битрейта; MP4 можно перекодировать в WebM"
+  },
+  "调整设置": {
+    "en": "Adjustment settings",
+    "ru": "Настройки обработки"
+  },
+  "定位预览": {
+    "en": "Preview position",
+    "ru": "Позиция предпросмотра"
+  },
+  "读取音轨失败": {
+    "en": "Failed to read the audio track",
+    "ru": "Не удалось прочитать звуковую дорожку"
+  },
+  "段数": {
+    "en": "Segments",
+    "ru": "Сегментов"
+  },
+  "对比位置": {
+    "en": "Comparison position",
+    "ru": "Позиция сравнения"
+  },
+  "多个文件会按列表顺序，各自保留选区后首尾拼接为一条音频。": {
+    "en": "Multiple files are concatenated in list order, each keeping its own selection.",
+    "ru": "Несколько файлов склеиваются в порядке списка, каждый со своей выбранной областью."
+  },
+  "多张图片按顺序合成 MP4，支持转场与背景色": {
+    "en": "Combine multiple images into an MP4 in order, with transitions and background color",
+    "ru": "Объединение нескольких изображений в MP4 по порядку, с переходами и цветом фона"
+  },
+  "峰值": {
+    "en": "Peak",
+    "ru": "Пик"
+  },
+  "峰值标准化": {
+    "en": "Peak normalization",
+    "ru": "Нормализация по пику"
+  },
+  "复检残留": {
+    "en": "Residual after re-check",
+    "ru": "Остаток после проверки"
+  },
+  "该工具即将开放": {
+    "en": "This tool is coming soon",
+    "ru": "Инструмент скоро появится"
+  },
+  "关闭": {
+    "en": "Close",
+    "ru": "Закрыть"
+  },
+  "继续": {
+    "en": "Resume",
+    "ru": "Продолжить"
+  },
+  "检测到": {
+    "en": "Detected",
+    "ru": "Обнаружено"
+  },
+  "检测到的元数据": {
+    "en": "Detected metadata",
+    "ru": "Обнаруженные метаданные"
+  },
+  "降噪": {
+    "en": "Denoise",
+    "ru": "Шумоподавление"
+  },
+  "降噪后": {
+    "en": "After denoise",
+    "ru": "После обработки"
+  },
+  "降噪结果": {
+    "en": "Denoise result",
+    "ru": "Результат шумоподавления"
+  },
+  "降噪强度": {
+    "en": "Denoise strength",
+    "ru": "Сила шумоподавления"
+  },
+  "降噪设置": {
+    "en": "Denoise settings",
+    "ru": "Настройки шумоподавления"
+  },
+  "降噪失败": {
+    "en": "Denoise failed",
+    "ru": "Не удалось подавить шум"
+  },
+  "降噪完成": {
+    "en": "Denoised",
+    "ru": "Шумоподавление завершено"
+  },
+  "结束时间需大于起始时间": {
+    "en": "End time must be greater than start time",
+    "ru": "Время окончания должно быть больше времени начала"
+  },
+  "静音": {
+    "en": "Mute",
+    "ru": "Без звука"
+  },
+  "静音（移除音轨）": {
+    "en": "Mute (remove audio track)",
+    "ru": "Без звука (удалить дорожку)"
+  },
+  "静音模式会移除全部音轨；替换模式用所选音频替换原音轨（不保留原声）。两者都会实时重新编码画面并输出 WebM（VP9/VP8 + Opus），处理耗时约等于视频时长，期间请保持页面在前台。": {
+    "en": "Mute mode removes all audio tracks; Replace mode swaps the original audio for the selected file (original sound is not kept). Both re-encode the video in real time and output WebM (VP9/VP8 + Opus); processing takes about as long as the video, so keep this page in the foreground.",
+    "ru": "Режим «Без звука» удаляет все звуковые дорожки; режим замены подставляет выбранный файл вместо исходного звука (оригинал не сохраняется). В обоих режимах видео перекодируется в реальном времени в WebM (VP9/VP8 + Opus); обработка занимает примерно столько же времени, сколько длится видео, поэтому держите страницу активной."
+  },
+  "开始裁剪": {
+    "en": "Start trimming",
+    "ru": "Начать обрезку"
+  },
+  "开始处理": {
+    "en": "Start processing",
+    "ru": "Начать обработку"
+  },
+  "开始降噪": {
+    "en": "Start denoise",
+    "ru": "Начать шумоподавление"
+  },
+  "开始录制": {
+    "en": "Start recording",
+    "ru": "Начать запись"
+  },
+  "开始生成": {
+    "en": "Generate video",
+    "ru": "Создать видео"
+  },
+  "开始转换": {
+    "en": "Start converting",
+    "ru": "Начать конвертацию"
+  },
+  "立体声": {
+    "en": "Stereo",
+    "ru": "Стерео"
+  },
+  "浏览器录制麦克风、摄像头或屏幕，导出 WebM": {
+    "en": "Record microphone, camera or screen in the browser and export WebM",
+    "ru": "Запись микрофона, камеры или экрана в браузере с экспортом WebM"
+  },
+  "录屏": {
+    "en": "Screen recording",
+    "ru": "Запись экрана"
+  },
+  "录音": {
+    "en": "Audio recording",
+    "ru": "Аудиозапись"
+  },
+  "录音与录屏": {
+    "en": "Recorder",
+    "ru": "Запись звука и экрана"
+  },
+  "录制出错": {
+    "en": "Recording error",
+    "ru": "Ошибка записи"
+  },
+  "录制出错：": {
+    "en": "Recording error: ",
+    "ru": "Ошибка записи: "
+  },
+  "录制结果": {
+    "en": "Recording result",
+    "ru": "Результат записи"
+  },
+  "录制结果为空": {
+    "en": "The recording is empty",
+    "ru": "Запись пуста"
+  },
+  "录制控制": {
+    "en": "Recording controls",
+    "ru": "Управление записью"
+  },
+  "录制类型": {
+    "en": "Recording type",
+    "ru": "Тип записи"
+  },
+  "录制模式": {
+    "en": "Recording mode",
+    "ru": "Режим записи"
+  },
+  "录制屏幕画面，可同时录制系统声音（取决于浏览器与共享选项）；首次使用需要在弹窗中选择要共享的屏幕或窗口。": {
+    "en": "Record your screen, optionally with system audio (depending on the browser and sharing options). On first use, choose the screen or window to share in the dialog.",
+    "ru": "Запись экрана, при возможности со системным звуком (зависит от браузера и параметров общего доступа). При первом использовании выберите экран или окно для демонстрации в диалоге."
+  },
+  "录制设备被占用或无法读取": {
+    "en": "The recording device is busy or cannot be read",
+    "ru": "Устройство записи занято или недоступно"
+  },
+  "录制完成": {
+    "en": "Recording complete",
+    "ru": "Запись завершена"
+  },
+  "码率": {
+    "en": "Bitrate",
+    "ru": "Битрейт"
+  },
+  "麦克风录音": {
+    "en": "Microphone audio",
+    "ru": "Запись с микрофона"
+  },
+  "麦克风已连接，正在录制音频": {
+    "en": "Microphone connected, recording audio",
+    "ru": "Микрофон подключён, идёт запись звука"
+  },
+  "没有可合并的音频": {
+    "en": "No audio to merge",
+    "ru": "Нет аудио для склейки"
+  },
+  "每张时长（秒）": {
+    "en": "Duration per image (seconds)",
+    "ru": "Длительность каждого кадра (сек)"
+  },
+  "末条结束": {
+    "en": "Last cue ends",
+    "ru": "Конец последней реплики"
+  },
+  "目标大小": {
+    "en": "Target size",
+    "ru": "Целевой размер"
+  },
+  "目标大小不小于原文件，输出体积可能不会更小": {
+    "en": "The target size is not smaller than the original file; the output may not get smaller",
+    "ru": "Целевой размер не меньше исходного файла; результат может не стать меньше"
+  },
+  "目标大小低于可达到的最小体积，已使用最高 320 kbps": {
+    "en": "The target size is below the achievable minimum; using the maximum 320 kbps",
+    "ru": "Целевой размер меньше достижимого минимума; используется максимум 320 кбит/с"
+  },
+  "目标大小过小，已使用最低 24 kbps，实际体积可能仍大于目标": {
+    "en": "The target size is too small; using the minimum 24 kbps, the file may still exceed it",
+    "ru": "Целевой размер слишком мал; используется минимум 24 кбит/с, файл может всё равно его превысить"
+  },
+  "目标大小过小，预计无法达到（已使用最低可用码率）": {
+    "en": "The target size is too small to reach; using the lowest available bitrate",
+    "ru": "Целевой размер слишком мал для достижения; используется минимально доступный битрейт"
+  },
+  "目标大小较大，已使用最高可用码率": {
+    "en": "The target size is large; using the highest available bitrate",
+    "ru": "Целевой размер большой; используется максимально доступный битрейт"
+  },
+  "目标大小接近或大于原文件，压缩后体积可能不会更小": {
+    "en": "The target size is close to or larger than the original file; the output may not get smaller",
+    "ru": "Целевой размер близок к исходному или больше него; результат может не стать меньше"
+  },
+  "目标峰值": {
+    "en": "Target peak",
+    "ru": "Целевой пик"
+  },
+  "目标码率": {
+    "en": "Target bitrate",
+    "ru": "Целевой битрейт"
+  },
+  "片段": {
+    "en": "Clip",
+    "ru": "Фрагмент"
+  },
+  "片段时长": {
+    "en": "Clip duration",
+    "ru": "Длительность фрагмента"
+  },
+  "拼接": {
+    "en": "Merge",
+    "ru": "Склейка"
+  },
+  "频谱门限抑制背景噪声，适合语音与环境录音": {
+    "en": "Suppress background noise with spectral gating, suitable for speech and ambient recordings",
+    "ru": "Подавление фонового шума спектральным порогом, подходит для речи и записей с шумом окружения"
+  },
+  "屏幕录制": {
+    "en": "Screen recording",
+    "ru": "Запись экрана"
+  },
+  "起始时间（秒）": {
+    "en": "Start time (seconds)",
+    "ru": "Время начала (сек)"
+  },
+  "清除后": {
+    "en": "After removal",
+    "ru": "После очистки"
+  },
+  "清除结果": {
+    "en": "Removal result",
+    "ru": "Результат очистки"
+  },
+  "清除前": {
+    "en": "Before removal",
+    "ru": "До очистки"
+  },
+  "请先输入或选择字幕文件": {
+    "en": "Enter or choose a subtitle file first",
+    "ru": "Сначала введите или выберите файл субтитров"
+  },
+  "请先选择用于替换的音频": {
+    "en": "Choose the replacement audio first",
+    "ru": "Сначала выберите аудио для замены"
+  },
+  "请先转换字幕": {
+    "en": "Convert the subtitles first",
+    "ru": "Сначала преобразуйте субтитры"
+  },
+  "请选择 JPG / PNG / WebP / BMP 图片": {
+    "en": "Please select JPG / PNG / WebP / BMP images",
+    "ru": "Выберите изображения JPG / PNG / WebP / BMP"
+  },
+  "请选择 MP3 / WAV / FLAC / OGG / M4A 音频": {
+    "en": "Please select an MP3 / WAV / FLAC / OGG / M4A audio file",
+    "ru": "Выберите аудиофайл MP3 / WAV / FLAC / OGG / M4A"
+  },
+  "请选择 MP3 / WAV / FLAC 音频": {
+    "en": "Please select an MP3 / WAV / FLAC audio file",
+    "ru": "Выберите аудиофайл MP3 / WAV / FLAC"
+  },
+  "上移": {
+    "en": "Move up",
+    "ru": "Вверх"
+  },
+  "设为起点": {
+    "en": "Set as start",
+    "ru": "Начало"
+  },
+  "设为终点": {
+    "en": "Set as end",
+    "ru": "Конец"
+  },
+  "摄像头录制": {
+    "en": "Camera recording",
+    "ru": "Запись с камеры"
+  },
+  "生成结果": {
+    "en": "Generated video",
+    "ru": "Созданное видео"
+  },
+  "生成失败": {
+    "en": "Generation failed",
+    "ru": "Не удалось создать видео"
+  },
+  "声道": {
+    "en": "Channels",
+    "ru": "Каналы"
+  },
+  "时间偏移（秒）": {
+    "en": "Time offset (seconds)",
+    "ru": "Смещение времени (сек)"
+  },
+  "时间偏移用于整体校准字幕同步（正数延后、负数提前）；时间缩放会把所有时间点按倍率伸缩（如 1.04 相当于字幕放慢 4%）。": {
+    "en": "Time offset shifts all timestamps to fix subtitle sync (positive delays, negative advances). Time scale multiplies every timestamp (for example 1.04 slows subtitles by 4%).",
+    "ru": "Смещение времени сдвигает все метки для синхронизации субтитров (положительное — позже, отрицательное — раньше). Масштаб времени умножает все метки (например, 1.04 замедляет субтитры на 4%)."
+  },
+  "时间缩放（倍率）": {
+    "en": "Time scale (factor)",
+    "ru": "Масштаб времени (коэффициент)"
+  },
+  "时间缩放必须大于 0": {
+    "en": "Time scale must be greater than 0",
+    "ru": "Масштаб времени должен быть больше 0"
+  },
+  "时间轴": {
+    "en": "Timeline",
+    "ru": "Таймлайн"
+  },
+  "识别格式": {
+    "en": "Detected format",
+    "ru": "Формат"
+  },
+  "使用麦克风录制音频，导出 WebM（Opus）文件；首次使用需要授权麦克风权限。": {
+    "en": "Record audio from your microphone and export a WebM (Opus) file. Microphone permission is required on first use.",
+    "ru": "Запись звука с микрофона с экспортом в WebM (Opus). При первом использовании нужно разрешить доступ к микрофону."
+  },
+  "使用摄像头和麦克风录制视频，导出 WebM（VP9/VP8 + Opus）；首次使用需要授权摄像头和麦克风权限。": {
+    "en": "Record video with your camera and microphone and export WebM (VP9/VP8 + Opus). Camera and microphone permissions are required on first use.",
+    "ru": "Запись видео с камеры и микрофона с экспортом в WebM (VP9/VP8 + Opus). При первом использовании нужно разрешить доступ к камере и микрофону."
+  },
+  "视频编码结果为空": {
+    "en": "Video encoding returned an empty result",
+    "ru": "Кодирование видео вернуло пустой результат"
+  },
+  "视频裁剪": {
+    "en": "Video Trimmer",
+    "ru": "Обрезка видео"
+  },
+  "视频静音与替换音轨": {
+    "en": "Video Mute / Replace Audio",
+    "ru": "Без звука и замена дорожки"
+  },
+  "视频码率": {
+    "en": "Video bitrate",
+    "ru": "Битрейт видео"
+  },
+  "视频设置": {
+    "en": "Video settings",
+    "ru": "Настройки видео"
+  },
+  "视频生成完成": {
+    "en": "Video generated",
+    "ru": "Видео создано"
+  },
+  "视频时长": {
+    "en": "Video duration",
+    "ru": "Длительность видео"
+  },
+  "视频提取音频": {
+    "en": "Extract Audio from Video",
+    "ru": "Извлечь звук из видео"
+  },
+  "视频压缩与转码": {
+    "en": "Video Compress & Convert",
+    "ru": "Сжатие и конвертация видео"
+  },
+  "试听选区": {
+    "en": "Preview selection",
+    "ru": "Прослушать область"
+  },
+  "手动增益": {
+    "en": "Manual gain",
+    "ru": "Ручное усиление"
+  },
+  "输出大小": {
+    "en": "Output size",
+    "ru": "Размер вывода"
+  },
+  "输出分辨率": {
+    "en": "Output resolution",
+    "ru": "Разрешение вывода"
+  },
+  "输出峰值": {
+    "en": "Output peak",
+    "ru": "Пик на выходе"
+  },
+  "输出设置": {
+    "en": "Output settings",
+    "ru": "Настройки вывода"
+  },
+  "输出时长": {
+    "en": "Output duration",
+    "ru": "Длительность вывода"
+  },
+  "输出为 MP3。选定目标大小时会按音频时长自动换算码率（24–320 kbps 之间），降低采样率或转为单声道可进一步减小体积。": {
+    "en": "Output is MP3. When a target size is selected, the bitrate is calculated from the audio duration (between 24 and 320 kbps). Lowering the sample rate or switching to mono reduces size further.",
+    "ru": "Выход — MP3. При выборе целевого размера битрейт рассчитывается по длительности аудио (от 24 до 320 кбит/с). Снижение частоты дискретизации или переход в моно дополнительно уменьшают размер."
+  },
+  "输出为 WebM（VP9/VP8 + Opus）。目标大小按码率换算，实际体积会因视频内容有所浮动；压缩通过实时重新编码完成，耗时约等于视频时长，期间请保持页面在前台。": {
+    "en": "Output is WebM (VP9/VP8 + Opus). The target size is converted to a bitrate; the actual size varies with video content. Compression re-encodes in real time and takes about as long as the video, so keep this page in the foreground.",
+    "ru": "Выход — WebM (VP9/VP8 + Opus). Целевой размер пересчитывается в битрейт; фактический размер зависит от содержимого видео. Сжатие идёт перекодированием в реальном времени и занимает примерно столько же времени, сколько длится видео, поэтому держите страницу активной."
+  },
+  "输出为 WebM（VP9/VP8 + Opus）。受浏览器能力限制，裁剪通过实时重新编码完成，处理耗时约等于所选片段时长，期间请保持页面在前台；需要 MP4 或更高压缩率时可改用电脑端剪辑软件。": {
+    "en": "Output is WebM (VP9/VP8 + Opus). Due to browser limitations, trimming re-encodes in real time and takes about as long as the selected clip; keep this page in the foreground. For MP4 or higher compression, use desktop editing software.",
+    "ru": "Выход — WebM (VP9/VP8 + Opus). Из-за ограничений браузера обрезка выполняется перекодированием в реальном времени и занимает примерно столько же времени, сколько выбранный фрагмент; держите страницу активной. Для MP4 или более сильного сжатия используйте настольный редактор."
+  },
+  "输入字幕": {
+    "en": "Input subtitles",
+    "ru": "Исходные субтитры"
+  },
+  "提取完成": {
+    "en": "Audio extracted",
+    "ru": "Звук извлечён"
+  },
+  "提取音频": {
+    "en": "Extract audio",
+    "ru": "Извлечь звук"
+  },
+  "体积变化": {
+    "en": "Size change",
+    "ru": "Изменение размера"
+  },
+  "替换为音频": {
+    "en": "Replace with audio",
+    "ru": "Заменить на аудио"
+  },
+  "替换音轨": {
+    "en": "Replace audio track",
+    "ru": "Заменить дорожку"
+  },
+  "停止": {
+    "en": "Stop",
+    "ru": "Остановить"
+  },
+  "图片按比例缩放并居中放入画面，空白区域填充背景色。优先使用 WebCodecs 编码为 MP4（H.264），浏览器不支持时自动回退为 WebM；本工具不添加音轨，需要背景音乐可导出后再用「视频静音与替换音轨」添加。": {
+    "en": "Images are scaled proportionally and centered, with the background color filling empty areas. Encoding prefers WebCodecs MP4 (H.264) and falls back to WebM when unsupported. This tool adds no audio track; to add background music, export first and then use Video Mute / Replace Audio.",
+    "ru": "Изображения масштабируются пропорционально и размещаются по центру, пустые области заполняются цветом фона. Приоритетно используется WebCodecs MP4 (H.264), при неподдержке — WebM. Инструмент не добавляет звуковую дорожку; для фоновой музыки экспортируйте видео и затем используйте «Без звука и замена дорожки»."
+  },
+  "图片合成视频": {
+    "en": "Images to Video",
+    "ru": "Видео из изображений"
+  },
+  "图片数量": {
+    "en": "Images",
+    "ru": "Изображений"
+  },
+  "图片无效": {
+    "en": "Invalid image",
+    "ru": "Некорректное изображение"
+  },
+  "推荐": {
+    "en": "Recommended",
+    "ru": "Рекомендуется"
+  },
+  "拖入新音频，或点击选择": {
+    "en": "Drop new audio here, or click to select",
+    "ru": "Перетащите новое аудио или нажмите для выбора"
+  },
+  "拖入字幕文件，或点击选择": {
+    "en": "Drop a subtitle file here, or click to select",
+    "ru": "Перетащите файл субтитров или нажмите для выбора"
+  },
+  "未检测到可用的录制设备": {
+    "en": "No available recording device was found",
+    "ru": "Не найдено доступное устройство записи"
+  },
+  "未开始录制": {
+    "en": "Not recording",
+    "ru": "Запись не начата"
+  },
+  "未能读取音轨": {
+    "en": "Could not read the audio track",
+    "ru": "Не удалось прочитать звуковую дорожку"
+  },
+  "未能读取音轨：该视频可能没有音轨、编码不受支持或文件已损坏": {
+    "en": "Could not read the audio track: the video may have no audio, an unsupported codec, or a corrupted file",
+    "ru": "Не удалось прочитать звуковую дорожку: возможно, в видео нет звука, кодек не поддерживается или файл повреждён"
+  },
+  "未识别到有效的字幕时间轴": {
+    "en": "No valid subtitle timeline was found",
+    "ru": "Не найдена корректная временная шкала субтитров"
+  },
+  "未授予录制权限，请在浏览器地址栏允许麦克风 / 摄像头 / 屏幕共享": {
+    "en": "Recording permission was not granted. Allow microphone / camera / screen sharing in the browser address bar.",
+    "ru": "Разрешение на запись не предоставлено. Разрешите микрофон / камеру / демонстрацию экрана в адресной строке браузера."
+  },
+  "文件读取失败": {
+    "en": "Failed to read the file",
+    "ru": "Не удалось прочитать файл"
+  },
+  "文件由浏览器本地编码生成，不会上传到服务器；如录制较长，建议下载后尽快保存。": {
+    "en": "The file is encoded locally by the browser and never uploaded. For long recordings, download and save it promptly.",
+    "ru": "Файл кодируется локально в браузере и не загружается на сервер. Длинные записи лучше сразу скачать и сохранить."
+  },
+  "无（直接切换）": {
+    "en": "None (hard cut)",
+    "ru": "Нет (резкая смена)"
+  },
+  "无法播放所选视频片段，请确认视频可正常播放": {
+    "en": "Cannot play the selected clip; make sure the video plays normally",
+    "ru": "Не удаётся воспроизвести выбранный фрагмент; убедитесь, что видео воспроизводится"
+  },
+  "无法开始录制": {
+    "en": "Cannot start recording",
+    "ru": "Не удалось начать запись"
+  },
+  "下移": {
+    "en": "Move down",
+    "ru": "Вниз"
+  },
+  "下载降噪后的音频": {
+    "en": "Download denoised audio",
+    "ru": "Скачать аудио после шумоподавления"
+  },
+  "下载录制文件": {
+    "en": "Download recording",
+    "ru": "Скачать запись"
+  },
+  "下载清除后的音频": {
+    "en": "Download cleaned audio",
+    "ru": "Скачать очищенное аудио"
+  },
+  "下载视频": {
+    "en": "Download video",
+    "ru": "Скачать видео"
+  },
+  "下载字幕": {
+    "en": "Download subtitles",
+    "ru": "Скачать субтитры"
+  },
+  "项可移除的元数据": {
+    "en": "removable metadata items",
+    "ru": "удаляемых элементов метаданных"
+  },
+  "项元数据": {
+    "en": "metadata items",
+    "ru": "элементов метаданных"
+  },
+  "选择图片": {
+    "en": "Select images",
+    "ru": "Выберите изображения"
+  },
+  "选择音频": {
+    "en": "Select audio",
+    "ru": "Выберите аудио"
+  },
+  "选择音频（可多选拼接）": {
+    "en": "Select audio (multiple files can be merged)",
+    "ru": "Выберите аудио (можно несколько для склейки)"
+  },
+  "压缩比": {
+    "en": "Compression ratio",
+    "ru": "Коэффициент сжатия"
+  },
+  "压缩方式": {
+    "en": "Compression mode",
+    "ru": "Режим сжатия"
+  },
+  "压缩后": {
+    "en": "After compression",
+    "ru": "После сжатия"
+  },
+  "压缩结果": {
+    "en": "Compression result",
+    "ru": "Результат сжатия"
+  },
+  "压缩失败": {
+    "en": "Compression failed",
+    "ru": "Не удалось сжать"
+  },
+  "压缩完成": {
+    "en": "Compressed",
+    "ru": "Сжатие завершено"
+  },
+  "移除视频音轨，或用新音频替换原音轨": {
+    "en": "Remove a video's audio track or replace it with new audio",
+    "ru": "Удаление звуковой дорожки видео или замена её новым аудио"
+  },
+  "移除项目": {
+    "en": "Items removed",
+    "ru": "Удалено элементов"
+  },
+  "移除元数据并导出": {
+    "en": "Remove metadata and export",
+    "ru": "Удалить метаданные и экспортировать"
+  },
+  "已选音频": {
+    "en": "Selected audio",
+    "ru": "Выбранное аудио"
+  },
+  "已移除": {
+    "en": "Removed",
+    "ru": "Удалено"
+  },
+  "已移除的内容": {
+    "en": "Removed content",
+    "ru": "Удалённое содержимое"
+  },
+  "已暂停": {
+    "en": "Paused",
+    "ru": "Приостановлено"
+  },
+  "音轨": {
+    "en": "Audio track",
+    "ru": "Звуковая дорожка"
+  },
+  "音轨设置": {
+    "en": "Audio settings",
+    "ru": "Настройки звука"
+  },
+  "音轨时长": {
+    "en": "Audio duration",
+    "ru": "Длительность звука"
+  },
+  "音轨由浏览器解码，仅在本地处理；从视频中提取的音频为重新编码输出，不支持加密或浏览器无法解码的音轨格式。": {
+    "en": "The audio track is decoded by the browser and processed locally. Extracted audio is re-encoded; encrypted tracks or codecs the browser cannot decode are not supported.",
+    "ru": "Звуковая дорожка декодируется браузером и обрабатывается локально. Извлечённый звук перекодируется; зашифрованные дорожки и кодеки, которые браузер не может декодировать, не поддерживаются."
+  },
+  "音量处理": {
+    "en": "Volume mode",
+    "ru": "Режим громкости"
+  },
+  "音量调整": {
+    "en": "Volume & Speed",
+    "ru": "Громкость и скорость"
+  },
+  "音频裁剪拼接": {
+    "en": "Audio Trim & Merge",
+    "ru": "Обрезка и склейка аудио"
+  },
+  "音频短于视频时循环播放": {
+    "en": "Loop audio if shorter than video",
+    "ru": "Зациклить аудио, если оно короче видео"
+  },
+  "音频格式不受支持": {
+    "en": "Unsupported audio format",
+    "ru": "Формат аудио не поддерживается"
+  },
+  "音频格式转换": {
+    "en": "Audio Converter",
+    "ru": "Конвертер аудио"
+  },
+  "音频降噪": {
+    "en": "Audio Denoise",
+    "ru": "Шумоподавление"
+  },
+  "音频解码失败": {
+    "en": "Audio decoding failed",
+    "ru": "Не удалось декодировать аудио"
+  },
+  "音频解码失败，可能格式不受支持或文件损坏": {
+    "en": "Audio decoding failed; the format may be unsupported or the file is corrupted",
+    "ru": "Не удалось декодировать аудио: формат не поддерживается или файл повреждён"
+  },
+  "音频时长": {
+    "en": "Audio duration",
+    "ru": "Длительность аудио"
+  },
+  "音频压缩": {
+    "en": "Audio Compressor",
+    "ru": "Сжатие аудио"
+  },
+  "音频元数据清除": {
+    "en": "Audio Metadata Remover",
+    "ru": "Очистка метаданных аудио"
+  },
+  "语音": {
+    "en": "Speech",
+    "ru": "Речь"
+  },
+  "预计大小": {
+    "en": "Estimated size",
+    "ru": "Ожидаемый размер"
+  },
+  "预计码率": {
+    "en": "Estimated bitrate",
+    "ru": "Ожидаемый битрейт"
+  },
+  "预计体积": {
+    "en": "Estimated size",
+    "ru": "Ожидаемый объём"
+  },
+  "元数据已移除": {
+    "en": "Metadata removed",
+    "ru": "Метаданные удалены"
+  },
+  "原峰值": {
+    "en": "Original peak",
+    "ru": "Исходный пик"
+  },
+  "原时长": {
+    "en": "Original duration",
+    "ru": "Исходная длительность"
+  },
+  "原始音频": {
+    "en": "Original audio",
+    "ru": "Исходное аудио"
+  },
+  "原图": {
+    "en": "Original",
+    "ru": "Оригинал"
+  },
+  "原文件": {
+    "en": "Original file",
+    "ru": "Исходный файл"
+  },
+  "在波形上按住拖动可快速框选片段；点击左侧文件列表切换要编辑的文件。": {
+    "en": "Drag on the waveform to select a region; click a file in the list to switch the file being edited.",
+    "ru": "Проведите по волновой форме, чтобы выделить область; нажмите на файл в списке, чтобы переключить редактируемый файл."
+  },
+  "在此粘贴 SRT 或 VTT 字幕内容…": {
+    "en": "Paste SRT or VTT subtitle content here…",
+    "ru": "Вставьте сюда содержимое субтитров SRT или VTT…"
+  },
+  "暂停": {
+    "en": "Pause",
+    "ru": "Пауза"
+  },
+  "增益": {
+    "en": "Gain",
+    "ru": "Усиление"
+  },
+  "增益、峰值标准化、淡入淡出、倒放与变速": {
+    "en": "Gain, peak normalization, fade in/out, reverse and speed change",
+    "ru": "Усиление, нормализация по пику, появление/затухание, обратное воспроизведение и скорость"
+  },
+  "增益（dB）": {
+    "en": "Gain (dB)",
+    "ru": "Усиление (дБ)"
+  },
+  "正数延后，负数提前": {
+    "en": "Positive delays, negative advances",
+    "ru": "Положительное — позже, отрицательное — раньше"
+  },
+  "正在处理…": {
+    "en": "Processing…",
+    "ru": "Обработка…"
+  },
+  "正在导出…": {
+    "en": "Exporting…",
+    "ru": "Экспорт…"
+  },
+  "正在解码音频…": {
+    "en": "Decoding audio…",
+    "ru": "Декодирование аудио…"
+  },
+  "正在解析元数据…": {
+    "en": "Parsing metadata…",
+    "ru": "Анализ метаданных…"
+  },
+  "正在录制": {
+    "en": "Recording",
+    "ru": "Идёт запись"
+  },
+  "正在请求权限…": {
+    "en": "Requesting permission…",
+    "ru": "Запрос разрешения…"
+  },
+  "正在生成视频…": {
+    "en": "Generating video…",
+    "ru": "Создание видео…"
+  },
+  "正在实时裁剪，请保持页面在前台…": {
+    "en": "Trimming in real time; keep this page in the foreground…",
+    "ru": "Обрезка в реальном времени; держите страницу активной…"
+  },
+  "正在实时压缩，请保持页面在前台…": {
+    "en": "Compressing in real time; keep this page in the foreground…",
+    "ru": "Сжатие в реальном времени; держите страницу активной…"
+  },
+  "正在替换音轨，请保持页面在前台…": {
+    "en": "Replacing audio track; keep this page in the foreground…",
+    "ru": "Замена звуковой дорожки; держите страницу активной…"
+  },
+  "正在压缩…": {
+    "en": "Compressing…",
+    "ru": "Сжатие…"
+  },
+  "正在移除音轨，请保持页面在前台…": {
+    "en": "Removing audio track; keep this page in the foreground…",
+    "ru": "Удаление звуковой дорожки; держите страницу активной…"
+  },
+  "正在移除元数据…": {
+    "en": "Removing metadata…",
+    "ru": "Удаление метаданных…"
+  },
+  "正在转换…": {
+    "en": "Converting…",
+    "ru": "Конвертация…"
+  },
+  "支持 .srt / .vtt / .txt，也可以直接粘贴到下方文本框": {
+    "en": "Supports .srt / .vtt / .txt, or paste directly into the text box below",
+    "ru": "Поддерживаются .srt / .vtt / .txt или вставка в поле ниже"
+  },
+  "支持 JPG / PNG / WebP / BMP / GIF，可一次选择多张，按列表顺序合成视频": {
+    "en": "Supports JPG / PNG / WebP / BMP / GIF; select several at once and combine them in list order",
+    "ru": "Поддерживаются JPG / PNG / WebP / BMP / GIF; можно выбрать несколько и объединить в порядке списка"
+  },
+  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，按码率或目标大小压缩为 MP3": {
+    "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC; compress to MP3 by bitrate or target size",
+    "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; сжатие в MP3 по битрейту или целевому размеру"
+  },
+  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，本地调整音量、淡入淡出、倒放与变速": {
+    "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC; adjust volume, fades, reverse and speed locally",
+    "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; локальная настройка громкости, затухания, обратного воспроизведения и скорости"
+  },
+  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，本地抑制背景噪声（建议用于语音或环境录音）": {
+    "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC; suppress background noise locally (best for speech or ambient recordings)",
+    "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; локальное подавление фонового шума (лучше для речи или записей окружения)"
+  },
+  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，全程在本地转换": {
+    "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC; all conversion happens locally",
+    "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; вся конвертация выполняется локально"
+  },
+  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，用来替换视频原音轨": {
+    "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC, used to replace the video's original audio track",
+    "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; используется для замены исходной звуковой дорожки видео"
+  },
+  "支持 MP3 / WAV / FLAC：查看 ID3、RIFF INFO、Vorbis Comment 等标签并无损移除": {
+    "en": "Supports MP3 / WAV / FLAC: inspect ID3, RIFF INFO, Vorbis Comment and other tags and remove them losslessly",
+    "ru": "Поддерживаются MP3 / WAV / FLAC: просмотр тегов ID3, RIFF INFO, Vorbis Comment и др. и их удаление без потерь"
+  },
+  "支持 MP4 / MOV / M4V / WebM / MKV，按目标大小或码率压缩，也可转为 WebM": {
+    "en": "Supports MP4 / MOV / M4V / WebM / MKV; compress by target size or bitrate, or convert to WebM",
+    "ru": "Поддерживаются MP4 / MOV / M4V / WebM / MKV; сжатие по целевому размеру или битрейту, а также конвертация в WebM"
+  },
+  "支持 MP4 / MOV / M4V / WebM / MKV，先预览并设置起止时间": {
+    "en": "Supports MP4 / MOV / M4V / WebM / MKV; preview first and set start and end time",
+    "ru": "Поддерживаются MP4 / MOV / M4V / WebM / MKV; сначала просмотрите и задайте начало и конец"
+  },
+  "支持 MP4 / MOV / M4V / WebM / MKV，移除原音轨或替换为新的音频": {
+    "en": "Supports MP4 / MOV / M4V / WebM / MKV; remove the original audio track or replace it with new audio",
+    "ru": "Поддерживаются MP4 / MOV / M4V / WebM / MKV; удаление исходной дорожки или замена новым аудио"
+  },
+  "支持一次选择多个文件，按添加顺序拼接；每个文件可单独裁剪选区": {
+    "en": "Select multiple files at once; they are merged in the order added, and each file can be trimmed separately",
+    "ru": "Можно выбрать несколько файлов сразу; они склеиваются в порядке добавления, каждый можно обрезать отдельно"
+  },
+  "指定码率": {
+    "en": "Set bitrate",
+    "ru": "Задать битрейт"
+  },
+  "转场": {
+    "en": "Transition",
+    "ru": "Переход"
+  },
+  "转场时长（秒）": {
+    "en": "Transition duration (seconds)",
+    "ru": "Длительность перехода (сек)"
+  },
+  "转场效果": {
+    "en": "Transition effect",
+    "ru": "Эффект перехода"
+  },
+  "转换字幕": {
+    "en": "Convert subtitles",
+    "ru": "Преобразовать субтитры"
+  },
+  "字幕条数": {
+    "en": "Cues",
+    "ru": "Реплик"
+  },
+  "字幕已读取": {
+    "en": "Subtitles loaded",
+    "ru": "Субтитры загружены"
+  },
+  "字幕转换": {
+    "en": "Subtitle Converter",
+    "ru": "Конвертер субтитров"
+  },
+  "自动添加 20ms 淡入淡出（避免剪辑爆音）": {
+    "en": "Auto add 20 ms fade in/out (prevents clicks at cut points)",
+    "ru": "Автоматически добавлять затухание 20 мс (защищает от щелчков на стыках)"
+  },
+  "总帧数": {
+    "en": "Total frames",
+    "ru": "Всего кадров"
+  },
+  "FLAC 结构异常，无法安全清除": {
+    "en": "Abnormal FLAC structure; cannot remove safely",
+    "ru": "Нарушена структура FLAC; безопасное удаление невозможно"
+  },
+  "MP3 / WAV / FLAC / OGG / M4A 互转，支持采样率与声道调整": {
+    "en": "Convert between MP3 / WAV / FLAC / OGG / M4A with sample rate and channel options",
+    "ru": "Конвертация MP3 / WAV / FLAC / OGG / M4A с настройкой частоты и каналов"
+  },
+  "MP3 码率": {
+    "en": "MP3 bitrate",
+    "ru": "Битрейт MP3"
+  },
+  "SHA-256 (清除后):": {
+    "en": "SHA-256 (after):",
+    "ru": "SHA-256 (после):"
+  },
+  "SHA-256 (清除前):": {
+    "en": "SHA-256 (before):",
+    "ru": "SHA-256 (до):"
+  },
+  "SRT / VTT 互转，支持时间轴偏移与缩放": {
+    "en": "Convert between SRT and VTT with timeline offset and scaling",
+    "ru": "Конвертация SRT и VTT с учётом смещения и масштаба времени"
+  },
+  "WAV 结构异常，无法安全清除": {
+    "en": "Abnormal WAV structure; cannot remove safely",
+    "ru": "Нарушена структура WAV; безопасное удаление невозможно"
+  },
+  "WAV 输出为 16-bit PCM 无损格式，体积较大；MP3 体积小但会丢失部分细节。输出格式取决于选中的编码格式，不会上传文件。": {
+    "en": "WAV output is lossless 16-bit PCM and larger; MP3 is smaller but loses some detail. The output format follows the selected encoding format; files are never uploaded.",
+    "ru": "WAV — это 16-битный PCM без потерь, файлы крупнее; MP3 компактнее, но теряет часть деталей. Формат вывода зависит от выбранного кодирования; файлы никуда не загружаются."
+  },
+  "WAV（无损 PCM）": {
+    "en": "WAV (lossless PCM)",
+    "ru": "WAV (PCM без потерь)"
+  },
+  "WAV（无损）": {
+    "en": "WAV (lossless)",
+    "ru": "WAV (без потерь)"
+  },
+  "正在降噪…": {
+    "en": "Reducing noise…",
+    "ru": "Подавление шума…"
+  },
+  "正在编码输出…": {
+    "en": "Encoding output…",
+    "ru": "Кодирование файла…"
+  },
+  "项": {
+    "en": "items",
+    "ru": "элементов"
+  },
+  "项残留": {
+    "en": "leftover items",
+    "ru": "остаточных элементов"
+  },
+  "仍有": {
+    "en": "Still",
+    "ru": "Осталось"
   }
 };

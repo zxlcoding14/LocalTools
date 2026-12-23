@@ -8,12 +8,12 @@
 |---|---|
 | 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图 |
 | PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理 |
-| 音频与视频 | AI 音频识别、AI 视频识别 |
+| 音频与视频 | AI 音频识别、AI 视频识别、视频取帧（九宫格拼图）、视频转 GIF、音频格式转换、音频裁剪拼接、音频压缩、音量调整、音频降噪、音频元数据清除、视频提取音频、视频裁剪、视频压缩与转码、视频静音与替换音轨、图片合成视频、录音与录屏、字幕转换 |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换 |
 
 ## 多语言
 
-默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、42 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、57 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
 ## 本地运行
 
@@ -50,7 +50,11 @@ LocalTools/
 │   ├── tools6.js           # 扩展程序员工具实现
 │   ├── tools7.js           # 元数据无损检测与清除（图片容器 + PDF）
 │   ├── tools8.js           # AI 图片识别（取证规则、生成参数解析与报告导出）
-│   └── tools9.js           # AI 音频/视频识别（ID3/Vorbis/MP4/WebM 元数据取证）
+│   ├── tools9.js           # AI 音频/视频识别（ID3/Vorbis/MP4/WebM 元数据取证）
+│   ├── tools10.js          # 视频取帧 / 九宫格拼图 与 视频转 GIF
+│   ├── tools11.js          # 音频引擎（解码/重采样/WAV·MP3 编码/标签无损清除）+ 格式转换、裁剪拼接、压缩、音量调整、元数据清除
+│   ├── tools12.js          # 字幕转换、录音与录屏、音频降噪（STFT 频谱门限）
+│   └── tools13.js          # 视频提取音频、视频裁剪、视频压缩、静音与替换音轨、图片合成视频（最后加载并启动应用）
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
     ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
@@ -62,7 +66,11 @@ LocalTools/
     ├── xlsx.full.min.js    # XLSX 读写（按需加载）
     ├── mammoth.browser.min.js # DOCX 解析（按需加载）
     ├── html2canvas.min.js  # HTML 渲染成画布（按需加载）
-    └── pptxgen.min.js      # PPTX 生成（按需加载）
+    ├── pptxgen.min.js      # PPTX 生成（按需加载）
+    ├── lame.min.js         # MP3 编码（按需加载，音频工具使用）
+    ├── gif.js              # GIF 编码（视频转 GIF 按需加载）
+    ├── gif.worker.js       # gif.js 编码 Worker
+    └── mp4-muxer.js        # MP4 封装（图片合成视频按需加载，配合 WebCodecs）
 ```
 
 ## Office 互转说明
@@ -94,10 +102,38 @@ LocalTools/
 - 复用图片识别同一套取证判定规则，额外覆盖 Suno、Udio、ElevenLabs、RVC、Stable Audio、Runway、Sora、Veo、Kling / 可灵、Pika、Hailuo / 海螺、Vidu、Seedance、PixVerse 等生成或编辑工具签名；结论同样分为确认 / 高度疑似 / 无法判定。
 - 边界：只做元数据层取证，不做声学频谱或视频画面内容检测；平台转码、上传转存、二次剪辑会清除元数据。
 
+## 音频工具说明
+
+- **音频格式转换**：MP3 / WAV / FLAC / OGG / M4A / AAC 等可被浏览器解码的音频互转，输出 MP3（可选码率 32–320 kbps）或 WAV（16-bit PCM 无损），支持采样率与单声道调整。解码时尽量按文件原始采样率保留（44.1 kHz 素材不会被改写成 48 kHz）。
+- **音频裁剪拼接**：可一次添加多个文件，波形图上拖动选区或用秒数输入起止时间，支持试听选区、按队列顺序拼接、可选 20 ms 淡入淡出，输出单个剪辑或合并文件。
+- **音频压缩**：直接按 MP3 码率或「目标大小 + 单位（KB/MB）」换算码率，可同时降采样与转单声道；目标过小时会夹到最低可用码率 24 kbps 并给出提示。
+- **音量调整**：手动增益（−12 ~ +12 dB）或峰值标准化（−1 / −3 / −6 dBFS）、淡入淡出、倒放与 0.5×–2× 变速（变速会改变音调）。
+- **音频降噪**：自写 STFT 频谱门限（噪声谱由能量最低的 20% 帧估计，可调强度 0–100），只保留原声与降噪后双轨对比试听，适合语音与环境录音；非 AI 分离，强噪声下可能有音乐噪声残留。
+- **音频元数据清除**：查看并无损剥离 MP3（ID3v2 / ID3v1 / APE / Lyrics3）、WAV（RIFF INFO / bext / 其他非音频块）与 FLAC（VORBIS_COMMENT / PADDING / PICTURE）标签，不重新编码音频；清除后复检残留并展示前后 SHA-256 与已移除明细。OGG / M4A 暂不支持无损清除。
+- **字幕转换**：SRT 与 WebVTT 互转，兼容 NOTE / STYLE / REGION 块、时间行附加参数（如 `line:80%`），支持时间轴整体偏移（秒）与倍率缩放，可下载或复制结果。
+- **录音与录屏**：浏览器本地录制麦克风、摄像头（含麦克风）或屏幕（可带系统声音，取决于浏览器共享选项），支持暂停 / 继续与计时，导出 WebM（Opus / VP8·VP9）。需要授予浏览器权限；录屏需在弹窗中选择共享内容。`_headers` 的 Permissions-Policy 已允许同源页面使用摄像头与麦克风（`camera=(self), microphone=(self)`）。
+- 所有音频处理使用 Web Audio 解码、自写 WAV 编码与 `lame.min.js`（按需加载）MP3 编码，全程在本地完成。
+
+## 视频工具说明（tools13）
+
+- **视频提取音频**：从 MP4 / MOV / M4V / WebM / MKV 中解码音轨，可按起止时间截取，导出 MP3 或 WAV（可选码率、采样率、单声道）。
+- **视频裁剪**：滑块定位预览并设为起点 / 终点，或直接输入起止秒数；可选输出分辨率（原尺寸 / 1080p / 720p / 480p）、帧率与画质，保留或移除音频，支持进度显示与中途取消。
+- **视频压缩与转码**：按「目标大小（KB/MB）」或「指定码率（0.5–8 Mbps）」换算并实时重编码为 WebM（VP9/VP8 + Opus），可降分辨率、降帧率、去音频；目标过小或超过上限时给出提示。
+- **视频静音与替换音轨**：静音模式移除全部音轨；替换模式选择新的音频（可循环播放以覆盖更长视频）替换原音轨，导出 WebM。
+- **图片合成视频**：多张图片按列表顺序合成视频（支持上移 / 下移 / 移除、每张时长 0.5–10 秒、直接切换或淡入淡出转场、多种输出尺寸、背景色与帧率）。优先用浏览器 WebCodecs（H.264）+ 本地 `mp4-muxer.js` 导出 **MP4**；浏览器不支持时自动回退为 MediaRecorder 实时录制 WebM 并给出提示。不添加音轨，可导出后再用「视频静音与替换音轨」加背景音乐。
+- 视频裁剪 / 压缩 / 音轨替换均通过 Canvas 取帧 + MediaRecorder 实时重编码完成，处理耗时约等于所选片段时长（期间请保持页面在前台），输出为 WebM；这是因为浏览器端暂无免费、快速、合法的通用 MP4 重编码方案。
+- 视频通过 `blob:` URL 在本地加载与播放，`_headers` 的 CSP 已包含 `media-src 'self' blob:` 与 `worker-src 'self'`。
+
+## 视频取帧与 GIF 说明
+
+- **视频取帧**：支持 MP4 / MOV / M4V / WebM / MKV，可按时间点抽取单帧，或按数量均匀抽帧（1–16 帧）；支持输出 PNG / JPG、选择输出宽度，多个帧可拼成 2–4 列网格图并标注时间戳，支持单帧下载与 ZIP 打包。拼图总宽 / 总高超过 4096px 或像素总量过大时会自动等比缩小。
+- **视频转 GIF**：选择起止时间（可先用预览定位）、帧率（5–24 fps）、宽度、画质与循环方式，使用本地 `gif.js` 的 Web Worker 编码；支持进度显示与取消。为控制内存，单次最多 150 帧，且限制「帧数 × 宽 × 高」总量；GIF 最多 256 色，帧率 / 宽度越高文件越大。
+- 视频通过 `blob:` URL 在本地加载，不经过服务器；`_headers` 的 CSP 已补充 `media-src blob:` 与 `worker-src 'self'`。
+
 ## 隐私说明
 
 所有文件处理都通过浏览器 API（Canvas、Web Crypto、FileReader）和本地 WASM/JS 库完成，**不会发送到任何服务器**。唯一的外部请求发生在首次加载页面时读取本地静态资源；运行期间无上传行为。
 
 ## 依赖许可
 
-pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)、lamejs (LGPL-3.0，MP3 编码)、gif.js (MIT，GIF 编码)。详见各库许可证。
+pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)、lamejs (LGPL-3.0，MP3 编码)、gif.js (MIT，GIF 编码)、mp4-muxer (MIT，MP4 封装)。详见各库许可证。
