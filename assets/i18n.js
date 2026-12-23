@@ -108,7 +108,7 @@ function init(){
     }
     if(!touched.size) return;
     applying=true;
-    try{ for(const n of touched) walkTree(n,()=>{}); }
+    try{ for(const n of touched){ if(n.nodeType===3) translateTextNode(n); else walkTree(n,()=>{}); } }
     finally{ applying=false; }
   });
   mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});

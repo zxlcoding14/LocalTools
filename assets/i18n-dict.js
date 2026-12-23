@@ -2967,5 +2967,97 @@ window.LT_I18N_DICT = {
   "元数据引擎未加载": {
     "en": "Metadata engine not loaded",
     "ru": "Движок метаданных не загружен"
+  },
+  "正向提示词": {
+    "en": "Positive prompt",
+    "ru": "Позитивный промпт"
+  },
+  "反向提示词": {
+    "en": "Negative prompt",
+    "ru": "Негативный промпт"
+  },
+  "音频与视频": {
+    "en": "Audio & Video",
+    "ru": "Аудио и видео"
+  },
+  "AI 元数据取证与音视频处理": {
+    "en": "AI metadata forensics and audio/video processing",
+    "ru": "Исследование метаданных ИИ и обработка аудио/видео"
+  },
+  "音视频全程在本地处理": {
+    "en": "All audio/video processing happens locally",
+    "ru": "Вся обработка аудио и видео выполняется локально"
+  },
+  "AI 音频识别": {
+    "en": "AI Audio Inspector",
+    "ru": "Определение AI в аудио"
+  },
+  "解析 ID3/Vorbis/C2PA/XMP，识别 Suno 等 AI 生成依据": {
+    "en": "Parse ID3/Vorbis/C2PA/XMP to identify AI generation evidence such as Suno",
+    "ru": "Анализ ID3/Vorbis/C2PA/XMP для выявления признаков AI-генерации, например Suno"
+  },
+  "AI 视频识别": {
+    "en": "AI Video Inspector",
+    "ru": "Определение AI в видео"
+  },
+  "解析 MP4/MOV/WebM 元数据与 C2PA，识别 AI 视频生成依据": {
+    "en": "Parse MP4/MOV/WebM metadata and C2PA to identify AI video generation evidence",
+    "ru": "Анализ метаданных MP4/MOV/WebM и C2PA для выявления признаков AI-генерации видео"
+  },
+  "音频": {
+    "en": "Audio",
+    "ru": "Аудио"
+  },
+  "视频": {
+    "en": "Video",
+    "ru": "Видео"
+  },
+  "拖入音频，或点击选择": {
+    "en": "Drop audio files here, or click to select",
+    "ru": "Перетащите аудиофайлы или нажмите для выбора"
+  },
+  "分析 ID3 / Vorbis / C2PA / XMP，识别 Suno、Udio、ElevenLabs 等 AI 生成痕迹": {
+    "en": "Analyze ID3 / Vorbis / C2PA / XMP to detect AI-generation traces from Suno, Udio, ElevenLabs and others",
+    "ru": "Анализ ID3 / Vorbis / C2PA / XMP для поиска следов AI-генерации Suno, Udio, ElevenLabs и др."
+  },
+  "请选择 MP3 / WAV / FLAC / M4A / OGG 音频": {
+    "en": "Please select MP3 / WAV / FLAC / M4A / OGG audio",
+    "ru": "Выберите аудиофайл MP3 / WAV / FLAC / M4A / OGG"
+  },
+  "拖入视频，或点击选择": {
+    "en": "Drop video files here, or click to select",
+    "ru": "Перетащите видеофайлы или нажмите для выбора"
+  },
+  "分析 MP4 / MOV / WebM 元数据、XMP 与 C2PA，识别 Runway、Sora、Veo、可灵等 AI 生成痕迹": {
+    "en": "Analyze MP4 / MOV / WebM metadata, XMP and C2PA to detect AI-generation traces from Runway, Sora, Veo, Kling and others",
+    "ru": "Анализ метаданных MP4 / MOV / WebM, XMP и C2PA для поиска следов AI-генерации Runway, Sora, Veo, Kling и др."
+  },
+  "请选择 MP4 / MOV / WebM / MKV 视频": {
+    "en": "Please select MP4 / MOV / WebM / MKV video",
+    "ru": "Выберите видеофайл MP4 / MOV / WebM / MKV"
+  },
+  "⚠️ 本工具基于元数据与容器结构取证，不分析内容本身。平台转码、社交平台上传或二次剪辑会清除元数据；频谱/像素级 AI 检测不在本工具能力范围内。": {
+    "en": "⚠️ This tool examines metadata and container structures only, not the content itself. Platform transcoding, social media uploads or re-editing remove metadata; spectral or pixel-level AI detection is outside its scope.",
+    "ru": "⚠️ Инструмент исследует только метаданные и структуру контейнера, а не само содержимое. Транскодирование, загрузка в соцсети или повторный монтаж удаляют метаданные; спектральное или попиксельное определение ИИ не входит в его возможности."
+  },
+  "媒体技术信息": {
+    "en": "Media technical info",
+    "ru": "Техническая информация о медиа"
+  },
+  "技术信息": {
+    "en": "Technical info",
+    "ru": "Технические данные"
+  },
+  "时长": {
+    "en": "Duration",
+    "ru": "Длительность"
+  },
+  "未发现 AI 相关元数据。平台转码、上传转存或二次导出会清除元数据，此结果不代表内容一定不是 AI 生成。": {
+    "en": "No AI-related metadata was found. Platform transcoding, re-uploading or re-exporting removes metadata, so this result does not prove the content is not AI-generated.",
+    "ru": "Метаданные, связанные с ИИ, не найдены. Транскодирование, повторная загрузка или экспорт удаляют метаданные, поэтому результат не доказывает, что контент создан не ИИ."
+  },
+  "AI 生成软件签名": {
+    "en": "AI generator software signature",
+    "ru": "Подпись ПО для AI-генерации"
   }
 };

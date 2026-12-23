@@ -49,10 +49,14 @@ const TOOLS = [
   {id:'word-to-pdf',    group:'pdf', icon:'➡️', name:'Word 转 PDF',  desc:'DOCX 内容转 PDF，自动按 A4 分页'},
   {id:'excel-to-pdf',   group:'pdf', icon:'📑', name:'Excel 转 PDF', desc:'XLS/XLSX/CSV 表格转 PDF，自动适配页宽'},
   {id:'pdf-metadata',   group:'pdf', icon:'🧹', name:'PDF 元数据清理', desc:'查看并清除作者、日期、XMP 与 C2PA 凭证'},
+  // 音频与视频
+  {id:'audio-ai-detect', group:'media', icon:'🎧', name:'AI 音频识别', desc:'解析 ID3/Vorbis/C2PA/XMP，识别 Suno 等 AI 生成依据'},
+  {id:'video-ai-detect', group:'media', icon:'🎬', name:'AI 视频识别', desc:'解析 MP4/MOV/WebM 元数据与 C2PA，识别 AI 视频生成依据'},
 ];
 const GROUPS = [
   {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印', note:'全部在浏览器本地处理'},
   {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转', note:'转换全程在本地完成'},
+  {id:'media', icon:'🎬', name:'音频与视频', desc:'AI 元数据取证与音视频处理', note:'音视频全程在本地处理'},
   {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成', note:'零后端，数据不出浏览器'},
 ];
 const TOOL_META = {
@@ -68,7 +72,8 @@ const TOOL_META = {
   'pdf-to-image':['PNG','ZIP'], 'pdf-compress':['压缩','体积'], 'pdf-rotate':['批量','旋转'],
   'pdf-delete':['页码','删除'], 'pdf-watermark':['中文','水印'], 'pdf-text':['文本','TXT'],
   'pdf-to-word':['DOCX','可编辑'], 'pdf-to-excel':['XLSX','表格'], 'pdf-to-ppt':['PPTX','高保真'],
-  'word-to-pdf':['DOCX','A4'], 'excel-to-pdf':['XLSX','CSV'], 'pdf-metadata':['隐私','XMP']
+  'word-to-pdf':['DOCX','A4'], 'excel-to-pdf':['XLSX','CSV'], 'pdf-metadata':['隐私','XMP'],
+  'audio-ai-detect':['音频','取证','AI 检测'], 'video-ai-detect':['视频','C2PA','AI 检测']
 };
 TOOLS.forEach(t=>{t.tags=TOOL_META[t.id]||[];});
 const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-split','dev-json','dev-base64'];

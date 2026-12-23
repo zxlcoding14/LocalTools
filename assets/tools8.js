@@ -83,7 +83,29 @@ const GEN_LIST=[
   {name:'Seedream',re:/seedream|doubao|即梦|jimeng/i,strict:true},
   {name:'Qwen Image',re:/qwen[\s_-]?image|通义万相/i,strict:true},
   {name:'Kling',re:/\bkling\b|可灵|kolors/i,strict:true},
-  {name:'Stability AI',re:/stability\s*ai|stabilityai/i,strict:true}
+  {name:'Stability AI',re:/stability\s*ai|stabilityai/i,strict:true},
+  {name:'Suno',re:/\bsuno(?:\s*ai)?\b/i,strict:true},
+  {name:'Udio',re:/\budio\b/i,strict:true},
+  {name:'ElevenLabs',re:/eleven\s*labs|elevenlabs/i,strict:true},
+  {name:'Murf AI',re:/\bmurf(?:\s*ai)?\b/i,strict:true},
+  {name:'PlayHT',re:/play\.ht|\bplayht\b/i,strict:true},
+  {name:'Resemble AI',re:/resemble\s*ai|resemble\.ai/i,strict:true},
+  {name:'RVC',re:/\brvc\b|retrieval[- ]based voice/i,strict:true},
+  {name:'So-VITS-SVC',re:/so[\s_-]?vits[\s_-]?svc|so[- ]vits/i,strict:true},
+  {name:'GPT-SoVITS',re:/gpt[\s_-]?so[\s_-]?vits/i,strict:true},
+  {name:'Fish Audio',re:/fish\s*audio|fish[- ]speech/i,strict:true},
+  {name:'Stable Audio',re:/stable\s*audio/i,strict:true},
+  {name:'MusicGen',re:/musicgen|audiocraft/i,strict:true},
+  {name:'Mureka',re:/mureka/i,strict:true},
+  {name:'Runway',re:/\brunway(?:\s*ml)?\b|gen-[234]\b/i,strict:false},
+  {name:'OpenAI Sora',re:/\bsora\b/i,strict:true},
+  {name:'Google Veo',re:/\bveo\s*[123]?\b/i,strict:false},
+  {name:'Pika',re:/\bpika(?:\s*labs)?\b/i,strict:false},
+  {name:'Luma Dream Machine',re:/luma\s*(?:ai|labs|dream)|dream\s*machine/i,strict:true},
+  {name:'Hailuo AI',re:/hailuo|海螺\s*ai|minimax.*video/i,strict:true},
+  {name:'Vidu',re:/\bvidu\b/i,strict:true},
+  {name:'Seedance',re:/seedance|即梦.*视频/i,strict:true},
+  {name:'PixVerse',re:/pixverse/i,strict:true}
 ];
 function findGenerators(text,strictOnly){
   const names=[];
@@ -94,7 +116,7 @@ function findGenerators(text,strictOnly){
   return names;
 }
 
-const C2PA_AI_RE=/(trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|algorithmicMedia|adobe\s*firefly|\bfirefly\b|openai|dall[\s._·-]?e\b|midjourney|stable[\s_-]?diffusion|comfyui|novelai|invokeai|generative\s*(?:fill|expand|remove|layer)|\bsynthid\b|\bimagen\b|\bgemini\b|\bgrok\b|\bkrea\b|leonardo|dreamstudio|\bsora\b|\bveo\b)/gi;
+const C2PA_AI_RE=/(trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|algorithmicMedia|adobe\s*firefly|\bfirefly\b|openai|dall[\s._·-]?e\b|midjourney|stable[\s_-]?diffusion|comfyui|novelai|invokeai|generative\s*(?:fill|expand|remove|layer)|\bsynthid\b|\bimagen\b|\bgemini\b|\bgrok\b|\bkrea\b|leonardo|dreamstudio|\bsora\b|\bveo\b|\bsuno\b|\budio\b|eleven\s*labs|runway|\bkling\b|\bpika\b|hailuo|vidu|seedance|pixverse)/gi;
 function c2paMarkers(text){
   const out=[],seen=new Set();
   let m;
@@ -106,7 +128,7 @@ function c2paMarkers(text){
   return out;
 }
 
-const SPECIAL_FIELDS=/(?:^|[:_])(Software|CreatorTool|Generator|GeneratorTool|ProcessingSoftware|softwareAgent)$/i;
+const SPECIAL_FIELDS=/(?:^|[:_\s])(Software|CreatorTool|Generator|GeneratorTool|ProcessingSoftware|softwareAgent|WritingApp|Encoder(?:\s*settings)?)(?:\s*\([^)]*\))?$/i;
 const PARAM_FIELDS=/^(prompt|negative_prompt|negativeprompt|uc|seed|steps|sampler|sampler_name|cfg|cfg_scale|scale|workflow|parameters)$/i;
 
 function fieldOf(it){
@@ -309,11 +331,11 @@ function analyze(items,probe){
       touch();
     }
 
-    /* 7. AI 绘图软件签名字段 */
+    /* 7. AI 生成软件签名字段 */
     const gensAll=findGenerators(val,false);
     const isSoftwareField=SPECIAL_FIELDS.test(fld)||SPECIAL_FIELDS.test(key);
     if(!touched&&gensAll.length&&isSoftwareField){
-      add('hard','AI 绘图软件签名',key,gensAll.join(', '),it.block,'Software、CreatorTool 或 Generator 等字段直接写着 AI 生成工具名称。');
+      add('hard','AI 生成软件签名',key,gensAll.join(', '),it.block,'Software、CreatorTool 或 Generator 等字段直接写着 AI 生成工具名称。');
       touch();
     }
 
@@ -369,7 +391,7 @@ const VERDICT={
   likely:['高度疑似 AI 生成/编辑','发现 AI 工具链线索，但没有直接的生成声明，判定为高度疑似。'],
   unclear:['未发现 AI 线索 · 无法判定','未发现 AI 相关元数据。截图、社交平台转存或二次导出会清除元数据，此结果不代表图片一定不是 AI 生成。']
 };
-const PARAM_ROWS=[['prompt','提示词'],['negativePrompt','负面提示词'],['sampler','采样器'],['steps','步数'],['seed','种子'],['cfg','CFG Scale'],['model','模型'],['modelHash','模型哈希'],['size','图片尺寸'],['version','版本'],['workflowNodes','工作流节点']];
+const PARAM_ROWS=[['sampler','采样器'],['steps','步数'],['seed','种子'],['cfg','CFG Scale'],['model','模型'],['modelHash','模型哈希'],['size','图片尺寸'],['version','版本'],['workflowNodes','工作流节点']];
 
 function renderEvidence(ev){
   if(!ev.length)return `<div class="ai-empty">未命中任何 AI 相关元数据参数</div>`;
@@ -379,10 +401,22 @@ function renderEvidence(ev){
     <div class="ev-why">${esc(r.why)}</div>
   </div>`).join('')).join('');
 }
+function renderPromptBlock(kind,text){
+  const full=String(text==null?'':text);
+  if(!full.trim())return '';
+  const pos=kind==='pos';
+  return `<div class="ai-prompt ai-prompt-${kind}">
+    <div class="ai-prompt-h"><span class="ai-prompt-tag">${pos?'正向提示词':'反向提示词'}</span><button class="ai-copy" type="button" data-copy>复制</button></div>
+    <div class="ai-prompt-text" data-no-i18n data-full="${esc(full)}">${esc(clip(full,1200))}</div>
+  </div>`;
+}
 function renderParams(p){
+  p=p||{};
+  const prompts=renderPromptBlock('pos',p.prompt)+renderPromptBlock('neg',p.negativePrompt);
   const rows=PARAM_ROWS.filter(([k])=>p[k]!==undefined&&p[k]!==null&&String(p[k]).trim()!=='');
-  if(!rows.length)return '';
+  if(!prompts&&!rows.length)return '';
   return `<div class="ai-params"><div class="ai-sec-h">解析出的生成参数</div>
+    ${prompts?`<div class="ai-prompts">${prompts}</div>`:''}
     ${rows.map(([k,label])=>`<div class="ai-param"><span class="ai-pk">${label}</span><div class="ai-pv" data-no-i18n>${esc(clip(String(p[k]),1200))}</div></div>`).join('')}
   </div>`;
 }
@@ -456,6 +490,14 @@ L.register('img-ai-detect',root=>{
     <div id="out"></div>
     <div class="meta-disclaimer" style="margin-top:14px">⚠️ 本工具基于元数据与容器结构取证，不分析像素内容。截图、转存或二次导出会清除元数据；像素级隐形水印（如 SynthID）与纯像素 AI 检测不在本工具能力范围内。</div>`;
   const input=$('#file',root),drop=$('#drop',root),list=$('#list',root),acts=$('#acts',root),out=$('#out',root);
+  out.addEventListener('click',async e=>{
+    const b=e.target.closest&&e.target.closest('.ai-copy');
+    if(!b)return;
+    const box=b.closest('.ai-prompt'),t=box&&box.querySelector('.ai-prompt-text');
+    if(!t)return;
+    try{ await navigator.clipboard.writeText(t.dataset.full||t.textContent); toast('已复制'); }
+    catch(err){ toast('复制失败，请手动选择文本'); }
+  });
 
   function okFile(f){return /^image\/(jpeg|png|webp|gif)$/i.test(f.type)||/\.(jpe?g|png|webp|gif)$/i.test(f.name);}
   function renderList(){
@@ -537,6 +579,6 @@ L.register('img-ai-detect',root=>{
 });
 
 /* 供测试或二次开发只读调用 */
-window.LT_AI={analyze,analyzeFile,probeImage};
+window.LT_AI={analyze,analyzeFile,probeImage,analyzeItems:analyze};
 
 })();

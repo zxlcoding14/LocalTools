@@ -8,11 +8,12 @@
 |---|---|
 | 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图 |
 | PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理 |
+| 音频与视频 | AI 音频识别、AI 视频识别 |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换 |
 
 ## 多语言
 
-默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、40 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、42 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
 ## 本地运行
 
@@ -48,7 +49,8 @@ LocalTools/
 │   ├── tools5.js           # PDF 与 Office 互转实现
 │   ├── tools6.js           # 扩展程序员工具实现
 │   ├── tools7.js           # 元数据无损检测与清除（图片容器 + PDF）
-│   └── tools8.js           # AI 图片识别（取证规则、生成参数解析与报告导出）
+│   ├── tools8.js           # AI 图片识别（取证规则、生成参数解析与报告导出）
+│   └── tools9.js           # AI 音频/视频识别（ID3/Vorbis/MP4/WebM 元数据取证）
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
     ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
@@ -85,10 +87,17 @@ LocalTools/
 - 解析生成参数：提示词、负面提示词、采样器、步数、种子、CFG Scale、模型 / 模型哈希、尺寸、版本与工作流节点数。
 - 边界：仅基于元数据与容器结构取证，不做像素内容检测；截图、社交平台转存或二次导出会清除元数据，此时只能得出「无法判定」；无元数据不代表图片一定不是 AI 生成。
 
+## AI 音频 / 视频识别说明
+
+- 支持音频 MP3 / WAV / FLAC / M4A / OGG 与视频 MP4 / MOV / M4V / WebM / MKV：只读分析元数据与容器结构，支持批量与导出 JSON 报告。
+- 解析范围：MP3 ID3v2/ID3v1、WAV RIFF INFO / bext、FLAC 与 OGG 的 Vorbis Comment / OpusTags、M4A ilst、MP4/MOV 的 ilst 与 `uuid` 盒（XMP、C2PA 清单）、WebM EBML（WritingApp、Tags）。
+- 复用图片识别同一套取证判定规则，额外覆盖 Suno、Udio、ElevenLabs、RVC、Stable Audio、Runway、Sora、Veo、Kling / 可灵、Pika、Hailuo / 海螺、Vidu、Seedance、PixVerse 等生成或编辑工具签名；结论同样分为确认 / 高度疑似 / 无法判定。
+- 边界：只做元数据层取证，不做声学频谱或视频画面内容检测；平台转码、上传转存、二次剪辑会清除元数据。
+
 ## 隐私说明
 
 所有文件处理都通过浏览器 API（Canvas、Web Crypto、FileReader）和本地 WASM/JS 库完成，**不会发送到任何服务器**。唯一的外部请求发生在首次加载页面时读取本地静态资源；运行期间无上传行为。
 
 ## 依赖许可
 
-pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)。详见各库许可证。
+pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)、lamejs (LGPL-3.0，MP3 编码)、gif.js (MIT，GIF 编码)。详见各库许可证。
