@@ -1869,8 +1869,8 @@ window.LT_I18N_DICT = {
     "ru": "Не удалось изменить масштаб"
   },
   "清除失败": {
-    "en": "Clear Failed.",
-    "ru": "Не удалось очистить"
+    "en": "Cleaning failed",
+    "ru": "Ошибка очистки"
   },
   " 张）。": {
     "en": "Pcs",
@@ -2471,5 +2471,213 @@ window.LT_I18N_DICT = {
   "附件": {
     "en": "Attachment",
     "ru": "Вложение"
+  },
+  "AI 元数据清除": {
+    "en": "AI Metadata Cleaner",
+    "ru": "Очистка AI-метаданных"
+  },
+  "查看并无损移除 C2PA、AI 标签、提示词与 EXIF/GPS": {
+    "en": "Inspect and losslessly strip C2PA, AI labels, prompts and EXIF/GPS",
+    "ru": "Просмотр и безпотерьное удаление C2PA, AI-меток, промптов и EXIF/GPS"
+  },
+  "PDF 元数据清理": {
+    "en": "PDF Metadata Cleaner",
+    "ru": "Очистка метаданных PDF"
+  },
+  "查看并清除作者、日期、XMP 与 C2PA 凭证": {
+    "en": "Inspect and remove author, dates, XMP and C2PA credentials",
+    "ru": "Просмотр и удаление автора, дат, XMP и учётных данных C2PA"
+  },
+  "C2PA": {
+    "en": "C2PA",
+    "ru": "C2PA"
+  },
+  "无损": {
+    "en": "Lossless",
+    "ru": "Без потерь"
+  },
+  "XMP": {
+    "en": "XMP",
+    "ru": "XMP"
+  },
+  "检测 C2PA / AI 标签 / 提示词 / EXIF / GPS，无损剥离且不重新编码": {
+    "en": "Detect C2PA / AI labels / prompts / EXIF / GPS and strip them losslessly without re-encoding",
+    "ru": "Обнаруживает C2PA / AI-метки / промпты / EXIF / GPS и удаляет их без потерь и перекодирования"
+  },
+  "查看并清除作者、标题、日期、XMP 与 C2PA 凭证，页面内容不变": {
+    "en": "Inspect and remove author, title, dates, XMP and C2PA credentials; page content stays intact",
+    "ru": "Просмотр и удаление автора, заголовка, дат, XMP и C2PA; содержимое страниц не меняется"
+  },
+  "拖入 PDF，或点击选择": {
+    "en": "Drop a PDF or click to select",
+    "ru": "Перетащите PDF или нажмите, чтобы выбрать"
+  },
+  "无损清除全部元数据": {
+    "en": "Strip all metadata losslessly",
+    "ru": "Удалить все метаданные без потерь"
+  },
+  "清除全部 PDF 元数据": {
+    "en": "Remove all PDF metadata",
+    "ru": "Удалить все метаданные PDF"
+  },
+  "检测结果（仅列出内容，不改动原图）": {
+    "en": "Inspection results (read-only; original image is untouched)",
+    "ru": "Результаты проверки (только просмотр, исходное изображение не изменено)"
+  },
+  "检测结果（仅列出内容，不改动原文件）": {
+    "en": "Inspection results (read-only; original file is untouched)",
+    "ru": "Результаты проверки (только просмотр, исходный файл не изменён)"
+  },
+  "请选择 JPG / PNG / WebP / GIF 图片": {
+    "en": "Please choose a JPG / PNG / WebP / GIF image",
+    "ru": "Выберите изображение JPG / PNG / WebP / GIF"
+  },
+  "暂不支持此格式的无损清理，请使用 JPG / PNG / WebP / GIF": {
+    "en": "Lossless cleaning is not supported for this format; use JPG / PNG / WebP / GIF",
+    "ru": "Безпотерьная очистка не поддерживается для этого формата; используйте JPG / PNG / WebP / GIF"
+  },
+  "不是有效的 JPEG 文件": {
+    "en": "Not a valid JPEG file",
+    "ru": "Недействительный файл JPEG"
+  },
+  "不是有效的 PNG 文件": {
+    "en": "Not a valid PNG file",
+    "ru": "Недействительный файл PNG"
+  },
+  "不是有效的 WebP 文件": {
+    "en": "Not a valid WebP file",
+    "ru": "Недействительный файл WebP"
+  },
+  "不是有效的 GIF 文件": {
+    "en": "Not a valid GIF file",
+    "ru": "Недействительный файл GIF"
+  },
+  "JPEG 段长度异常，文件可能损坏": {
+    "en": "Invalid JPEG segment length; file may be corrupted",
+    "ru": "Некорректная длина сегмента JPEG; файл повреждён"
+  },
+  "PNG 数据块长度异常，文件可能损坏": {
+    "en": "Invalid PNG chunk length; file may be corrupted",
+    "ru": "Некорректная длина блока PNG; файл повреждён"
+  },
+  "WebP 块长度异常，文件可能损坏": {
+    "en": "Invalid WebP chunk length; file may be corrupted",
+    "ru": "Некорректная длина блока WebP; файл повреждён"
+  },
+  "PDF 引擎未加载": {
+    "en": "PDF engine is not loaded",
+    "ru": "Движок PDF не загружен"
+  },
+  "解析失败": {
+    "en": "Inspection failed",
+    "ru": "Ошибка анализа"
+  },
+  "不可用": {
+    "en": "Unavailable",
+    "ru": "Недоступно"
+  },
+  "未检测到可移除的元数据": {
+    "en": "No removable metadata detected",
+    "ru": "Удаляемых метаданных не обнаружено"
+  },
+  "正在解析元数据… (": {
+    "en": "Inspecting metadata… (",
+    "ru": "Анализ метаданных… ("
+  },
+  "清除中… (": {
+    "en": "Cleaning… (",
+    "ru": "Очистка… ("
+  },
+  " 个文件 · 发现": {
+    "en": " file(s) · ",
+    "ru": " файл(ов) · найдено "
+  },
+  "✅ 已移除 ": {
+    "en": "✅ Removed ",
+    "ru": "✅ Удалено "
+  },
+  " 项可移除元数据": {
+    "en": " removable metadata items",
+    "ru": " удаляемых метаданных"
+  },
+  " 个失败": {
+    "en": " failed",
+    "ru": " с ошибкой"
+  },
+  " 项可移除": {
+    "en": " removable",
+    "ru": " удаляемых"
+  },
+  " 项残留": {
+    "en": " remaining",
+    "ru": " осталось"
+  },
+  " 个处理失败：": {
+    "en": " files failed:",
+    "ru": " файлов не обработано:"
+  },
+  " 项元数据 · ": {
+    "en": " metadata items · ",
+    "ru": " элементов метаданных · "
+  },
+  "已移除的内容 (": {
+    "en": "Removed items (",
+    "ru": "Удалённые элементы ("
+  },
+  " 项) 与哈希校验": {
+    "en": " items) & hash verification",
+    "ru": " элементов) и проверка хэша"
+  },
+  "SHA-256 原文件：": {
+    "en": "SHA-256 original: ",
+    "ru": "SHA-256 исходный: "
+  },
+  "SHA-256 清理后：": {
+    "en": "SHA-256 cleaned: ",
+    "ru": "SHA-256 после очистки: "
+  },
+  "AI 溯源与生成参数": {
+    "en": "AI provenance & generation parameters",
+    "ru": "AI-происхождение и параметры генерации"
+  },
+  "相机 / GPS / 作者信息": {
+    "en": "Camera / GPS / author details",
+    "ru": "Камера / GPS / автор"
+  },
+  "其他元数据": {
+    "en": "Other metadata",
+    "ru": "Другие метаданные"
+  },
+  "有意保留的技术字段": {
+    "en": "Technical fields intentionally kept",
+    "ru": "Технические поля, оставленные намеренно"
+  },
+  "Content Credentials 溯源清单": {
+    "en": "Content Credentials manifest",
+    "ru": "Манифест Content Credentials"
+  },
+  "JFIF / Adobe 信息": {
+    "en": "JFIF / Adobe header",
+    "ru": "Заголовок JFIF / Adobe"
+  },
+  "色彩配置（保留）": {
+    "en": "Color profile (kept)",
+    "ru": "Цветовой профиль (сохранён)"
+  },
+  "像素数据未重新编码，画质零损失": {
+    "en": "Pixel data copied verbatim, zero quality loss",
+    "ru": "Пиксельные данные скопированы без изменений, потеря качества равна нулю"
+  },
+  "页面内容保持不变": {
+    "en": "Page content stays intact",
+    "ru": "Содержимое страниц не меняется"
+  },
+  "⚠️ SynthID 等嵌入在像素中的隐形水印不属于元数据，无法通过本工具移除；移除元数据也不保证社交平台一定不显示 AI 标签。": {
+    "en": "⚠️ Invisible watermarks embedded in pixels (such as SynthID) are not metadata and cannot be removed by this tool; removing metadata does not guarantee that social platforms will not show an AI label.",
+    "ru": "⚠️ Невидимые водяные знаки в пикселях (например SynthID) не являются метаданными и не удаляются этим инструментом; удаление метаданных не гарантирует отсутствие AI-метки в соцсетях."
+  },
+  "页，页面内容保持不变": {
+    "en": " pages, page content stays intact",
+    "ru": " стр., содержимое страниц не меняется"
   }
 };

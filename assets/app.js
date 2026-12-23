@@ -11,6 +11,7 @@ const TOOLS = [
   {id:'img-convert',  group:'image',  icon:'🔄', name:'图片格式转换', desc:'JPG/PNG/WebP/BMP 格式互转'},
   {id:'img-resize',   group:'image',  icon:'📐', name:'图片缩放',     desc:'按比例或指定尺寸缩放图片'},
   {id:'img-exif',     group:'image',  icon:'🔒', name:'去除 EXIF',    desc:'一键清除图片元数据与隐私信息'},
+  {id:'img-ai-metadata',group:'image',icon:'🧹', name:'AI 元数据清除',desc:'查看并无损移除 C2PA、AI 标签、提示词与 EXIF/GPS'},
   {id:'img-crop',     group:'image',  icon:'✂️', name:'图片裁剪',     desc:'自由框选与常用比例，支持证件照尺寸'},
   {id:'img-rotate',   group:'image',  icon:'🔃', name:'旋转与翻转',   desc:'批量 90°/180° 旋转、水平与垂直翻转'},
   {id:'img-watermark',group:'image',  icon:'💧', name:'图片加水印',   desc:'文字水印支持中文，可调透明度与平铺'},
@@ -46,6 +47,7 @@ const TOOLS = [
   {id:'pdf-to-ppt',     group:'pdf', icon:'📽️', name:'PDF 转 PPT',   desc:'每页高清图片嵌入，生成 PPTX'},
   {id:'word-to-pdf',    group:'pdf', icon:'➡️', name:'Word 转 PDF',  desc:'DOCX 内容转 PDF，自动按 A4 分页'},
   {id:'excel-to-pdf',   group:'pdf', icon:'📑', name:'Excel 转 PDF', desc:'XLS/XLSX/CSV 表格转 PDF，自动适配页宽'},
+  {id:'pdf-metadata',   group:'pdf', icon:'🧹', name:'PDF 元数据清理', desc:'查看并清除作者、日期、XMP 与 C2PA 凭证'},
 ];
 const GROUPS = [
   {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印', note:'全部在浏览器本地处理'},
@@ -54,7 +56,7 @@ const GROUPS = [
 ];
 const TOOL_META = {
   'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
-  'img-exif':['隐私','批量'], 'img-crop':['比例','证件照'], 'img-rotate':['批量','旋转'],
+  'img-exif':['隐私','批量'], 'img-ai-metadata':['C2PA','无损'], 'img-crop':['比例','证件照'], 'img-rotate':['批量','旋转'],
   'img-watermark':['中文','批量'], 'img-grid':['切图','ZIP'],
   'dev-json':['JSON','校验'], 'dev-base64':['编码','UTF-8'], 'dev-hash':['SHA','加密'],
   'dev-qrcode':['PNG','SVG'], 'dev-uuid':['批量','随机'], 'dev-timestamp':['UTC','ISO'],
@@ -65,7 +67,7 @@ const TOOL_META = {
   'pdf-to-image':['PNG','ZIP'], 'pdf-compress':['压缩','体积'], 'pdf-rotate':['批量','旋转'],
   'pdf-delete':['页码','删除'], 'pdf-watermark':['中文','水印'], 'pdf-text':['文本','TXT'],
   'pdf-to-word':['DOCX','可编辑'], 'pdf-to-excel':['XLSX','表格'], 'pdf-to-ppt':['PPTX','高保真'],
-  'word-to-pdf':['DOCX','A4'], 'excel-to-pdf':['XLSX','CSV']
+  'word-to-pdf':['DOCX','A4'], 'excel-to-pdf':['XLSX','CSV'], 'pdf-metadata':['隐私','XMP']
 };
 TOOLS.forEach(t=>{t.tags=TOOL_META[t.id]||[];});
 const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-split','dev-json','dev-base64'];

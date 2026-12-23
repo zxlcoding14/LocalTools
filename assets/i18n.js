@@ -34,15 +34,18 @@ function t(s){
   }
   return out;
 }
+function skipEl(el){
+  return !!(el && (SKIP_TAGS.test(el.tagName) || el.hasAttribute?.('data-no-i18n') || el.closest?.('[data-no-i18n]')));
+}
 function translateTextNode(node){
   const parent=node.parentElement;
-  if(parent && SKIP_TAGS.test(parent.tagName)) return;
+  if(skipEl(parent)) return;
   if(!textOrig.has(node)) textOrig.set(node,node.nodeValue);
   const next=t(textOrig.get(node));
   if(next!==node.nodeValue) node.nodeValue=next;
 }
 function translateAttrs(el){
-  if(SKIP_TAGS.test(el.tagName)) return;
+  if(skipEl(el)) return;
   let map=attrOrig.get(el);
   if(!map){map=new Map();attrOrig.set(el,map);}
   for(const a of ATTRS){
@@ -57,7 +60,7 @@ function walkTree(root,fn){
   if(!root) return;
   if(root.nodeType===3){fn(root);return;}
   if(root.nodeType!==1) return;
-  if(SKIP_TAGS.test(root.tagName)) return;
+  if(skipEl(root)) return;
   fn(root);
   if(root.querySelectorAll){
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);

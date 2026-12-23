@@ -6,13 +6,13 @@
 
 | 分类 | 工具 |
 |---|---|
-| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、图片裁剪、旋转与翻转、图片加水印、九宫格切图 |
-| PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF |
+| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图 |
+| PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理 |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换 |
 
 ## 多语言
 
-默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、37 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、39 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
 ## 本地运行
 
@@ -46,7 +46,8 @@ LocalTools/
 │   ├── tools3.js           # 常用 PDF 扩展工具实现
 │   ├── tools4.js           # 扩展图片工具实现
 │   ├── tools5.js           # PDF 与 Office 互转实现
-│   └── tools6.js           # 扩展程序员工具实现
+│   ├── tools6.js           # 扩展程序员工具实现
+│   └── tools7.js           # 元数据无损检测与清除（图片容器 + PDF）
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
     ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
@@ -67,6 +68,13 @@ LocalTools/
 - PDF → Word / Excel 基于文本坐标重建，文本型 PDF 可编辑；扫描件（图片型 PDF）无文本层，需 OCR，暂不支持。
 - PDF → PPT 为每页高清图片嵌入（视觉保真、文字不可编辑）；暂不支持 PPT → PDF。
 - Word → PDF 仅支持 `.docx`，按内容重建排版，与 Word 原貌可能存在差异；Excel → PDF 支持 `.xlsx / .xls / .csv`，自动适配页宽与分页，不保留复杂样式与公式重算。
+
+## 元数据检测与清除说明
+
+- **AI 元数据清除**支持 JPG / PNG / WebP / GIF：直接解析容器字节并剥离 C2PA / JUMBF、XMP / IPTC 中的 AI 标签与生成参数（提示词、种子、工作流）、EXIF / GPS、注释；图片像素数据原样拷贝，**不重新编码、画质零损失**，并保留 JFIF、ICC 色彩配置与 Adobe APP14。
+- 选择文件后先展示「检测清单」，清除后展示「已移除的内容」逐条明细、复检残留数与前后 SHA-256，支持批量 ZIP。
+- **PDF 元数据清理**清除 Info 字典（标题、作者、主题、关键词、创建/修改时间等）与目录/页面级 XMP（含 C2PA 凭证），页面内容保持不变。
+- 边界：SynthID 等嵌入在像素中的隐形水印不属于元数据，无法移除；移除元数据不保证社交平台一定不显示 AI 标签。HEIC / AVIF 暂不支持无损剥离。
 
 ## 隐私说明
 

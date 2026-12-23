@@ -354,6 +354,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .card p{min-height:0}
   .quick-grid{grid-template-columns:1fr}
 }
+/* 元数据检测与清除 */
+.meta-summary{padding:12px 14px;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--text-2);font-size:13px;margin-bottom:12px}
+.meta-summary b{color:var(--accent)}
+.meta-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.meta-card-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.meta-card-h b{flex:1;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta-card-h>span{font-size:12px;color:var(--text-3)}
+.meta-cat{margin-top:10px;border-left:3px solid var(--border-2);padding-left:10px}
+.meta-ai{border-left-color:var(--danger)}
+.meta-privacy{border-left-color:var(--warn)}
+.meta-keep{border-left-color:var(--ok)}
+.meta-cat-h{font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:6px}
+.meta-cat-h span{display:inline-block;margin-left:4px;font-size:11px;color:var(--text-3);font-weight:500}
+.meta-row{display:grid;grid-template-columns:minmax(110px,210px) minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:6px;background:var(--surface-2);font-size:12px;margin-bottom:4px}
+.meta-k{font-family:var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.meta-v{color:var(--text-2);overflow-wrap:anywhere;word-break:break-word}
+.meta-b{color:var(--text-3);font-size:11px;white-space:nowrap}
+.meta-details{margin-top:10px}
+.meta-details summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--accent);padding:4px 0}
+.meta-hash{font-family:var(--mono);font-size:11px;color:var(--text-3);margin-top:8px;line-height:1.6;overflow-wrap:anywhere}
+.meta-disclaimer{font-size:12px;line-height:1.55;color:var(--warn);margin-bottom:12px}
+@media(max-width:640px){
+  .meta-row{grid-template-columns:1fr;gap:2px}
+  .meta-b{white-space:normal}
+  .meta-card{padding:12px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
