@@ -7,7 +7,7 @@
 /* ---------- 工具注册 ---------- */
 const TOOLS = [
   // 图片
-  {id:'img-compress', group:'image',  icon:'🗜️', name:'图片压缩',     desc:'按质量压缩 JPG/PNG/WebP，实时预览体积'},
+  {id:'img-compress', group:'image',  icon:'🗜️', name:'图片压缩',     desc:'按质量或指定大小（如 200K/1M）压缩，实时预览体积'},
   {id:'img-convert',  group:'image',  icon:'🔄', name:'图片格式转换', desc:'JPG/PNG/WebP/BMP 格式互转'},
   {id:'img-resize',   group:'image',  icon:'📐', name:'图片缩放',     desc:'按比例或指定尺寸缩放图片'},
   {id:'img-exif',     group:'image',  icon:'🔒', name:'去除 EXIF',    desc:'一键清除图片元数据与隐私信息'},
