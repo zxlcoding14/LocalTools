@@ -331,7 +331,6 @@ L.register('pdf-text', root=>{
   };
 });
 
-/* 全部工具注册完成后启动 */
-window.LT.boot();
+/* 启动由 tools4.js 末尾统一触发 */
 
 })();

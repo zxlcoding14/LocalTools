@@ -193,6 +193,18 @@ input[type=file]{display:none}
 
 /* range */
 input[type=range]{width:100%;accent-color:var(--accent)}
+
+/* 图片裁剪交互区 */
+.crop-stage{position:relative;display:inline-block;max-width:100%;margin:14px 0;line-height:0;user-select:none;
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-2);cursor:crosshair;touch-action:none}
+.crop-stage img{display:block;max-width:100%;max-height:60vh;pointer-events:none}
+.crop-box{position:absolute;box-sizing:border-box;border:2px solid var(--accent);
+  box-shadow:0 0 0 9999px rgba(0,0,0,.48);cursor:move;background:rgba(255,255,255,.04)}
+.crop-h{position:absolute;width:12px;height:12px;background:var(--accent);border:2px solid var(--surface);border-radius:3px}
+.crop-h[data-c=nw]{left:-6px;top:-6px;cursor:nwse-resize}
+.crop-h[data-c=ne]{right:-6px;top:-6px;cursor:nesw-resize}
+.crop-h[data-c=sw]{left:-6px;bottom:-6px;cursor:nesw-resize}
+.crop-h[data-c=se]{right:-6px;bottom:-6px;cursor:nwse-resize}
 @media(max-width:640px){
   .hero h1{font-size:30px}
   .tool{padding:24px 16px 60px}
