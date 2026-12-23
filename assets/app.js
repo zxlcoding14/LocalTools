@@ -31,6 +31,11 @@ const TOOLS = [
   {id:'pdf-delete',     group:'pdf', icon:'🗑️', name:'删除 PDF 页面', desc:'按页码或范围删除指定页'},
   {id:'pdf-watermark',  group:'pdf', icon:'💧', name:'PDF 添加水印', desc:'叠加文字水印，支持中文'},
   {id:'pdf-text',       group:'pdf', icon:'📝', name:'PDF 提取文字', desc:'提取可复制文本，导出 TXT'},
+  {id:'pdf-to-word',    group:'pdf', icon:'📄', name:'PDF 转 Word',  desc:'提取文本与版式，生成可编辑 DOCX'},
+  {id:'pdf-to-excel',   group:'pdf', icon:'📊', name:'PDF 转 Excel', desc:'按坐标识别表格，生成 XLSX 工作簿'},
+  {id:'pdf-to-ppt',     group:'pdf', icon:'📽️', name:'PDF 转 PPT',   desc:'每页高清图片嵌入，生成 PPTX'},
+  {id:'word-to-pdf',    group:'pdf', icon:'➡️', name:'Word 转 PDF',  desc:'DOCX 内容转 PDF，自动按 A4 分页'},
+  {id:'excel-to-pdf',   group:'pdf', icon:'📑', name:'Excel 转 PDF', desc:'XLS/XLSX/CSV 表格转 PDF，自动适配页宽'},
 ];
 const GROUPS = [
   {id:'image', name:'图片工具', desc:'全部在浏览器本地处理'},
@@ -269,6 +274,22 @@ function route(){
 }
 function go(path){location.hash=path;return false;}
 
+/* 按需加载本地大依赖：首屏只加载核心库，用到 Office 互转时才注入对应 vendor 脚本 */
+const vendorPromises={};
+function loadVendor(src,check){
+  if(check()) return Promise.resolve();
+  if(!vendorPromises[src]){
+    vendorPromises[src]=new Promise((res,rej)=>{
+      const s=document.createElement('script');
+      s.src=src;
+      s.onload=()=>check()?res():rej(new Error('依赖初始化失败：'+src));
+      s.onerror=()=>{delete vendorPromises[src];rej(new Error('依赖加载失败：'+src));};
+      document.head.appendChild(s);
+    });
+  }
+  return vendorPromises[src];
+}
+
 /* ---------- 工具渲染器（在 tools.js 中填充） ---------- */
 const TOOL_RENDERERS = {};
 
@@ -276,7 +297,7 @@ const TOOL_RENDERERS = {};
 window.LT = {
   TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast, privacyNote,
   readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, zipDownload, batchResult, canvasToBlob,
-  bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL,
+  bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL, loadVendor,
   register(id, fn){ TOOL_RENDERERS[id]=fn; },
   boot(){
     document.body.innerHTML = shell();

@@ -7,7 +7,7 @@
 | 分类 | 工具 |
 |---|---|
 | 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、图片裁剪、旋转与翻转、图片加水印、九宫格切图 |
-| PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字 |
+| PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成 |
 
 ## 本地运行
@@ -38,15 +38,28 @@ LocalTools/
 │   ├── tools.js            # 图片工具实现
 │   ├── tools2.js           # PDF 基础 + 程序员工具实现
 │   ├── tools3.js           # 常用 PDF 扩展工具实现
-│   └── tools4.js           # 扩展图片工具实现
+│   ├── tools4.js           # 扩展图片工具实现
+│   └── tools5.js           # PDF 与 Office 互转实现
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
     ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
     ├── pdf.worker.min.js   # pdf.js Worker
     ├── jszip.min.js        # 批量打包下载
     ├── qrcode.js           # 二维码生成
-    └── qrcode_utf8.js      # 二维码 UTF-8（中文）支持
+    ├── qrcode_utf8.js      # 二维码 UTF-8（中文）支持
+    ├── docx.iife.js        # DOCX 生成（按需加载）
+    ├── xlsx.full.min.js    # XLSX 读写（按需加载）
+    ├── mammoth.browser.min.js # DOCX 解析（按需加载）
+    ├── html2canvas.min.js  # HTML 渲染成画布（按需加载）
+    └── pptxgen.min.js      # PPTX 生成（按需加载）
 ```
+
+## Office 互转说明
+
+- 转换均在浏览器本地完成，大依赖在打开对应工具时按需加载，不影响首屏速度。
+- PDF → Word / Excel 基于文本坐标重建，文本型 PDF 可编辑；扫描件（图片型 PDF）无文本层，需 OCR，暂不支持。
+- PDF → PPT 为每页高清图片嵌入（视觉保真、文字不可编辑）；暂不支持 PPT → PDF。
+- Word → PDF 仅支持 `.docx`，按内容重建排版，与 Word 原貌可能存在差异；Excel → PDF 支持 `.xlsx / .xls / .csv`，自动适配页宽与分页，不保留复杂样式与公式重算。
 
 ## 隐私说明
 
@@ -54,4 +67,4 @@ LocalTools/
 
 ## 依赖许可
 
-pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)。详见各库许可证。
+pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)。详见各库许可证。
