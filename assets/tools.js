@@ -172,6 +172,7 @@ L.register('img-compress', root=>{
       targetBytes=parseSize(targetInp.value);
       if(targetBytes<1024){toast('请输入有效的目标大小，如 200K 或 1M');return;}
     }
+    L.clearPreviewURLs(); L.closeCompare();
     const res=$('#result',root); res.innerHTML='<div class="empty">处理中… (0/'+files.length+')</div>';
     const rows=[],failed=[],missed=[]; let totalIn=0,totalOut=0;
     for(let idx=0;idx<files.length;idx++){
@@ -195,7 +196,7 @@ L.register('img-compress', root=>{
         }
         const actual=blob.type||fmt;
         const name=f.name.replace(/\.[^.]+$/,'')+'-min.'+extOf(actual);
-        rows.push({name,blob,inSize:f.size,outSize:blob.size,scale});
+        rows.push({name,blob,orig:f,inSize:f.size,outSize:blob.size,scale});
         totalIn+=f.size;totalOut+=blob.size;
       }catch(err){
         failed.push(`${f.name}: ${err.message||'处理失败'}`);
@@ -206,18 +207,25 @@ L.register('img-compress', root=>{
     const pct=totalIn?((1-totalOut/totalIn)*100).toFixed(1):0;
     const failHTML=failed.length?`<div class="note" style="margin-bottom:12px;color:var(--danger)">⚠️ ${failed.length} 张处理失败：<br>${failed.map(esc).join('<br>')}</div>`:'';
     const missHTML=missed.length?`<div class="note" style="margin-bottom:12px;color:var(--warn)">⚠️ 以下图片无法压到 ${fmtSize(targetBytes)} 以内（已取最小体积，可换 JPG/WebP 或降低目标）：<br>${missed.map(esc).join('<br>')}</div>`:'';
+    rows.forEach(r=>{r.url=L.makeThumbURL(r.blob);});
     res.innerHTML = `<div class="result">
       ${failHTML}${missHTML}
       ${rows.length?`<div class="note privacy" style="margin-bottom:12px">✅ 完成：${rows.length} 张图片，合计 <b>${fmtSize(totalIn)} → ${fmtSize(totalOut)}</b>，节省 <b>${pct}%</b>${mode==='target'?` · 目标 <b>${fmtSize(targetBytes)}</b>/张`:''}</div>
-      <div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.inSize)} → ${fmtSize(r.outSize)}${mode==='target'&&r.scale<0.999?` (${Math.round(r.scale*100)}%)`:''}</span><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
+      <div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><img class="thumb" src="${r.url}" data-p="${i}" alt="预览" title="点击对比原图与压缩后"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.inSize)} → ${fmtSize(r.outSize)}${mode==='target'&&r.scale<0.999?` (${Math.round(r.scale*100)}%)`:''}</span><button class="btn sm" data-p="${i}">预览</button><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
       ${rows.length>1?`<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="zipall">📦 打包全部下载 (ZIP)</button></div>`:''}`:''}
     </div>`;
     $$('[data-d]',res).forEach(b=>b.onclick=()=>download(rows[+b.dataset.d].blob,rows[+b.dataset.d].name));
+    $$('[data-p]',res).forEach(b=>b.onclick=()=>{
+      const r=rows[+b.dataset.p];
+      L.openCompare({before:r.orig,after:r.blob,title:r.name,
+        beforeLabel:fmtSize(r.inSize),afterLabel:fmtSize(r.outSize),
+        info:`体积 ${fmtSize(r.inSize)} → ${fmtSize(r.outSize)}，节省 ${Math.max(0,(1-r.outSize/r.inSize)*100).toFixed(1)}%`});
+    });
     const zipBtn=$('#zipall',res);
     if(zipBtn) zipBtn.onclick=async()=>{ await zipDownload(rows,'localtools-compressed.zip'); };
   };
   $('#q',root).oninput=e=>$('#qv',root).textContent=e.target.value;
-  $('#clear',root).onclick=()=>{files=[];renderList();$('#result',root).innerHTML='';};
+  $('#clear',root).onclick=()=>{L.clearPreviewURLs();L.closeCompare();files=[];renderList();$('#result',root).innerHTML='';};
   syncMode();
 });
 

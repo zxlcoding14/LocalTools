@@ -92,14 +92,25 @@ function zipDownload(rows,filename){
   const zip=new JSZip(); rows.forEach(r=>zip.file(r.name,r.blob));
   return zip.generateAsync({type:'blob'}).then(b=>download(b,filename));
 }
-/* 批量任务统一结果渲染：成功项逐个下载 + ZIP，失败项列出原因，不让界面卡在「处理中」 */
+/* 缩略图 URL 统一管理，切换工具或重跑时释放，避免内存泄漏 */
+let previewURLs=[];
+function clearPreviewURLs(){previewURLs.forEach(u=>URL.revokeObjectURL(u));previewURLs=[];}
+function makeThumbURL(blob){const u=URL.createObjectURL(blob);previewURLs.push(u);return u;}
+/* 批量任务统一结果渲染：缩略图预览 + 逐个下载 + ZIP，失败项列出原因，不让界面卡在「处理中」 */
 function batchResult(res,rows,failed,zipName,note){
+  clearPreviewURLs(); closeCompare();
+  const urls=rows.map(r=>makeThumbURL(r.blob));
   const failHTML=failed.length?`<div class="note" style="margin-bottom:12px;color:var(--danger)">⚠️ ${failed.length} 张处理失败：<br>${failed.map(esc).join('<br>')}</div>`:'';
   const okHTML=rows.length?`${note?`<div class="note privacy" style="margin-bottom:12px">${note}</div>`:''}
-    <div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.blob.size)}</span><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
+    <div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><img class="thumb" src="${urls[i]}" data-p="${i}" alt="预览" title="点击预览结果"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.blob.size)}</span><button class="btn sm" data-p="${i}">预览</button><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
     ${rows.length>1?`<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="zipall">📦 打包下载 (ZIP)</button></div>`:''}`:'';
   res.innerHTML=`<div class="result">${failHTML}${okHTML}</div>`;
   $$('[data-d]',res).forEach(b=>b.onclick=()=>download(rows[+b.dataset.d].blob,rows[+b.dataset.d].name));
+  $$('[data-p]',res).forEach(b=>b.onclick=()=>{
+    const r=rows[+b.dataset.p];
+    openCompare({before:r.orig,after:r.blob,title:r.name,
+      beforeLabel:r.orig?fmtSize(r.orig.size):'',afterLabel:fmtSize(r.blob.size)});
+  });
   const z=$('#zipall',res); if(z)z.onclick=()=>zipDownload(rows,zipName);
 }
 function canvasToBlob(canvas,type,quality,ms=15000){
@@ -118,6 +129,50 @@ function canvasToBlob(canvas,type,quality,ms=15000){
     try{ canvas.toBlob(finish,type,quality); }
     catch(e){ finish(null); }
   });
+}
+
+/* 结果预览：原图 / 输出图滑动对比弹窗（blob URL 用完立即释放） */
+let compareCleanup=null;
+function closeCompare(){
+  if(compareCleanup){compareCleanup();compareCleanup=null;}
+  const old=$('#lt-compare'); if(old)old.remove();
+}
+function openCompare(opt){
+  closeCompare();
+  const hasBefore=!!opt.before;
+  const beforeURL=hasBefore?URL.createObjectURL(opt.before):'';
+  const afterURL=URL.createObjectURL(opt.after);
+  const wrap=document.createElement('div');
+  wrap.id='lt-compare'; wrap.className='cmp-modal';
+  wrap.innerHTML=`
+    <div class="cmp-box">
+      <div class="cmp-head">
+        <div class="cmp-title"><b>${esc(opt.title||'结果预览')}</b>${opt.info?`<span>${esc(opt.info)}</span>`:''}</div>
+        <button class="icon-btn" id="cmp-close" title="关闭" aria-label="关闭">✕</button>
+      </div>
+      <div class="cmp-stage">
+        ${hasBefore?`<img class="cmp-img" src="${beforeURL}" alt="原图">`:''}
+        <div class="cmp-reveal" id="cmp-reveal"><img class="cmp-img" src="${afterURL}" alt="结果"></div>
+        ${hasBefore?`<div class="cmp-line" id="cmp-line"></div>
+        <span class="cmp-tag cmp-l">原图 ${esc(opt.beforeLabel||'')}</span>`:''}
+        <span class="cmp-tag cmp-r">${esc(opt.afterLabel||'结果')}</span>
+      </div>
+      ${hasBefore?`<div class="cmp-bar"><span>◀ 原图</span><input type="range" id="cmp-range" min="0" max="100" value="50" aria-label="对比位置"><span>结果 ▶</span></div>`:''}
+    </div>`;
+  document.body.appendChild(wrap);
+  const reveal=$('#cmp-reveal',wrap), line=$('#cmp-line',wrap), range=$('#cmp-range',wrap);
+  if(hasBefore){
+    function setPos(v){ const p=Math.max(0,Math.min(100,+v)); reveal.style.clipPath=`inset(0 0 0 ${p}%)`; line.style.left=p+'%'; }
+    range.oninput=e=>setPos(e.target.value);
+    setPos(50);
+  }
+  const cleanup=()=>{ if(beforeURL)URL.revokeObjectURL(beforeURL); URL.revokeObjectURL(afterURL); };
+  compareCleanup=cleanup;
+  $('#cmp-close',wrap).onclick=closeCompare;
+  wrap.addEventListener('click',e=>{ if(e.target===wrap) closeCompare(); });
+  const onKey=e=>{ if(e.key==='Escape') closeCompare(); };
+  document.addEventListener('keydown',onKey);
+  compareCleanup=()=>{ document.removeEventListener('keydown',onKey); cleanup(); };
 }
 
 /* 通用拖放+文件选择绑定 */
@@ -206,6 +261,7 @@ function parseHash(){
   return h;
 }
 function route(){
+  clearPreviewURLs(); closeCompare();
   const p = parseHash();
   if(p.startsWith('/tool/')) renderTool(p.slice(6));
   else renderHome();
@@ -220,7 +276,7 @@ const TOOL_RENDERERS = {};
 window.LT = {
   TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast, privacyNote,
   readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, zipDownload, batchResult, canvasToBlob,
-  bindDrop, dropHTML, go,
+  bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL,
   register(id, fn){ TOOL_RENDERERS[id]=fn; },
   boot(){
     document.body.innerHTML = shell();
