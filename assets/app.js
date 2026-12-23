@@ -11,6 +11,7 @@ const TOOLS = [
   {id:'img-convert',  group:'image',  icon:'🔄', name:'图片格式转换', desc:'JPG/PNG/WebP/BMP 格式互转'},
   {id:'img-resize',   group:'image',  icon:'📐', name:'图片缩放',     desc:'按比例或指定尺寸缩放图片'},
   {id:'img-exif',     group:'image',  icon:'🔒', name:'去除 EXIF',    desc:'一键清除图片元数据与隐私信息'},
+  {id:'img-ai-detect',group:'image',  icon:'🔎', name:'AI 图片识别',  desc:'分析元数据与容器痕迹，判断是否 AI 生成并列出命中参数'},
   {id:'img-ai-metadata',group:'image',icon:'🧹', name:'AI 元数据清除',desc:'查看并无损移除 C2PA、AI 标签、提示词与 EXIF/GPS'},
   {id:'img-crop',     group:'image',  icon:'✂️', name:'图片裁剪',     desc:'自由框选与常用比例，支持证件照尺寸'},
   {id:'img-rotate',   group:'image',  icon:'🔃', name:'旋转与翻转',   desc:'批量 90°/180° 旋转、水平与垂直翻转'},
@@ -56,7 +57,7 @@ const GROUPS = [
 ];
 const TOOL_META = {
   'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
-  'img-exif':['隐私','批量'], 'img-ai-metadata':['C2PA','无损'], 'img-crop':['比例','证件照'], 'img-rotate':['批量','旋转'],
+  'img-exif':['隐私','批量'], 'img-ai-detect':['AI 检测','取证','特殊参数'], 'img-ai-metadata':['C2PA','无损'], 'img-crop':['比例','证件照'], 'img-rotate':['批量','旋转'],
   'img-watermark':['中文','批量'], 'img-grid':['切图','ZIP'],
   'dev-json':['JSON','校验'], 'dev-base64':['编码','UTF-8'], 'dev-hash':['SHA','加密'],
   'dev-qrcode':['PNG','SVG'], 'dev-uuid':['批量','随机'], 'dev-timestamp':['UTC','ISO'],

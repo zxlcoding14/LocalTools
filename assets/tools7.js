@@ -26,8 +26,23 @@ function guessCat(key,val,source){
   if(AI_STRONG.test(val))return 'ai';
   return 'other';
 }
-function item(cat,key,value,block,bytes){
-  return {cat,key:String(key),value:String(value),block:String(block),bytes:bytes||0};
+function item(cat,key,value,block,bytes,full){
+  const raw=value==null?'':String(value);
+  const o={cat,key:String(key),value:shortVal(raw),block:String(block),bytes:bytes||0};
+  if(full!==undefined)o.full=String(full);
+  else if(raw.length>200)o.full=raw;
+  return o;
+}
+/* 从二进制段中提取可读 ASCII 串（用于读取 C2PA / JUMBF 清单中的标记与工具名） */
+function asciiRuns(bytes,min=5,maxRun=120,limit=100){
+  const out=[];let cur='';
+  for(let i=0;i<bytes.length&&out.length<limit;i++){
+    const c=bytes[i];
+    if(c>=0x20&&c<=0x7e){if(cur.length<maxRun)cur+=String.fromCharCode(c);}
+    else{if(cur.length>=min)out.push(cur);cur='';}
+  }
+  if(cur.length>=min&&out.length<limit)out.push(cur);
+  return out;
 }
 function keepItem(key,value,block){return {cat:'keep',key,value,block,bytes:0};}
 function decodeZlib(bytes){
@@ -87,7 +102,7 @@ function parseEXIF(t,block='EXIF'){
         if(cnt>1)val+=' … ('+cnt+')';
       }else if(type===5||type===10){val=fmtRationals(data,le,cnt);}
       else val='<'+sz+' bytes>';
-      out.push(item(key==='MakerNote'||key==='Padding'?'privacy':guessCat(key,val,'exif'),'EXIF:'+key,shortVal(val),block,sz));
+      out.push(item(key==='MakerNote'||key==='Padding'?'privacy':guessCat(key,val,'exif'),'EXIF:'+key,val,block,sz));
     }
   }
   readIFD(ifd0,EXIF_IFD0,0);
@@ -99,20 +114,20 @@ const XMP_SKIP=/^(xmlns|rdf:rdf|rdf:description|rdf:seq|rdf:li|rdf:bag|rdf:parse
 function parseXMP(text,block){
   const out=[];const s=String(text||'').replace(/\0+$/,'');
   const found=new Map();
-  const tagRe=/<([A-Za-z_][\w.-]*:[A-Za-z_][\w.-]*)([^>]*)>([^<]{0,500})?/g;
+  const tagRe=/<([A-Za-z_][\w.-]*:[A-Za-z_][\w.-]*)([^>]*)>([^<]{0,2000})?/g;
   let m;
   while((m=tagRe.exec(s))&&found.size<70){
     const name=m[1],attrs=m[2]||'',inner=(m[3]||'').trim();
-    if(!XMP_SKIP.test(name)&&inner&&!found.has(name))found.set(name,shortVal(inner));
-    const attrRe=/([A-Za-z_][\w.-]*:[A-Za-z_][\w.-]*)\s*=\s*["']([^"']{1,300})["']/g;
-    let a;while((a=attrRe.exec(attrs))){if(!XMP_SKIP.test(a[1])&&!found.has(a[1]))found.set(a[1],shortVal(a[2]));}
+    if(!XMP_SKIP.test(name)&&inner&&!found.has(name))found.set(name,inner);
+    const attrRe=/([A-Za-z_][\w.-]*:[A-Za-z_][\w.-]*)\s*=\s*["']([^"']{1,1500})["']/g;
+    let a;while((a=attrRe.exec(attrs))){if(!XMP_SKIP.test(a[1])&&!found.has(a[1]))found.set(a[1],a[2]);}
   }
   for(const [k,v] of found){
     const cat=guessCat(k,v,'xmp');
     out.push(item(cat,'XMP:'+k,v,block,0));
   }
   if(!out.length&&s.trim()){
-    out.push(item(guessCat('XMP',s,'xmp'),'XMP:raw',shortVal(s),block,s.length));
+    out.push(item(guessCat('XMP',s,'xmp'),'XMP:raw',s,block,s.length));
   }
   return out;
 }
@@ -126,7 +141,7 @@ function parseIPTC(data,block){
     if(o+5+len>data.length){o++;continue;}
     const val=TD.decode(data.subarray(o+5,o+5+len)).replace(/\0+$/,'').trim();
     const key='IPTC:2:'+ds+(IPTC_MAP[ds]?' '+IPTC_MAP[ds]:'');
-    out.push(item(guessCat(key,val,'iptc'),key,shortVal(val),block,len));
+    out.push(item(guessCat(key,val,'iptc'),key,val,block,len));
     o+=5+len;
   }
   return out;
@@ -188,13 +203,16 @@ function parseJPEG(b){
       else items.push(item('other','JPEG APP2',shortVal(rawPreview(seg)),'APP2',seg.length));
     }else if(m===0xEB){
       const isC2PA=ascii(seg,0,2)==='JP'&&/jumb|c2pa/i.test(ascii(seg,0,Math.min(seg.length,80)));
-      items.push(item(isC2PA?'ai':'other',isC2PA?'C2PA / JUMBF':'JPEG APP11',isC2PA?'Content Credentials manifest':'<'+seg.length+' bytes>','APP11',seg.length));
+      const it=item(isC2PA?'ai':'other',isC2PA?'C2PA / JUMBF':'JPEG APP11',isC2PA?'Content Credentials manifest':'<'+seg.length+' bytes>','APP11',seg.length);
+      if(isC2PA)it.snips=asciiRuns(seg,5);
+      items.push(it);
     }else if(m===0xED){
       const found=parsePhotoshopIRB(seg,'JPEG APP13');
       if(found.length)items.push(...found);
       else items.push(item('other','JPEG APP13',shortVal(rawPreview(seg)),'APP13',seg.length));
     }else if(m===0xFE){
-      items.push(item(guessCat('JPEG COM',TD.decode(seg),'other'),'JPEG COM',shortVal(TD.decode(seg)),'COM',seg.length));
+      const txt=TD.decode(seg);
+      items.push(item(guessCat('JPEG COM',txt,'other'),'JPEG COM',txt,'COM',seg.length));
     }else if(m>=0xE3&&m<=0xEF){
       items.push(item('other','JPEG APP'+(m-0xE0),'<'+seg.length+' bytes>','APP'+(m-0xE0),seg.length));
     }else keep=true;
@@ -223,7 +241,7 @@ async function parsePNG(b){
     }else{
       if(type==='tEXt'){
         const z=data.indexOf(0);const k=z>=0?TD.decode(data.subarray(0,z)):'tEXt';const v=z>=0?TD.decode(data.subarray(z+1)):'';
-        items.push(item(guessCat(k,v,'png'),'PNG tEXt:'+k,shortVal(v),'tEXt',len));
+        items.push(item(guessCat(k,v,'png'),'PNG tEXt:'+k,v,'tEXt',len));
       }else if(type==='iTXt'){
         const z=data.indexOf(0);
         if(z>=0){
@@ -234,21 +252,25 @@ async function parsePNG(b){
           while(textPos<data.length&&data[textPos]!==0)textPos++;
           textPos++;
           let txt=comp===1?await decodeZlib(data.subarray(textPos)):TD.decode(data.subarray(textPos));
-          if(txt===null)txt='<'+len+' bytes, compressed>';
-          items.push(item(guessCat(k,txt,'png'),'PNG iTXt:'+k,shortVal(txt),'iTXt',len));
+          if(txt===null)items.push(item('other','PNG iTXt:'+k,'<'+len+' bytes, compressed>','iTXt',len));
+          else if(k==='XML:com.adobe.xmp')items.push(...parseXMP(txt,'PNG iTXt'));
+          else items.push(item(guessCat(k,txt,'png'),'PNG iTXt:'+k,txt,'iTXt',len));
         }else items.push(item('other','PNG iTXt','<'+len+' bytes>','iTXt',len));
       }else if(type==='zTXt'){
         const z=data.indexOf(0);
         if(z>=0){
           const k=TD.decode(data.subarray(0,z));
           const txt=await decodeZlib(data.subarray(z+2));
-          items.push(item(guessCat(k,txt||'','png'),'PNG zTXt:'+k,txt===null?'<'+len+' bytes, compressed>':shortVal(txt),'zTXt',len));
+          if(txt===null)items.push(item('other','PNG zTXt:'+k,'<'+len+' bytes, compressed>','zTXt',len));
+          else items.push(item(guessCat(k,txt,'png'),'PNG zTXt:'+k,txt,'zTXt',len));
         }else items.push(item('other','PNG zTXt','<'+len+' bytes>','zTXt',len));
       }else if(type==='eXIf'){
         const found=parseEXIF(data,'PNG eXIf');
         items.push(...(found.length?found:[item('privacy','PNG eXIf','<'+len+' bytes>','eXIf',len)]));
       }else if(type==='caBX'){
-        items.push(item('ai','C2PA / JUMBF (caBX)','Content Credentials manifest','caBX',len));
+        const it=item('ai','C2PA / JUMBF (caBX)','Content Credentials manifest','caBX',len);
+        it.snips=asciiRuns(data,5);
+        items.push(it);
       }else if(type==='tIME'){
         items.push(item('privacy','PNG tIME',shortVal(rawPreview(data)),'tIME',len));
       }else{
@@ -277,7 +299,7 @@ function parseWebP(b){
     }else{
       if(cc==='EXIF'){hadExif=true;const found=parseEXIF(data,'WebP EXIF');items.push(...(found.length?found:[item('privacy','WebP EXIF','<'+len+' bytes>','EXIF',len)]));}
       else if(cc==='XMP '){hadXMP=true;items.push(...parseXMP(TD.decode(data),'WebP XMP'));}
-      else if(cc==='C2PA'||cc==='JUMB')items.push(item('ai','C2PA / JUMBF ('+cc+')','Content Credentials manifest',cc,len));
+      else if(cc==='C2PA'||cc==='JUMB'){const it=item('ai','C2PA / JUMBF ('+cc+')','Content Credentials manifest',cc,len);it.snips=asciiRuns(data,5);items.push(it);}
       else items.push(item('other','WebP '+cc,'<'+len+' bytes>',cc,len));
     }
     o+=total;
@@ -313,7 +335,7 @@ function parseGIF(b){
       const ext=b.subarray(o,p);
       if(label===0xFE){
         const txt=blocks.map(x=>TD.decode(x.subarray(1))).join('');
-        items.push(item(guessCat('GIF Comment',txt,'other'),'GIF Comment',shortVal(txt),'0xFE',ext.length));
+        items.push(item(guessCat('GIF Comment',txt,'other'),'GIF Comment',txt,'0xFE',ext.length));
       }else if(label===0xFF){
         const app=TD.decode(blocks[0]?.subarray(1)||new Uint8Array()).trim();
         const payload=blocks.slice(1).map(x=>TD.decode(x.subarray(1))).join('');
@@ -321,7 +343,7 @@ function parseGIF(b){
         if(keep)parts.push(ext);
         else{
           if(/XMP|DataXMP/i.test(app))items.push(...parseXMP(payload,'GIF '+app));
-          else items.push(item(guessCat(app,payload,'other'),'GIF App:'+app,shortVal(payload||'<'+ext.length+' bytes>'),'0xFF',ext.length));
+          else items.push(item(guessCat(app,payload,'other'),'GIF App:'+app,payload||'<'+ext.length+' bytes>','0xFF',ext.length));
         }
       }else if(label===0x01){
         items.push(item('other','GIF Plain Text','<'+ext.length+' bytes>','0x01',ext.length));
@@ -367,7 +389,7 @@ async function inspectPDF(bytes){
   const items=[],kept=[];
   for(const [label,setter,getter] of PDF_FIELDS){
     const v=pdf[getter]();
-    if(v!==undefined&&v!==null&&String(v).trim()!=='')items.push(item('privacy','PDF Info:'+label,shortVal(String(v)),'Info',0));
+    if(v!==undefined&&v!==null&&String(v).trim()!=='')items.push(item('privacy','PDF Info:'+label,String(v),'Info',0));
   }
   if(pdf.getPageCount)kept.push(keepItem('Pages','Pages: '+pdf.getPageCount()+' (content unchanged)','Document'));
   const mdKey=PDFLib.PDFName.of('Metadata');
@@ -526,4 +548,7 @@ makeMetadataTool({
   zipName:'localtools-pdf-metadata-clean.zip',
   processor:inspectPDF
 });
+
+/* 向 AI 图片识别工具暴露只读扫描能力（不暴露清除逻辑） */
+window.LT_META={inspectImage,sha256,renderItems,asciiRuns};
 })();

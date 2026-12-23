@@ -6,13 +6,13 @@
 
 | 分类 | 工具 |
 |---|---|
-| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图 |
+| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图 |
 | PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理 |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换 |
 
 ## 多语言
 
-默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、39 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、40 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
 ## 本地运行
 
@@ -47,7 +47,8 @@ LocalTools/
 │   ├── tools4.js           # 扩展图片工具实现
 │   ├── tools5.js           # PDF 与 Office 互转实现
 │   ├── tools6.js           # 扩展程序员工具实现
-│   └── tools7.js           # 元数据无损检测与清除（图片容器 + PDF）
+│   ├── tools7.js           # 元数据无损检测与清除（图片容器 + PDF）
+│   └── tools8.js           # AI 图片识别（取证规则、生成参数解析与报告导出）
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
     ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
@@ -75,6 +76,14 @@ LocalTools/
 - 选择文件后先展示「检测清单」，清除后展示「已移除的内容」逐条明细、复检残留数与前后 SHA-256，支持批量 ZIP。
 - **PDF 元数据清理**清除 Info 字典（标题、作者、主题、关键词、创建/修改时间等）与目录/页面级 XMP（含 C2PA 凭证），页面内容保持不变。
 - 边界：SynthID 等嵌入在像素中的隐形水印不属于元数据，无法移除；移除元数据不保证社交平台一定不显示 AI 标签。HEIC / AVIF 暂不支持无损剥离。
+
+## AI 图片识别说明
+
+- 支持 JPG / PNG / WebP / GIF：只读分析容器与元数据，不修改原图；支持批量与导出 JSON 取证报告。
+- 结论分为三级：**确认含 AI 生成/编辑信息**（硬证据）、**高度疑似**（强线索）、**无法判定**（无 AI 线索）。每条依据标注判定权重、命中的具体参数名、参数值、所在容器块与判定说明。
+- 规则覆盖：IPTC `digitalSourceType`（`trainedAlgorithmicMedia` / `compositeWithTrainedAlgorithmicMedia`）、C2PA / JUMBF 清单（读取清单内 AI 标记与工具名）、PNG `parameters`（Automatic1111 / Forge）、ComfyUI `workflow` / `prompt` 节点图、NovelAI JSON 参数、AI 软件签名（Software / CreatorTool / Generator / EXIF）、Photoshop 生成式编辑历史、生成参数字段名等；典型生成尺寸仅列为参考特征，不参与定级。
+- 解析生成参数：提示词、负面提示词、采样器、步数、种子、CFG Scale、模型 / 模型哈希、尺寸、版本与工作流节点数。
+- 边界：仅基于元数据与容器结构取证，不做像素内容检测；截图、社交平台转存或二次导出会清除元数据，此时只能得出「无法判定」；无元数据不代表图片一定不是 AI 生成。
 
 ## 隐私说明
 

@@ -2679,5 +2679,293 @@ window.LT_I18N_DICT = {
   "页，页面内容保持不变": {
     "en": " pages, page content stays intact",
     "ru": " стр., содержимое страниц не меняется"
+  },
+  "AI 图片识别": {
+    "en": "AI Image Inspector",
+    "ru": "Определение AI на изображениях"
+  },
+  "分析元数据与容器痕迹，判断是否 AI 生成并列出命中参数": {
+    "en": "Analyze metadata and container traces to judge whether an image is AI-generated and list matched parameters",
+    "ru": "Анализирует метаданные и следы контейнера, чтобы определить, создано ли изображение ИИ, и показать найденные параметры"
+  },
+  "AI 检测": {
+    "en": "AI Detection",
+    "ru": "AI-детект"
+  },
+  "取证": {
+    "en": "Forensics",
+    "ru": "Форензика"
+  },
+  "特殊参数": {
+    "en": "Key parameters",
+    "ru": "Особые параметры"
+  },
+  "分析 C2PA、AI 标签、提示词、工作流与 EXIF，识别是否 AI 生成并给出依据": {
+    "en": "Analyze C2PA, AI labels, prompts, workflows and EXIF to identify AI generation with supporting evidence",
+    "ru": "Анализ C2PA, AI-меток, промптов, воркфлоу и EXIF: определение AI-генерации с обоснованием"
+  },
+  "导出 JSON 报告": {
+    "en": "Export JSON report",
+    "ru": "Экспорт отчёта JSON"
+  },
+  "⚠️ 本工具基于元数据与容器结构取证，不分析像素内容。截图、转存或二次导出会清除元数据；像素级隐形水印（如 SynthID）与纯像素 AI 检测不在本工具能力范围内。": {
+    "en": "⚠️ This tool examines metadata and container structure only and does not analyze pixel content. Screenshots, re-saves or re-exports erase metadata; pixel-level invisible watermarks (such as SynthID) and pure-pixel AI detection are outside this tool's scope.",
+    "ru": "⚠️ Инструмент исследует только метаданные и структуру контейнера, не анализируя пиксели. Скриншоты, повторное сохранение и экспорт удаляют метаданные; невидимые водяные знаки в пикселях (например SynthID) и чисто пиксельное определение AI вне возможностей инструмента."
+  },
+  "移除": {
+    "en": "Remove",
+    "ru": "Удалить"
+  },
+  "分析失败": {
+    "en": "Analysis failed",
+    "ru": "Ошибка анализа"
+  },
+  "文件损坏或格式不受支持": {
+    "en": "File is corrupted or the format is not supported",
+    "ru": "Файл повреждён или формат не поддерживается"
+  },
+  "正在分析…": {
+    "en": "Analyzing…",
+    "ru": "Анализ…"
+  },
+  "已分析": {
+    "en": "Analyzed",
+    "ru": "Проанализировано"
+  },
+  "个文件": {
+    "en": "files",
+    "ru": "файл(ов)"
+  },
+  "项分析依据": {
+    "en": "evidence items",
+    "ru": "оснований"
+  },
+  "确认含 AI 生成/编辑信息": {
+    "en": "AI generation/editing recorded",
+    "ru": "Есть запись об AI-генерации/редактировании"
+  },
+  "高度疑似 AI 生成/编辑": {
+    "en": "Likely AI-generated/edited",
+    "ru": "Вероятно, создано/отредактировано ИИ"
+  },
+  "未发现 AI 线索 · 无法判定": {
+    "en": "No AI traces · Inconclusive",
+    "ru": "Следов ИИ нет · Неопределимо"
+  },
+  "在元数据中发现直接的 AI 生成或编辑记录，详见下方分析依据。": {
+    "en": "Direct AI generation or editing records were found in the metadata; see the evidence below.",
+    "ru": "В метаданных найдены прямые записи об AI-генерации или редактировании; подробности ниже."
+  },
+  "发现 AI 工具链线索，但没有直接的生成声明，判定为高度疑似。": {
+    "en": "AI toolchain traces were found, but there is no direct generation claim, so the verdict is likely AI.",
+    "ru": "Обнаружены следы AI-инструментов без прямого заявления о генерации, поэтому оценка — вероятно AI."
+  },
+  "未发现 AI 相关元数据。截图、社交平台转存或二次导出会清除元数据，此结果不代表图片一定不是 AI 生成。": {
+    "en": "No AI-related metadata was found. Screenshots, social-platform re-uploads or re-exports erase metadata, so this result does not prove the image was not AI-generated.",
+    "ru": "Метаданные, связанные с ИИ, не найдены. Скриншоты, повторная загрузка в соцсети или экспорт удаляют метаданные, поэтому результат не доказывает, что изображение создано не ИИ."
+  },
+  "硬证据": {
+    "en": "Hard evidence",
+    "ru": "Прямое доказательство"
+  },
+  "强线索": {
+    "en": "Strong signal",
+    "ru": "Сильный признак"
+  },
+  "参考特征": {
+    "en": "Reference trait",
+    "ru": "Справочный признак"
+  },
+  "分析依据": {
+    "en": "Evidence",
+    "ru": "Основания"
+  },
+  "未命中任何 AI 相关元数据参数": {
+    "en": "No AI-related metadata parameters matched",
+    "ru": "Не найдено ни одного AI-параметра в метаданных"
+  },
+  "解析出的生成参数": {
+    "en": "Extracted generation parameters",
+    "ru": "Извлечённые параметры генерации"
+  },
+  "图片技术信息": {
+    "en": "Image technical info",
+    "ru": "Технические данные изображения"
+  },
+  "全部元数据清单": {
+    "en": "All metadata items",
+    "ru": "Все метаданные"
+  },
+  "提示词": {
+    "en": "Prompt",
+    "ru": "Промпт"
+  },
+  "负面提示词": {
+    "en": "Negative prompt",
+    "ru": "Негативный промпт"
+  },
+  "采样器": {
+    "en": "Sampler",
+    "ru": "Сэмплер"
+  },
+  "步数": {
+    "en": "Steps",
+    "ru": "Шаги"
+  },
+  "种子": {
+    "en": "Seed",
+    "ru": "Сид"
+  },
+  "模型": {
+    "en": "Model",
+    "ru": "Модель"
+  },
+  "模型哈希": {
+    "en": "Model hash",
+    "ru": "Хеш модели"
+  },
+  "图片尺寸": {
+    "en": "Image size",
+    "ru": "Размер изображения"
+  },
+  "版本": {
+    "en": "Version",
+    "ru": "Версия"
+  },
+  "工作流节点": {
+    "en": "Workflow nodes",
+    "ru": "Узлы воркфлоу"
+  },
+  "分辨率": {
+    "en": "Resolution",
+    "ru": "Разрешение"
+  },
+  "位深 / 颜色": {
+    "en": "Bit depth / color",
+    "ru": "Глубина цвета / цвет"
+  },
+  "文件大小": {
+    "en": "File size",
+    "ru": "Размер файла"
+  },
+  "相机 / 设备": {
+    "en": "Camera / device",
+    "ru": "Камера / устройство"
+  },
+  "编辑软件": {
+    "en": "Editing software",
+    "ru": "ПО для редактирования"
+  },
+  "ICC 色彩配置": {
+    "en": "ICC color profile",
+    "ru": "Цветовой профиль ICC"
+  },
+  "未检测到": {
+    "en": "Not detected",
+    "ru": "Не обнаружено"
+  },
+  "存在": {
+    "en": "Present",
+    "ru": "Есть"
+  },
+  "IPTC 数字来源类型": {
+    "en": "IPTC digital source type",
+    "ru": "Цифровой тип источника IPTC"
+  },
+  "digitalSourceType 字段属于 IPTC / C2PA 标准中明确的 AI 生成或合成来源声明。": {
+    "en": "The digitalSourceType field is an explicit AI-generated or composite source declaration under the IPTC / C2PA standards.",
+    "ru": "Поле digitalSourceType — явное указание на AI-генерацию или композитный источник по стандартам IPTC / C2PA."
+  },
+  "C2PA 清单含 AI 生成标记": {
+    "en": "C2PA manifest contains AI markers",
+    "ru": "Манифест C2PA содержит AI-метки"
+  },
+  "C2PA / JUMBF 清单中读取到 AI 生成来源声明或生成工具名称，属于直接生成记录。": {
+    "en": "AI source declarations or generator names were read from the C2PA / JUMBF manifest, which is a direct generation record.",
+    "ru": "В манифесте C2PA / JUMBF найдены указания на AI-источник или названия генераторов — это прямое свидетельство генерации."
+  },
+  "C2PA / JUMBF 内容凭证": {
+    "en": "C2PA / JUMBF Content Credentials",
+    "ru": "Учётные данные C2PA / JUMBF"
+  },
+  "文件包含 Content Credentials 溯源清单，但未读取到明确的 AI 标记；可能来自相机、编辑器或其他签名工具。": {
+    "en": "The file contains a Content Credentials provenance manifest, but no explicit AI markers were readable; it may come from a camera, editor or other signing tool.",
+    "ru": "Файл содержит манифест происхождения Content Credentials, но явных AI-меток не найдено; возможен источник — камера, редактор или другой инструмент подписи."
+  },
+  "Stable Diffusion 生成参数": {
+    "en": "Stable Diffusion generation parameters",
+    "ru": "Параметры генерации Stable Diffusion"
+  },
+  "PNG 文本块 parameters 保存了 Automatic1111 / Forge 写入的提示词、采样器、步数与种子。": {
+    "en": "The PNG parameters text chunk stores the prompt, sampler, steps and seed written by Automatic1111 / Forge.",
+    "ru": "Текстовый PNG-блок parameters хранит промпт, сэмплер, шаги и сид, записанные Automatic1111 / Forge."
+  },
+  "生成参数文本残留": {
+    "en": "Residual generation parameter text",
+    "ru": "Текстовые следы параметров генерации"
+  },
+  "元数据文本出现 Automatic1111 风格的提示词、采样器、步数或种子结构。": {
+    "en": "Metadata text contains an Automatic1111-style structure of prompt, sampler, steps or seed.",
+    "ru": "В тексте метаданных обнаружена структура промпта, сэмплера, шагов или сида в стиле Automatic1111."
+  },
+  "ComfyUI 工作流": {
+    "en": "ComfyUI workflow",
+    "ru": "Воркфлоу ComfyUI"
+  },
+  "PNG 文本块 workflow 保存了 ComfyUI 的完整节点工作流，仅 AI 生成流程会产生该字段。": {
+    "en": "The PNG workflow text chunk stores a full ComfyUI node workflow; only AI generation pipelines produce this field.",
+    "ru": "Текстовый PNG-блок workflow хранит полный граф узлов ComfyUI; такой блок создают только AI-пайплайны генерации."
+  },
+  "NovelAI / SD 生成参数": {
+    "en": "NovelAI / SD generation parameters",
+    "ru": "Параметры генерации NovelAI / SD"
+  },
+  "Comment 字段内的 JSON 含 prompt、steps、sampler、seed 等生成参数。": {
+    "en": "The JSON inside the Comment field contains prompt, steps, sampler, seed and other generation parameters.",
+    "ru": "JSON в поле Comment содержит prompt, steps, sampler, seed и другие параметры генерации."
+  },
+  "Photoshop 生成式编辑记录": {
+    "en": "Photoshop generative editing record",
+    "ru": "Запись о генеративном редактировании Photoshop"
+  },
+  "元数据历史或注释中包含 Generative Fill / Firefly 等生成式 AI 编辑操作。": {
+    "en": "Metadata history or comments contain generative AI operations such as Generative Fill / Firefly.",
+    "ru": "История метаданных или комментарии содержат генеративные AI-операции, такие как Generative Fill / Firefly."
+  },
+  "AI 绘图软件签名": {
+    "en": "AI image generator software signature",
+    "ru": "Подпись ПО для AI-генерации"
+  },
+  "Software、CreatorTool 或 Generator 等字段直接写着 AI 生成工具名称。": {
+    "en": "Fields such as Software, CreatorTool or Generator directly name an AI generation tool.",
+    "ru": "Поля Software, CreatorTool или Generator прямо указывают название AI-генератора."
+  },
+  "生成参数字段": {
+    "en": "Generation parameter field",
+    "ru": "Поле параметров генерации"
+  },
+  "字段名包含提示词、负面提示词、种子、采样器、步数或工作流等生成参数关键词。": {
+    "en": "The field name is a generation-parameter keyword such as prompt, negative prompt, seed, sampler, steps or workflow.",
+    "ru": "Имя поля совпадает с ключевым словом параметров генерации: prompt, negative prompt, seed, sampler, steps или workflow."
+  },
+  "AI 工具名称命中": {
+    "en": "AI tool name matched",
+    "ru": "Найдено название AI-инструмента"
+  },
+  "元数据文本中出现 AI 生成工具名称，但缺少结构化生成记录，属于强线索。": {
+    "en": "An AI generation tool name appears in metadata text without structured generation records, which is a strong signal.",
+    "ru": "В метаданных встречается название AI-генератора без структурированных записей генерации — это сильный признак."
+  },
+  "典型 AI 生成尺寸": {
+    "en": "Typical AI generation dimensions",
+    "ru": "Типичные размеры AI-генерации"
+  },
+  "该分辨率与扩散模型常见输出尺寸一致，仅作参考特征，不能单独作为判定依据。": {
+    "en": "This resolution matches common diffusion-model output sizes; it is a reference trait only and cannot be used as evidence on its own.",
+    "ru": "Разрешение совпадает с типичными размерами вывода диффузионных моделей; это лишь справочный признак и не может служить доказательством."
+  },
+  "元数据引擎未加载": {
+    "en": "Metadata engine not loaded",
+    "ru": "Движок метаданных не загружен"
   }
 };
