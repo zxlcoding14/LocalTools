@@ -71,13 +71,38 @@ function privacyNote(){
 }
 function readFileAsArrayBuffer(f){return f.arrayBuffer();}
 function readFileAsDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
-function loadImage(src){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=src;});}
+function loadImage(src,ms=20000){return new Promise((res,rej)=>{
+  const img=new Image(); let done=false;
+  const timer=setTimeout(()=>{if(!done){done=true;img.src='';rej(new Error('图片解码超时'));}},ms);
+  img.onload=()=>{if(done)return;done=true;clearTimeout(timer);res(img);};
+  img.onerror=()=>{if(done)return;done=true;clearTimeout(timer);rej(new Error('图片解码失败，可能格式不受支持或文件损坏'));};
+  img.src=src;
+});}
+/* 用 ObjectURL 加载文件，避免 DataURL 把多张大图转成巨大字符串吃内存 */
+function loadImageFile(f){
+  const url=URL.createObjectURL(f);
+  return loadImage(url).then(img=>{URL.revokeObjectURL(url);return img;},err=>{URL.revokeObjectURL(url);throw err;});
+}
 function download(blob,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-function canvasToBlob(canvas,type,quality){
-  return new Promise(res=>canvas.toBlob(b=>res(b),type,quality));
+function canvasToBlob(canvas,type,quality,ms=15000){
+  return new Promise((res,rej)=>{
+    let done=false;
+    const timer=setTimeout(()=>{if(!done){done=true;rej(new Error('图片编码超时，可能尺寸过大'));}},ms);
+    const finish=b=>{
+      if(done)return; done=true; clearTimeout(timer);
+      if(b){res(b);return;}
+      /* 目标格式不被支持或内存不足时回退 PNG，避免 Promise 永不结束 */
+      if(type!=='image/png'){
+        try{ canvas.toBlob(b2=>b2?res(b2):rej(new Error('图片编码失败')),'image/png'); }
+        catch(e){ rej(new Error('图片编码失败')); }
+      } else rej(new Error('图片编码失败'));
+    };
+    try{ canvas.toBlob(finish,type,quality); }
+    catch(e){ finish(null); }
+  });
 }
 
 /* 通用拖放+文件选择绑定 */
@@ -179,7 +204,7 @@ const TOOL_RENDERERS = {};
 /* 暴露给 tools.js 注册 */
 window.LT = {
   TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast, privacyNote,
-  readFileAsArrayBuffer, readFileAsDataURL, loadImage, download, canvasToBlob,
+  readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, canvasToBlob,
   bindDrop, dropHTML, go,
   register(id, fn){ TOOL_RENDERERS[id]=fn; },
   boot(){
@@ -188,6 +213,12 @@ window.LT = {
     $('#themeBtn')?.addEventListener('click',toggleTheme);
     route();
     window.addEventListener('hashchange', route);
+    /* 兜底：任何工具异步异常都不应让界面静默卡在「处理中」 */
+    window.addEventListener('unhandledrejection', e=>{
+      const msg=(e.reason && e.reason.message) || String(e.reason || '未知错误');
+      toast('处理失败：'+msg);
+      $$('.empty').forEach(el=>{ if(el.textContent.includes('处理中')) el.textContent='⚠️ 处理失败：'+msg; });
+    });
     window.LT_READY = true;
   }
 };

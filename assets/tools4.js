@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const L = window.LT;
-const {$, $$, esc, fmtSize, toast, loadImage, download, canvasToBlob, bindDrop, dropHTML, readFileAsDataURL} = L;
+const {$, $$, esc, fmtSize, toast, loadImageFile, download, canvasToBlob, bindDrop, dropHTML} = L;
 const SUP = window.__LT_ENCODE_SUPPORT__;
 const EXT = {'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/bmp':'bmp','image/avif':'avif'};
 
@@ -123,7 +123,7 @@ L.register('img-crop', root=>{
   $('#reset',root).onclick=()=>{ box={x:0.1,y:0.1,w:0.8,h:0.8}; ratioSel.value='free'; applyBox(); };
   bindDrop($('#drop',root),$('#file',root),async fs=>{
     const f=fs.find(x=>x.type.startsWith('image/')); if(!f)return;
-    img=await loadImage(await readFileAsDataURL(f)); fileName=f.name;
+    img=await loadImageFile(f); fileName=f.name;
     src.src=img.src; ctrl.style.display='block';
     ratioSel.value='free'; box={x:0.1,y:0.1,w:0.8,h:0.8}; applyBox();
   });
@@ -176,7 +176,7 @@ L.register('img-rotate', root=>{
     const tag={cw:'cw90',ccw:'ccw90',flip180:'180',flipH:'flipH',flipV:'flipV'}[op];
     const rows=[];
     for(const f of files){
-      const im=await loadImage(await readFileAsDataURL(f));
+      const im=await loadImageFile(f);
       const w=im.naturalWidth,h=im.naturalHeight;
       const c=document.createElement('canvas'); const ctx=c.getContext('2d');
       if(op==='cw'){c.width=h;c.height=w;ctx.translate(h,0);ctx.rotate(Math.PI/2);}
@@ -244,7 +244,7 @@ L.register('img-watermark', root=>{
     const res=$('#result',root); res.innerHTML='<div class="empty">处理中…</div>';
     const rows=[];
     for(const f of files){
-      const im=await loadImage(await readFileAsDataURL(f));
+      const im=await loadImageFile(f);
       const w=im.naturalWidth,h=im.naturalHeight;
       const c=document.createElement('canvas');c.width=w;c.height=h;
       const ctx=c.getContext('2d'); ctx.drawImage(im,0,0);
@@ -297,7 +297,7 @@ L.register('img-grid', root=>{
   window.__LT_PROBE__.then(()=>{ $('#fmt',root).innerHTML=fmtOptions(); });
   bindDrop(drop,input,async fs=>{
     const f=fs.find(x=>x.type.startsWith('image/')); if(!f)return;
-    img=await loadImage(await readFileAsDataURL(f)); fileName=f.name;
+    img=await loadImageFile(f); fileName=f.name;
     ctrl.style.display='block';
     $('#info',root).textContent=`原图 ${img.naturalWidth} × ${img.naturalHeight} px`;
   });

@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const L = window.LT;
-const {$, $$, esc, fmtSize, toast, loadImage, download, canvasToBlob, bindDrop, dropHTML, readFileAsDataURL} = L;
+const {$, $$, esc, fmtSize, toast, loadImage, loadImageFile, download, canvasToBlob, bindDrop, dropHTML, readFileAsDataURL} = L;
 
 /* ---------- 浏览器编码能力动态探测 ----------
  * canvas.toBlob 遇到不支持的格式会静默回退成 PNG，
@@ -66,25 +66,37 @@ L.register('img-compress', root=>{
   bindDrop(drop,input,fs=>{files=files.concat(fs.filter(f=>f.type.startsWith('image/')));renderList();});
   $('#run',root).onclick = async()=>{
     const fmt=$('#fmt',root).value, q=+$('#q',root).value/100;
-    const res=$('#result',root); res.innerHTML='<div class="empty">处理中…</div>';
-    const rows=[]; let totalIn=0,totalOut=0;
-    for(const f of files){
-      const url=await readFileAsDataURL(f); const img=await loadImage(url);
-      const c=document.createElement('canvas'); c.width=img.naturalWidth;c.height=img.naturalHeight;
-      const ctx=c.getContext('2d');
-      if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
-      ctx.drawImage(img,0,0);
-      const blob=await canvasToBlob(c,fmt,q);
-      const ext=fmt==='image/jpeg'?'jpg':fmt==='image/webp'?'webp':'png';
-      const name=f.name.replace(/\.[^.]+$/,'')+'-min.'+ext;
-      rows.push({name,blob,inSize:f.size,outSize:blob.size});
-      totalIn+=f.size;totalOut+=blob.size;
+    const res=$('#result',root); res.innerHTML='<div class="empty">处理中… (0/'+files.length+')</div>';
+    const rows=[],failed=[]; let totalIn=0,totalOut=0;
+    for(let idx=0;idx<files.length;idx++){
+      const f=files[idx];
+      res.innerHTML=`<div class="empty">处理中… (${idx+1}/${files.length}) ${esc(f.name)}</div>`;
+      let c=null;
+      try{
+        const img=await loadImageFile(f);
+        c=document.createElement('canvas'); c.width=img.naturalWidth;c.height=img.naturalHeight;
+        const ctx=c.getContext('2d');
+        if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
+        ctx.drawImage(img,0,0);
+        const blob=await canvasToBlob(c,fmt,q);
+        const actual=blob.type||fmt;
+        const ext=actual==='image/jpeg'?'jpg':actual==='image/webp'?'webp':actual==='image/bmp'?'bmp':actual==='image/avif'?'avif':'png';
+        const name=f.name.replace(/\.[^.]+$/,'')+'-min.'+ext;
+        rows.push({name,blob,inSize:f.size,outSize:blob.size});
+        totalIn+=f.size;totalOut+=blob.size;
+      }catch(err){
+        failed.push(`${f.name}: ${err.message||'处理失败'}`);
+      }finally{
+        if(c){c.width=c.height=0;}
+      }
     }
     const pct=totalIn?((1-totalOut/totalIn)*100).toFixed(1):0;
+    const failHTML=failed.length?`<div class="note" style="margin-bottom:12px;color:var(--danger)">⚠️ ${failed.length} 张处理失败：<br>${failed.map(esc).join('<br>')}</div>`:'';
     res.innerHTML = `<div class="result">
-      <div class="note privacy" style="margin-bottom:12px">✅ 完成：${files.length} 张图片，合计 <b>${fmtSize(totalIn)} → ${fmtSize(totalOut)}</b>，节省 <b>${pct}%</b></div>
+      ${failHTML}
+      ${rows.length?`<div class="note privacy" style="margin-bottom:12px">✅ 完成：${rows.length} 张图片，合计 <b>${fmtSize(totalIn)} → ${fmtSize(totalOut)}</b>，节省 <b>${pct}%</b></div>
       <div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.inSize)} → ${fmtSize(r.outSize)}</span><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
-      ${rows.length>1?`<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="zipall">📦 打包全部下载 (ZIP)</button></div>`:''}
+      ${rows.length>1?`<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="zipall">📦 打包全部下载 (ZIP)</button></div>`:''}`:''}
     </div>`;
     $$('[data-d]',res).forEach(b=>b.onclick=()=>download(rows[+b.dataset.d].blob,rows[+b.dataset.d].name));
     const zipBtn=$('#zipall',res);
@@ -130,7 +142,7 @@ L.register('img-convert', root=>{
     const res=$('#result',root); res.innerHTML='<div class="empty">转换中…</div>';
     const ext=EXT_MAP[fmt]; const rows=[];
     for(const f of files){
-      const img=await loadImage(await readFileAsDataURL(f));
+      const img=await loadImageFile(f);
       const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
       const ctx=c.getContext('2d');
       if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
@@ -177,7 +189,7 @@ L.register('img-resize', root=>{
   bindDrop(drop,input,async fs=>{
     files=files.concat(fs.filter(f=>f.type.startsWith('image/'))); renderList();
     if(!img && files.length){
-      img=await loadImage(await readFileAsDataURL(files[0]));
+      img=await loadImageFile(files[0]);
       $('#w',root).value=img.naturalWidth; $('#h',root).value=img.naturalHeight;
       $('#dims',root).textContent=`首张原始尺寸：${img.naturalWidth} × ${img.naturalHeight} px（比例模式按各自尺寸计算，自定义尺寸则统一输出）`;
       $('#orig',root).src=img.src; $('#pv',root).style.display='grid';
@@ -196,7 +208,7 @@ L.register('img-resize', root=>{
     const wantFmt=fmtSel.value; const res=$('#result',root); res.innerHTML='<div class="empty">处理中…</div>';
     const rows=[];
     for(const f of files){
-      const im=await loadImage(await readFileAsDataURL(f));
+      const im=await loadImageFile(f);
       const w = scaleVal==='custom' ? (customW||im.naturalWidth) : Math.max(1,Math.round(im.naturalWidth*(+scaleVal)));
       const h = scaleVal==='custom' ? (customH||im.naturalHeight) : Math.max(1,Math.round(im.naturalHeight*(+scaleVal)));
       const c=document.createElement('canvas'); c.width=w; c.height=h;
@@ -236,7 +248,7 @@ L.register('img-exif', root=>{
   $('#run',root).onclick=async()=>{
     const res=$('#result',root);res.innerHTML='<div class="empty">处理中…</div>';const rows=[];
     for(const f of files){
-      const img=await loadImage(await readFileAsDataURL(f));
+      const img=await loadImageFile(f);
       const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
       c.getContext('2d').drawImage(img,0,0);
       const png=f.type==='image/png';
