@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const L = window.LT;
-const {$, $$, esc, fmtSize, toast, loadImage, loadImageFile, download, canvasToBlob, bindDrop, dropHTML, readFileAsDataURL} = L;
+const {$, $$, esc, fmtSize, toast, loadImage, loadImageFile, download, canvasToBlob, bindDrop, dropHTML, readFileAsDataURL, batchResult} = L;
 
 /* ---------- 浏览器编码能力动态探测 ----------
  * canvas.toBlob 遇到不支持的格式会静默回退成 PNG，
@@ -139,22 +139,23 @@ L.register('img-convert', root=>{
   bindDrop(drop,input,fs=>{files=files.concat(fs.filter(f=>f.type.startsWith('image/')));renderList();});
   $('#run',root).onclick=async()=>{
     const fmt=fmtSel.value; if(!fmt || !ENCODE_SUPPORT[fmt]){toast('请等待格式检测完成');return;}
-    const res=$('#result',root); res.innerHTML='<div class="empty">转换中…</div>';
-    const ext=EXT_MAP[fmt]; const rows=[];
-    for(const f of files){
-      const img=await loadImageFile(f);
-      const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
-      const ctx=c.getContext('2d');
-      if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
-      ctx.drawImage(img,0,0);
-      const blob=await canvasToBlob(c,fmt,0.92);
-      if(blob.type!==fmt){toast(`浏览器将 ${ext.toUpperCase()} 回退为 ${blob.type}，已跳过`);continue;}
-      rows.push({name:f.name.replace(/\.[^.]+$/,'')+'.'+ext,blob});
+    const res=$('#result',root); const ext=EXT_MAP[fmt]; const rows=[],failed=[];
+    for(let i=0;i<files.length;i++){
+      const f=files[i]; res.innerHTML=`<div class="empty">转换中… (${i+1}/${files.length}) ${esc(f.name)}</div>`;
+      let c=null;
+      try{
+        const img=await loadImageFile(f);
+        c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+        const ctx=c.getContext('2d');
+        if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
+        ctx.drawImage(img,0,0);
+        const blob=await canvasToBlob(c,fmt,0.92);
+        const actual=blob.type||fmt;
+        rows.push({name:f.name.replace(/\.[^.]+$/,'')+'.'+(EXT_MAP[actual]||ext),blob});
+      }catch(e){failed.push(`${f.name}: ${e.message||'转换失败'}`);}
+      finally{ if(c)c.width=c.height=0; }
     }
-    res.innerHTML=`<div class="result"><div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.blob.size)}</span><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
-      ${rows.length>1?`<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="zipall">📦 打包下载 (ZIP)</button></div>`:''}</div>`;
-    $$('[data-d]',res).forEach(b=>b.onclick=()=>download(rows[+b.dataset.d].blob,rows[+b.dataset.d].name));
-    const z=$('#zipall',res); if(z)z.onclick=async()=>{const zip=new JSZip();rows.forEach(r=>zip.file(r.name,r.blob));download(await zip.generateAsync({type:'blob'}),'localtools-converted.zip');};
+    batchResult(res,rows,failed,'localtools-converted.zip');
   };
   $('#clear',root).onclick=()=>{files=[];renderList();$('#result',root).innerHTML='';};
 });
@@ -205,27 +206,28 @@ L.register('img-resize', root=>{
   $('#run',root).onclick=async()=>{
     if(!files.length)return;
     const scaleVal=$('#scale',root).value, customW=+$('#w',root).value, customH=+$('#h',root).value;
-    const wantFmt=fmtSel.value; const res=$('#result',root); res.innerHTML='<div class="empty">处理中…</div>';
-    const rows=[];
-    for(const f of files){
-      const im=await loadImageFile(f);
-      const w = scaleVal==='custom' ? (customW||im.naturalWidth) : Math.max(1,Math.round(im.naturalWidth*(+scaleVal)));
-      const h = scaleVal==='custom' ? (customH||im.naturalHeight) : Math.max(1,Math.round(im.naturalHeight*(+scaleVal)));
-      const c=document.createElement('canvas'); c.width=w; c.height=h;
-      const ctx=c.getContext('2d');
-      let mime = wantFmt==='auto' ? (f.type==='image/png'?'image/png':'image/jpeg') : wantFmt;
-      if(!ENCODE_SUPPORT[mime]) mime=supportedMime(['image/png','image/jpeg']);
-      if(mime==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);}
-      ctx.drawImage(im,0,0,w,h);
-      const blob=await canvasToBlob(c,mime,0.92);
-      rows.push({name:f.name.replace(/\.[^.]+$/,'')+'-resized.'+EXT_MAP[mime],blob});
-      if(rows.length===1){const pv=$('#out',root);pv.width=w;pv.height=h;pv.getContext('2d').drawImage(im,0,0,w,h);}
+    const wantFmt=fmtSel.value; const res=$('#result',root); const rows=[],failed=[];
+    for(let i=0;i<files.length;i++){
+      const f=files[i]; res.innerHTML=`<div class="empty">处理中… (${i+1}/${files.length}) ${esc(f.name)}</div>`;
+      let c=null;
+      try{
+        const im=await loadImageFile(f);
+        const w = scaleVal==='custom' ? (customW||im.naturalWidth) : Math.max(1,Math.round(im.naturalWidth*(+scaleVal)));
+        const h = scaleVal==='custom' ? (customH||im.naturalHeight) : Math.max(1,Math.round(im.naturalHeight*(+scaleVal)));
+        c=document.createElement('canvas'); c.width=w; c.height=h;
+        const ctx=c.getContext('2d');
+        let mime = wantFmt==='auto' ? (f.type==='image/png'?'image/png':'image/jpeg') : wantFmt;
+        if(!ENCODE_SUPPORT[mime]) mime=supportedMime(['image/png','image/jpeg']);
+        if(mime==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);}
+        ctx.drawImage(im,0,0,w,h);
+        const blob=await canvasToBlob(c,mime,0.92);
+        const actual=blob.type||mime;
+        rows.push({name:f.name.replace(/\.[^.]+$/,'')+'-resized.'+(EXT_MAP[actual]||'png'),blob});
+        if(rows.length===1){const pv=$('#out',root);pv.width=w;pv.height=h;pv.getContext('2d').drawImage(im,0,0,w,h);}
+      }catch(e){failed.push(`${f.name}: ${e.message||'缩放失败'}`);}
+      finally{ if(c)c.width=c.height=0; }
     }
-    res.innerHTML=`<div class="result"><div class="note privacy" style="margin-bottom:12px">✅ 完成：${rows.length} 张图片。</div>
-      <div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.blob.size)}</span><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
-      ${rows.length>1?`<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="zipall">📦 打包下载 (ZIP)</button></div>`:''}</div>`;
-    $$('[data-d]',res).forEach(b=>b.onclick=()=>download(rows[+b.dataset.d].blob,rows[+b.dataset.d].name));
-    const z=$('#zipall',res); if(z)z.onclick=async()=>{const zip=new JSZip();rows.forEach(r=>zip.file(r.name,r.blob));download(await zip.generateAsync({type:'blob'}),'localtools-resized.zip');};
+    batchResult(res,rows,failed,'localtools-resized.zip',`✅ 完成：${rows.length} 张图片。`);
   };
   $('#clear',root).onclick=()=>{files=[];img=null;renderList();$('#result',root).innerHTML='';$('#pv',root).style.display='none';};
 });
@@ -246,19 +248,22 @@ L.register('img-exif', root=>{
   }
   bindDrop(drop,input,fs=>{files=files.concat(fs.filter(f=>f.type.startsWith('image/')));renderList();});
   $('#run',root).onclick=async()=>{
-    const res=$('#result',root);res.innerHTML='<div class="empty">处理中…</div>';const rows=[];
-    for(const f of files){
-      const img=await loadImageFile(f);
-      const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
-      c.getContext('2d').drawImage(img,0,0);
-      const png=f.type==='image/png';
-      const blob=await canvasToBlob(c,png?'image/png':'image/jpeg',0.95);
-      rows.push({name:f.name.replace(/\.[^.]+$/,'')+'-clean.'+(png?'png':'jpg'),blob});
+    const res=$('#result',root);const rows=[],failed=[];
+    for(let i=0;i<files.length;i++){
+      const f=files[i]; res.innerHTML=`<div class="empty">处理中… (${i+1}/${files.length}) ${esc(f.name)}</div>`;
+      let c=null;
+      try{
+        const img=await loadImageFile(f);
+        c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+        c.getContext('2d').drawImage(img,0,0);
+        const png=f.type==='image/png';
+        const blob=await canvasToBlob(c,png?'image/png':'image/jpeg',0.95);
+        const ext=(blob.type||(png?'image/png':'image/jpeg'))==='image/png'?'png':'jpg';
+        rows.push({name:f.name.replace(/\.[^.]+$/,'')+'-clean.'+ext,blob});
+      }catch(e){failed.push(`${f.name}: ${e.message||'清除失败'}`);}
+      finally{ if(c)c.width=c.height=0; }
     }
-    res.innerHTML=`<div class="result"><div class="note privacy" style="margin-bottom:12px">✅ 已清除元数据并重新编码（${rows.length} 张）。</div><div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.blob.size)}</span><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
-      ${rows.length>1?`<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="zipall">📦 打包下载 (ZIP)</button></div>`:''}</div>`;
-    $$('[data-d]',res).forEach(b=>b.onclick=()=>download(rows[+b.dataset.d].blob,rows[+b.dataset.d].name));
-    const z=$('#zipall',res); if(z)z.onclick=async()=>{const zip=new JSZip();rows.forEach(r=>zip.file(r.name,r.blob));download(await zip.generateAsync({type:'blob'}),'localtools-clean.zip');};
+    batchResult(res,rows,failed,'localtools-clean.zip',`✅ 已清除元数据并重新编码（${rows.length} 张）。`);
   };
   $('#clear',root).onclick=()=>{files=[];renderList();$('#result',root).innerHTML='';};
 });

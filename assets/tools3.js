@@ -75,8 +75,10 @@ L.register('pdf-to-image', root=>{
       const doc=await pdfjsDoc(await readFileAsArrayBuffer(file));
       const zip=new JSZip(),rows=[],base=file.name.replace(/\.pdf$/i,'');
       for(let i=1;i<=doc.numPages;i++){
+        res.innerHTML=`<div class="empty">渲染中… (${i}/${doc.numPages})</div>`;
         const c=await renderPageCanvas(doc,i,scale,fmt==='image/jpeg');
         const blob=await canvasToBlob(c,fmt,0.92);
+        c.width=c.height=0;
         const name=`${base}-p${String(i).padStart(2,'0')}.${ext}`;
         rows.push({name,blob});zip.file(name,blob);
       }
@@ -126,11 +128,13 @@ L.register('pdf-compress', root=>{
       const doc=await pdfjsDoc(await readFileAsArrayBuffer(file));
       const out=await PDFLib.PDFDocument.create();
       for(let i=1;i<=doc.numPages;i++){
+        res.innerHTML=`<div class="empty">压缩中… (${i}/${doc.numPages})</div>`;
         const c=await renderPageCanvas(doc,i,scale,true);
         const blob=await canvasToBlob(c,'image/jpeg',q);
         const img=await out.embedJpg(await blob.arrayBuffer());
         const page=out.addPage([c.width,c.height]);
         page.drawImage(img,{x:0,y:0,width:c.width,height:c.height});
+        c.width=c.height=0;
       }
       await doc.destroy();
       const bytes=await out.save({useObjectStreams:true});

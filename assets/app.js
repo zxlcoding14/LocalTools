@@ -87,6 +87,21 @@ function download(blob,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
+function zipDownload(rows,filename){
+  toast('正在打包…');
+  const zip=new JSZip(); rows.forEach(r=>zip.file(r.name,r.blob));
+  return zip.generateAsync({type:'blob'}).then(b=>download(b,filename));
+}
+/* 批量任务统一结果渲染：成功项逐个下载 + ZIP，失败项列出原因，不让界面卡在「处理中」 */
+function batchResult(res,rows,failed,zipName,note){
+  const failHTML=failed.length?`<div class="note" style="margin-bottom:12px;color:var(--danger)">⚠️ ${failed.length} 张处理失败：<br>${failed.map(esc).join('<br>')}</div>`:'';
+  const okHTML=rows.length?`${note?`<div class="note privacy" style="margin-bottom:12px">${note}</div>`:''}
+    <div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.blob.size)}</span><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
+    ${rows.length>1?`<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="zipall">📦 打包下载 (ZIP)</button></div>`:''}`:'';
+  res.innerHTML=`<div class="result">${failHTML}${okHTML}</div>`;
+  $$('[data-d]',res).forEach(b=>b.onclick=()=>download(rows[+b.dataset.d].blob,rows[+b.dataset.d].name));
+  const z=$('#zipall',res); if(z)z.onclick=()=>zipDownload(rows,zipName);
+}
 function canvasToBlob(canvas,type,quality,ms=15000){
   return new Promise((res,rej)=>{
     let done=false;
@@ -204,7 +219,7 @@ const TOOL_RENDERERS = {};
 /* 暴露给 tools.js 注册 */
 window.LT = {
   TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast, privacyNote,
-  readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, canvasToBlob,
+  readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, zipDownload, batchResult, canvasToBlob,
   bindDrop, dropHTML, go,
   register(id, fn){ TOOL_RENDERERS[id]=fn; },
   boot(){

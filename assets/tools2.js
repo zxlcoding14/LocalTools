@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const L = window.LT;
-const {$, $$, esc, fmtSize, toast, loadImage, download, bindDrop, dropHTML, readFileAsArrayBuffer, readFileAsDataURL} = L;
+const {$, $$, esc, fmtSize, toast, loadImage, loadImageFile, download, canvasToBlob, bindDrop, dropHTML, readFileAsArrayBuffer, readFileAsDataURL} = L;
 
 /* ============ PDF 合并 ============ */
 L.register('pdf-merge', root=>{
@@ -30,7 +30,9 @@ L.register('pdf-merge', root=>{
     toast('合并中…');
     try{
       const merged=await PDFLib.PDFDocument.create();
-      for(const f of files){
+      for(let i=0;i<files.length;i++){
+        const f=files[i];
+        $('#result',root).innerHTML=`<div class="empty">合并中… (${i+1}/${files.length}) ${esc(f.name)}</div>`;
         const bytes=await readFileAsArrayBuffer(f);
         const src=await PDFLib.PDFDocument.load(bytes);
         const pages=await merged.copyPages(src,src.getPageIndices());
@@ -77,24 +79,30 @@ L.register('pdf-split', root=>{
   $('#extract',root).onclick=async()=>{
     const from=Math.max(1,+$('#from',root).value||1),to=Math.min(pages,+$('#to',root).value||pages);
     if(from>to){toast('起始页不能大于结束页');return;}
-    const out=await PDFLib.PDFDocument.create();
-    const idx=[];for(let i=from-1;i<to;i++)idx.push(i);
-    const cp=await out.copyPages(pdf,idx);cp.forEach(p=>out.addPage(p));
-    const blob=new Blob([await out.save()],{type:'application/pdf'});
-    $('#result',root).innerHTML=`<div class="result"><div class="note privacy" style="margin-bottom:12px">✅ 已提取第 ${from}–${to} 页（${blob.size} 字节）</div><button class="btn primary" id="dl">⬇️ 下载</button></div>`;
-    $('#dl',root).onclick=()=>download(blob,`pages-${from}-${to}.pdf`);
+    const res=$('#result',root); res.innerHTML='<div class="empty">提取中…</div>';
+    try{
+      const out=await PDFLib.PDFDocument.create();
+      const idx=[];for(let i=from-1;i<to;i++)idx.push(i);
+      const cp=await out.copyPages(pdf,idx);cp.forEach(p=>out.addPage(p));
+      const blob=new Blob([await out.save()],{type:'application/pdf'});
+      res.innerHTML=`<div class="result"><div class="note privacy" style="margin-bottom:12px">✅ 已提取第 ${from}–${to} 页（${blob.size} 字节）</div><button class="btn primary" id="dl">⬇️ 下载</button></div>`;
+      $('#dl',root).onclick=()=>download(blob,`pages-${from}-${to}.pdf`);
+    }catch(e){res.innerHTML=`<div class="note" style="color:var(--danger)">提取失败：${esc(e.message)}</div>`;}
   };
   $('#each',root).onclick=async()=>{
-    toast('拆分中…');
-    const zip=new JSZip();
-    for(let i=0;i<pages;i++){
-      const one=await PDFLib.PDFDocument.create();
-      const cp=await one.copyPages(pdf,[i]);one.addPage(cp[0]);
-      zip.file(`page-${i+1}.pdf`,await one.save());
-    }
-    const blob=await zip.generateAsync({type:'blob'});
-    $('#result',root).innerHTML=`<div class="result"><div class="note privacy" style="margin-bottom:12px">✅ 已拆成 ${pages} 个 PDF 并打包</div><button class="btn primary" id="dl">⬇️ 下载 ZIP</button></div>`;
-    $('#dl',root).onclick=()=>download(blob,'split-pages.zip');
+    const res=$('#result',root); res.innerHTML='<div class="empty">拆分中… (0/'+pages+')</div>';
+    try{
+      const zip=new JSZip();
+      for(let i=0;i<pages;i++){
+        res.innerHTML=`<div class="empty">拆分中… (${i+1}/${pages})</div>`;
+        const one=await PDFLib.PDFDocument.create();
+        const cp=await one.copyPages(pdf,[i]);one.addPage(cp[0]);
+        zip.file(`page-${i+1}.pdf`,await one.save());
+      }
+      const blob=await zip.generateAsync({type:'blob'});
+      res.innerHTML=`<div class="result"><div class="note privacy" style="margin-bottom:12px">✅ 已拆成 ${pages} 个 PDF 并打包</div><button class="btn primary" id="dl">⬇️ 下载 ZIP</button></div>`;
+      $('#dl',root).onclick=()=>download(blob,'split-pages.zip');
+    }catch(e){res.innerHTML=`<div class="note" style="color:var(--danger)">拆分失败：${esc(e.message)}</div>`;}
   };
 });
 
@@ -123,10 +131,22 @@ L.register('img-to-pdf', root=>{
     if(!files.length)return;toast('生成中…');
     try{
       const pdf=await PDFLib.PDFDocument.create();
-      for(const f of files){
-        const dataUrl=await readFileAsDataURL(f);
-        const isJpg=/jpeg/.test(f.type);
-        const img=isJpg?await pdf.embedJpg(await readFileAsArrayBuffer(f)):await pdf.embedPng(await readFileAsArrayBuffer(f));
+      for(let i=0;i<files.length;i++){
+        const f=files[i];
+        $('#result',root).innerHTML=`<div class="empty">生成中… (${i+1}/${files.length}) ${esc(f.name)}</div>`;
+        const bytes=await readFileAsArrayBuffer(f);
+        let img=null;
+        if(/jpeg/.test(f.type)) img=await pdf.embedJpg(bytes);
+        else if(/png/.test(f.type)){ try{ img=await pdf.embedPng(bytes); }catch(e){ img=null; } }
+        if(!img){
+          /* WebP 等格式或特殊 PNG：先经 canvas 统一转成 JPG 再嵌入 */
+          const im=await loadImageFile(f);
+          const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight;
+          const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(im,0,0);
+          const jpg=await canvasToBlob(c,'image/jpeg',0.95);
+          c.width=c.height=0;
+          img=await pdf.embedJpg(await jpg.arrayBuffer());
+        }
         const page=pdf.addPage([img.width,img.height]);
         page.drawImage(img,{x:0,y:0,width:img.width,height:img.height});
       }

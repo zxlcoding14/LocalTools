@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const L = window.LT;
-const {$, $$, esc, fmtSize, toast, loadImageFile, download, canvasToBlob, bindDrop, dropHTML} = L;
+const {$, $$, esc, fmtSize, toast, loadImageFile, download, canvasToBlob, bindDrop, dropHTML, batchResult} = L;
 const SUP = window.__LT_ENCODE_SUPPORT__;
 const EXT = {'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/bmp':'bmp','image/avif':'avif'};
 
@@ -15,19 +15,7 @@ function safeMime(want){
   if(want && SUP[want]) return want;
   return SUP['image/png'] ? 'image/png' : 'image/jpeg';
 }
-function zipDownload(rows,filename){
-  const zip=new JSZip(); rows.forEach(r=>zip.file(r.name,r.blob));
-  return zip.generateAsync({type:'blob'}).then(b=>download(b,filename));
-}
-function resultPanel(res,rows,zipName){
-  res.innerHTML=`<div class="result">
-    <div class="note privacy" style="margin-bottom:12px">✅ 完成：${rows.length} 张图片，全部在本地生成。</div>
-    <div class="filelist">${rows.map((r,i)=>`<div class="fileitem"><span class="fn">${esc(r.name)}</span><span class="sz">${fmtSize(r.blob.size)}</span><button class="btn sm" data-d="${i}">下载</button></div>`).join('')}</div>
-    ${rows.length>1?`<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="zipall">📦 打包下载 (ZIP)</button></div>`:''}
-  </div>`;
-  $$('[data-d]',res).forEach(b=>b.onclick=()=>download(rows[+b.dataset.d].blob,rows[+b.dataset.d].name));
-  const z=$('#zipall',res); if(z)z.onclick=()=>zipDownload(rows,zipName);
-}
+/* 结果渲染统一使用 LT.batchResult（含逐项失败明细与 ZIP 打包） */
 
 /* ============ 图片裁剪 ============ */
 L.register('img-crop', root=>{
@@ -172,24 +160,29 @@ L.register('img-rotate', root=>{
   bindDrop(drop,input,fs=>{files=files.concat(fs.filter(f=>f.type.startsWith('image/')));renderList();});
   $$('[data-op]',root).forEach(btn=>btn.onclick=async()=>{
     if(!files.length)return;
-    const op=btn.dataset.op, res=$('#result',root); res.innerHTML='<div class="empty">处理中…</div>';
+    const op=btn.dataset.op, res=$('#result',root);
     const tag={cw:'cw90',ccw:'ccw90',flip180:'180',flipH:'flipH',flipV:'flipV'}[op];
-    const rows=[];
-    for(const f of files){
-      const im=await loadImageFile(f);
-      const w=im.naturalWidth,h=im.naturalHeight;
-      const c=document.createElement('canvas'); const ctx=c.getContext('2d');
-      if(op==='cw'){c.width=h;c.height=w;ctx.translate(h,0);ctx.rotate(Math.PI/2);}
-      else if(op==='ccw'){c.width=h;c.height=w;ctx.translate(0,w);ctx.rotate(-Math.PI/2);}
-      else if(op==='flip180'){c.width=w;c.height=h;ctx.translate(w,h);ctx.rotate(Math.PI);}
-      else if(op==='flipH'){c.width=w;c.height=h;ctx.translate(w,0);ctx.scale(-1,1);}
-      else {c.width=w;c.height=h;ctx.translate(0,h);ctx.scale(1,-1);}
-      ctx.drawImage(im,0,0);
-      const mime=safeMime(f.type==='image/png'?'image/png':'image/jpeg');
-      const blob=await canvasToBlob(c,mime,0.95);
-      rows.push({name:f.name.replace(/\.[^.]+$/,'')+'-'+tag+'.'+EXT[mime],blob});
+    const rows=[],failed=[];
+    for(let i=0;i<files.length;i++){
+      const f=files[i]; res.innerHTML=`<div class="empty">处理中… (${i+1}/${files.length}) ${esc(f.name)}</div>`;
+      let c=null;
+      try{
+        const im=await loadImageFile(f);
+        const w=im.naturalWidth,h=im.naturalHeight;
+        c=document.createElement('canvas'); const ctx=c.getContext('2d');
+        if(op==='cw'){c.width=h;c.height=w;ctx.translate(h,0);ctx.rotate(Math.PI/2);}
+        else if(op==='ccw'){c.width=h;c.height=w;ctx.translate(0,w);ctx.rotate(-Math.PI/2);}
+        else if(op==='flip180'){c.width=w;c.height=h;ctx.translate(w,h);ctx.rotate(Math.PI);}
+        else if(op==='flipH'){c.width=w;c.height=h;ctx.translate(w,0);ctx.scale(-1,1);}
+        else {c.width=w;c.height=h;ctx.translate(0,h);ctx.scale(1,-1);}
+        ctx.drawImage(im,0,0);
+        const mime=safeMime(f.type==='image/png'?'image/png':'image/jpeg');
+        const blob=await canvasToBlob(c,mime,0.95);
+        rows.push({name:f.name.replace(/\.[^.]+$/,'')+'-'+tag+'.'+(EXT[blob.type]||EXT[mime]),blob});
+      }catch(e){failed.push(`${f.name}: ${e.message||'旋转失败'}`);}
+      finally{ if(c)c.width=c.height=0; }
     }
-    resultPanel(res,rows,'localtools-rotated.zip');
+    batchResult(res,rows,failed,'localtools-rotated.zip');
   });
   $('#clear',root).onclick=()=>{files=[];renderList();$('#result',root).innerHTML='';};
 });
@@ -241,33 +234,38 @@ L.register('img-watermark', root=>{
     if(!files.length)return;
     const text=$('#text',root).value.trim(); if(!text){toast('请输入水印文字');return;}
     const pos=$('#pos',root).value, alpha=+$('#alpha',root).value/100, pct=+$('#size',root).value/100;
-    const res=$('#result',root); res.innerHTML='<div class="empty">处理中…</div>';
-    const rows=[];
-    for(const f of files){
-      const im=await loadImageFile(f);
-      const w=im.naturalWidth,h=im.naturalHeight;
-      const c=document.createElement('canvas');c.width=w;c.height=h;
-      const ctx=c.getContext('2d'); ctx.drawImage(im,0,0);
-      const fontSize=Math.max(12,Math.round(Math.min(w,h)*pct));
-      ctx.font=`600 ${fontSize}px system-ui, "Microsoft YaHei", sans-serif`;
-      ctx.globalAlpha=alpha;
-      const m=Math.round(fontSize*0.6), tw=ctx.measureText(text).width;
-      if(pos==='tile'){
-        const stepX=tw+m*4, stepY=fontSize*3;
-        ctx.save(); ctx.translate(w/2,h/2); ctx.rotate(-Math.PI/6);
-        for(let y=-h;y<h;y+=stepY) for(let x=-w;x<w;x+=stepX) drawText(ctx,text,x,y);
-        ctx.restore();
-      } else {
-        const map={br:[w-m-tw,h-m],bl:[m,h-m],tr:[w-m-tw,m+fontSize],tl:[m,m+fontSize],
-                   center:[(w-tw)/2,h/2+fontSize/3]};
-        const [x,y]=map[pos]||map.br; drawText(ctx,text,x,y);
-      }
-      ctx.globalAlpha=1;
-      const mime=safeMime(f.type==='image/png'?'image/png':'image/jpeg');
-      const blob=await canvasToBlob(c,mime,0.95);
-      rows.push({name:f.name.replace(/\.[^.]+$/,'')+'-wm.'+EXT[mime],blob});
+    const res=$('#result',root); const rows=[],failed=[];
+    for(let i=0;i<files.length;i++){
+      const f=files[i]; res.innerHTML=`<div class="empty">处理中… (${i+1}/${files.length}) ${esc(f.name)}</div>`;
+      let c=null;
+      try{
+        const im=await loadImageFile(f);
+        const w=im.naturalWidth,h=im.naturalHeight;
+        c=document.createElement('canvas');c.width=w;c.height=h;
+        const ctx=c.getContext('2d'); ctx.drawImage(im,0,0);
+        const fontSize=Math.max(12,Math.round(Math.min(w,h)*pct));
+        ctx.font=`600 ${fontSize}px system-ui, "Microsoft YaHei", sans-serif`;
+        ctx.globalAlpha=alpha;
+        const m=Math.round(fontSize*0.6), tw=ctx.measureText(text).width;
+        if(pos==='tile'){
+          const stepX=Math.max(20,tw+m*4), stepY=Math.max(20,fontSize*3);
+          ctx.save(); ctx.translate(w/2,h/2); ctx.rotate(-Math.PI/6);
+          let count=0;
+          for(let y=-h;y<h && count<400;y+=stepY) for(let x=-w;x<w && count<400;x+=stepX){drawText(ctx,text,x,y);count++;}
+          ctx.restore();
+        } else {
+          const map={br:[w-m-tw,h-m],bl:[m,h-m],tr:[w-m-tw,m+fontSize],tl:[m,m+fontSize],
+                     center:[(w-tw)/2,h/2+fontSize/3]};
+          const [x,y]=map[pos]||map.br; drawText(ctx,text,x,y);
+        }
+        ctx.globalAlpha=1;
+        const mime=safeMime(f.type==='image/png'?'image/png':'image/jpeg');
+        const blob=await canvasToBlob(c,mime,0.95);
+        rows.push({name:f.name.replace(/\.[^.]+$/,'')+'-wm.'+(EXT[blob.type]||EXT[mime]),blob});
+      }catch(e){failed.push(`${f.name}: ${e.message||'添加水印失败'}`);}
+      finally{ if(c)c.width=c.height=0; }
     }
-    resultPanel(res,rows,'localtools-watermark.zip');
+    batchResult(res,rows,failed,'localtools-watermark.zip');
   };
   $('#clear',root).onclick=()=>{files=[];renderList();$('#result',root).innerHTML='';};
 });
@@ -306,16 +304,22 @@ L.register('img-grid', root=>{
     const [cols,rows]=$('#layout',root).value.split('x').map(Number);
     const mime=safeMime($('#fmt',root).value);
     const cw=Math.floor(img.naturalWidth/cols), ch=Math.floor(img.naturalHeight/rows);
-    const rowsOut=[];
+    const res=$('#result',root), rowsOut=[], failed=[]; const total=cols*rows;
     for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
-      const cvs=document.createElement('canvas'); cvs.width=cw; cvs.height=ch;
-      const ctx=cvs.getContext('2d');
-      if(mime==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);}
-      ctx.drawImage(img,c*cw,r*ch,cw,ch,0,0,cw,ch);
-      const blob=await canvasToBlob(cvs,mime,0.95);
-      rowsOut.push({name:`${fileName.replace(/\.[^.]+$/,'')}_${r+1}-${c+1}.${EXT[mime]}`,blob});
+      const n=rowsOut.length+failed.length+1;
+      res.innerHTML=`<div class="empty">切割中… (${n}/${total})</div>`;
+      let cvs=null;
+      try{
+        cvs=document.createElement('canvas'); cvs.width=cw; cvs.height=ch;
+        const ctx=cvs.getContext('2d');
+        if(mime==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);}
+        ctx.drawImage(img,c*cw,r*ch,cw,ch,0,0,cw,ch);
+        const blob=await canvasToBlob(cvs,mime,0.95);
+        rowsOut.push({name:`${fileName.replace(/\.[^.]+$/,'')}_${r+1}-${c+1}.${EXT[blob.type]||EXT[mime]}`,blob});
+      }catch(e){failed.push(`第 ${r+1}-${c+1} 块: ${e.message||'切割失败'}`);}
+      finally{ if(cvs)cvs.width=cvs.height=0; }
     }
-    resultPanel($('#result',root),rowsOut,'localtools-grid.zip');
+    batchResult(res,rowsOut,failed,'localtools-grid.zip');
   };
 });
 
