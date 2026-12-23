@@ -71,9 +71,6 @@ function toast(msg){
   t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
 }
-function privacyNote(){
-  return `<div class="note privacy"><span class="ic">🔒</span><div><b>本地处理 · 零上传</b><br>所有文件都在你的浏览器内计算，不会发送到任何服务器。关闭页面即清除，可断网使用。</div></div>`;
-}
 function readFileAsArrayBuffer(f){return f.arrayBuffer();}
 function readFileAsDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
 function loadImage(src,ms=20000){return new Promise((res,rej)=>{
@@ -228,7 +225,6 @@ function renderHome(){
         <span>✅ 文件零上传</span><span>⚡ 即开即用</span><span>🌐 离线可用</span>
       </div>
     </section>
-    ${privacyNote()}
     ${groups}
   </div>`;
 }
@@ -253,7 +249,6 @@ function renderTool(id){
     <div class="crumb"><a href="#/" onclick="return LT.go('/')">首页</a> / ${t.name}</div>
     <div class="tool-head"><span class="ic">${t.icon}</span><h1>${t.name}</h1></div>
     <p class="sub">${t.desc}</p>
-    ${privacyNote()}
     <div id="toolBody"></div>
   </div>`;
   const fn = TOOL_RENDERERS[id];
@@ -295,7 +290,7 @@ const TOOL_RENDERERS = {};
 
 /* 暴露给 tools.js 注册 */
 window.LT = {
-  TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast, privacyNote,
+  TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast,
   readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, zipDownload, batchResult, canvasToBlob,
   bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL, loadVendor,
   register(id, fn){ TOOL_RENDERERS[id]=fn; },
