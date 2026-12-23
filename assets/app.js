@@ -48,13 +48,31 @@ const TOOLS = [
   {id:'excel-to-pdf',   group:'pdf', icon:'📑', name:'Excel 转 PDF', desc:'XLS/XLSX/CSV 表格转 PDF，自动适配页宽'},
 ];
 const GROUPS = [
-  {id:'image', name:'图片工具', desc:'全部在浏览器本地处理'},
-  {id:'dev',   name:'程序员工具', desc:'零后端，数据不出浏览器'},
-  {id:'pdf',   name:'PDF 工具', desc:'全部在浏览器本地处理'},
+  {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印', note:'全部在浏览器本地处理'},
+  {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成', note:'零后端，数据不出浏览器'},
+  {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转', note:'转换全程在本地完成'},
 ];
+const TOOL_META = {
+  'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
+  'img-exif':['隐私','批量'], 'img-crop':['比例','证件照'], 'img-rotate':['批量','旋转'],
+  'img-watermark':['中文','批量'], 'img-grid':['切图','ZIP'],
+  'dev-json':['JSON','校验'], 'dev-base64':['编码','UTF-8'], 'dev-hash':['SHA','加密'],
+  'dev-qrcode':['PNG','SVG'], 'dev-uuid':['批量','随机'], 'dev-timestamp':['UTC','ISO'],
+  'dev-url':['编码','参数'], 'dev-regex':['实时','高亮'], 'dev-diff':['对比','高亮'],
+  'dev-jwt':['解码','本地'], 'dev-color':['HEX','取色器'], 'dev-random':['安全','密码'],
+  'dev-json-to-ts':['TypeScript','类型'], 'dev-html-escape':['HTML','实体'], 'dev-base':['二进制','十六进制'],
+  'pdf-merge':['批量','合并'], 'pdf-split':['页码','提取'], 'img-to-pdf':['图片','合成'],
+  'pdf-to-image':['PNG','ZIP'], 'pdf-compress':['压缩','体积'], 'pdf-rotate':['批量','旋转'],
+  'pdf-delete':['页码','删除'], 'pdf-watermark':['中文','水印'], 'pdf-text':['文本','TXT'],
+  'pdf-to-word':['DOCX','可编辑'], 'pdf-to-excel':['XLSX','表格'], 'pdf-to-ppt':['PPTX','高保真'],
+  'word-to-pdf':['DOCX','A4'], 'excel-to-pdf':['XLSX','CSV']
+};
+TOOLS.forEach(t=>{t.tags=TOOL_META[t.id]||[];});
+const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-split','dev-json','dev-base64'];
 const byId = id => TOOLS.find(t=>t.id===id);
 /* 保留入口但暂不放开的功能（当前全部开放） */
 const COMING_SOON = new Set();
+const homeState = {q:'',group:'all'};
 
 /* ---------- 主题 ---------- */
 function initTheme(){
@@ -216,27 +234,102 @@ function shell(){
   <footer class="foot"><div class="wrap"><span>LocalTools · 文件永不离开你的设备</span></div></footer>
   <div class="toast" id="toast"></div>`;
 }
+function groupName(id){return (GROUPS.find(g=>g.id===id)||{}).name||id;}
+function toolCard(t){
+  const soon = COMING_SOON.has(t.id);
+  const search = `${t.name} ${t.desc} ${t.tags.join(' ')} ${groupName(t.group)}`.toLowerCase();
+  return `<button type="button" class="card tool-card${soon?' soon':''}" data-group="${t.group}" data-search="${esc(search)}" onclick="LT.go('/tool/${t.id}')">
+    <span class="card-top"><span class="ic">${t.icon}</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+    <span class="card-copy"><h3>${t.name}${soon?' <span class="tag-soon">即将开放</span>':''}</h3><p>${t.desc}</p></span>
+    <span class="card-tags">${t.tags.slice(0,3).map(tag=>`<span>${esc(tag)}</span>`).join('')}</span>
+  </button>`;
+}
+function featuredHTML(){
+  const cards = FEATURED_IDS.map(byId).filter(Boolean).map(t=>`
+    <button type="button" class="quick-card" onclick="LT.go('/tool/${t.id}')">
+      <span class="quick-ic">${t.icon}</span><span><b>${t.name}</b><small>${t.tags[0]||groupName(t.group)}</small></span>
+    </button>`).join('');
+  return `<section class="featured" id="featured" aria-labelledby="featuredTitle">
+    <div class="section-head"><div><h2 id="featuredTitle">常用工具</h2><p>高频需求，一键直达</p></div><span class="section-mark">QUICK ACCESS</span></div>
+    <div class="quick-grid">${cards}</div>
+  </section>`;
+}
 function renderHome(){
+  const groupTabs = [{id:'all',icon:'✨',name:'全部',count:TOOLS.length},...GROUPS.map(g=>({...g,count:TOOLS.filter(t=>t.group===g.id).length}))];
   const groups = GROUPS.map(g=>{
-    const cards = TOOLS.filter(t=>t.group===g.id).map(t=>{
-      const soon = COMING_SOON.has(t.id);
-      return `<button class="card${soon?' soon':''}" onclick="LT.go('/tool/${t.id}')">
-        <span class="ic">${t.icon}</span>
-        <span><h3>${t.name}${soon?' <span class="tag-soon">即将开放</span>':''}</h3><p>${t.desc}</p></span>
-      </button>`;
-    }).join('');
-    return `<section class="group"><div class="group-head"><h2>${g.name}</h2><span class="desc">${g.desc}</span></div><div class="grid">${cards}</div></section>`;
+    const list = TOOLS.filter(t=>t.group===g.id);
+    return `<section class="group" data-group-section="${g.id}">
+      <div class="group-head">
+        <div class="group-title"><span class="group-icon">${g.icon}</span><div><h2>${g.name}<span class="count">${list.length}</span></h2><p>${g.desc}</p></div></div>
+        <span class="group-note">${g.note}</span>
+      </div>
+      <div class="grid">${list.map(toolCard).join('')}</div>
+    </section>`;
   }).join('');
-  $('#main').innerHTML = `<div class="wrap">
+  $('#main').innerHTML = `<div class="wrap home">
     <section class="hero">
+      <div class="eyebrow">BROWSER-ONLY TOOLBOX</div>
       <h1>文件不出浏览器，<em>工具即刻用</em></h1>
-      <p>图片压缩、PDF 合并拆分、开发工具——全部在本地浏览器完成。<span class="nowrap">不上传、不等待、无水印、免注册。</span></p>
-      <div class="trust">
-        <span>✅ 文件零上传</span><span>⚡ 即开即用</span><span>🌐 离线可用</span>
+      <p>图片、PDF 与开发常用工具，全部在本地浏览器完成。<span class="nowrap">不上传、不等待、无水印、免注册。</span></p>
+      <div class="trust"><span>✅ 文件零上传</span><span>⚡ 即开即用</span><span>🌐 离线可用</span></div>
+      <div class="search-box">
+        <span class="search-ic" aria-hidden="true">⌕</span>
+        <input id="toolSearch" type="search" placeholder="搜索工具，如压缩、PDF、JSON…" aria-label="搜索工具" autocomplete="off">
+        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>✕</button>
+        <kbd>/</kbd>
+      </div>
+      <div class="filter-tabs" role="tablist" aria-label="工具分组">
+        ${groupTabs.map(g=>`<button type="button" role="tab" class="filter-tab${homeState.group===g.id?' active':''}" data-filter="${g.id}" aria-selected="${homeState.group===g.id}"><span>${g.icon}</span>${g.name}<b>${g.count}</b></button>`).join('')}
       </div>
     </section>
-    ${groups}
+    ${featuredHTML()}
+    <section class="catalog" aria-labelledby="catalogTitle">
+      <div class="section-head"><div><h2 id="catalogTitle">全部工具</h2><p id="searchSummary">共 ${TOOLS.length} 个本地工具</p></div><span class="section-mark">LOCAL FIRST</span></div>
+      <div class="empty-state" id="noResults" hidden><div class="empty-ic">🔎</div><h3>没有找到匹配的工具</h3><p>换个关键词，或查看全部工具。</p><button class="btn" id="resetSearch" type="button">清空搜索与筛选</button></div>
+      <div id="toolGroups">${groups}</div>
+    </section>
   </div>`;
+  const search=$('#toolSearch'), clear=$('#searchClear'), summary=$('#searchSummary'), title=$('#catalogTitle');
+  const featured=$('#featured'), noResults=$('#noResults');
+  search.value=homeState.q;
+  function applyFilter(){
+    const q=homeState.q.trim().toLowerCase();
+    let visible=0;
+    $$('.tool-card').forEach(card=>{
+      const ok=(!q||card.dataset.search.includes(q))&&(homeState.group==='all'||card.dataset.group===homeState.group);
+      card.hidden=!ok; if(ok)visible++;
+    });
+    $$('[data-group-section]').forEach(section=>{
+      const has=[...section.querySelectorAll('.tool-card')].some(card=>!card.hidden);
+      section.hidden=!has;
+    });
+    $$('.filter-tab').forEach(tab=>{
+      const active=tab.dataset.filter===homeState.group;
+      tab.classList.toggle('active',active); tab.setAttribute('aria-selected',String(active));
+    });
+    featured.hidden=!!q||homeState.group!=='all';
+    noResults.hidden=visible>0;
+    clear.hidden=!homeState.q;
+    title.textContent=q?'搜索结果':homeState.group==='all'?'全部工具':groupName(homeState.group);
+    summary.textContent=q?`找到 ${visible} 个匹配工具`:`显示 ${visible} / ${TOOLS.length} 个工具`;
+  }
+  search.oninput=e=>{homeState.q=e.target.value;applyFilter();};
+  search.onkeydown=e=>{if(e.key==='Escape'){homeState.q='';search.value='';applyFilter();search.blur();}};
+  clear.onclick=()=>{homeState.q='';search.value='';applyFilter();search.focus();};
+  $('#resetSearch').onclick=()=>{homeState.q='';homeState.group='all';search.value='';location.hash='/';applyFilter();};
+  $$('.filter-tab').forEach(tab=>tab.onclick=()=>{
+    const id=tab.dataset.filter; if(id===homeState.group)return;
+    homeState.group=id; go(id==='all'?'/':'/group/'+id);
+  });
+  applyFilter();
+}
+function relatedHTML(t){
+  const list=TOOLS.filter(x=>x.group===t.group&&x.id!==t.id).slice(0,6);
+  if(!list.length)return '';
+  return `<section class="related" aria-labelledby="relatedTitle">
+    <div class="section-head"><div><h2 id="relatedTitle">同组工具</h2><p>继续处理相关文档，无需返回首页</p></div><button class="btn sm" type="button" onclick="return LT.go('/')">查看全部</button></div>
+    <div class="related-grid">${list.map(x=>`<button type="button" class="related-card" onclick="LT.go('/tool/${x.id}')"><span>${x.icon}</span><b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div>
+  </section>`;
 }
 function renderTool(id){
   const t = byId(id);
@@ -260,6 +353,7 @@ function renderTool(id){
     <div class="tool-head"><span class="ic">${t.icon}</span><h1>${t.name}</h1></div>
     <p class="sub">${t.desc}</p>
     <div id="toolBody"></div>
+    ${relatedHTML(t)}
   </div>`;
   const fn = TOOL_RENDERERS[id];
   if(fn) fn($('#toolBody'));
@@ -273,8 +367,17 @@ function parseHash(){
 function route(){
   clearPreviewURLs(); closeCompare();
   const p = parseHash();
-  if(p.startsWith('/tool/')) renderTool(p.slice(6));
-  else renderHome();
+  if(p.startsWith('/tool/')){
+    renderTool(p.slice(6));
+  }else if(p.startsWith('/group/')){
+    const id=p.slice(7);
+    homeState.q='';
+    homeState.group=GROUPS.some(g=>g.id===id)?id:'all';
+    renderHome();
+  }else{
+    homeState.q=''; homeState.group='all';
+    renderHome();
+  }
   window.scrollTo(0,0);
 }
 function go(path){location.hash=path;return false;}
@@ -310,6 +413,10 @@ window.LT = {
     $('#themeBtn')?.addEventListener('click',toggleTheme);
     route();
     window.addEventListener('hashchange', route);
+    document.addEventListener('keydown',e=>{
+      const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||document.activeElement?.isContentEditable;
+      if(e.key==='/'&&!typing&&$('#toolSearch')){e.preventDefault();$('#toolSearch').focus();}
+    });
     /* 兜底：任何工具异步异常都不应让界面静默卡在「处理中」 */
     window.addEventListener('unhandledrejection', e=>{
       const msg=(e.reason && e.reason.message) || String(e.reason || '未知错误');
