@@ -120,13 +120,18 @@ L.register('file-compress',root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>选择文件</h2>
-      ${L.dropHTML('拖入文件或文件夹，或点击选择文件','支持批量多选文件与整个文件夹（含子文件夹），可分多次添加，自动保留目录结构','')}
+      ${L.dropHTML('拖入文件或文件夹，或点击选择文件','支持图片、音视频、文档等任意文件，可批量多选并分多次添加','')}
       <div class="btn-row" style="margin-top:14px;align-items:center">
+        <button class="btn sm" id="pickMedia" type="button">🖼️ 选择图片/视频</button>
+        <button class="btn sm" id="pickAudio" type="button">🎵 选择音频</button>
         <button class="btn sm" id="pickDir" type="button">📁 选择文件夹</button>
         <span class="hint" id="sum" style="margin:0 0 0 auto" hidden></span>
         <button class="btn sm" id="clearAll" type="button" style="display:none">清空列表</button>
       </div>
+      <input type="file" id="mediaInput" multiple accept="image/*,video/*" hidden>
+      <input type="file" id="audioInput" multiple accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.opus,.aiff" hidden>
       <input type="file" id="dirInput" webkitdirectory multiple hidden>
+      <div class="hint" id="iosHint" style="display:none;margin-top:10px">iOS 上请点「选择图片/视频」后从「照片图库」挑选图片与视频；文档、压缩包等请点上方拖放区，通过「浏览」或「文件」App 选取。iOS 不支持选择整个文件夹，请逐个添加文件。</div>
       <div class="filelist" id="list" style="max-height:300px;overflow:auto;margin-top:12px"></div>
     </div>
     <div class="panel" id="optPanel" style="display:none">
@@ -173,7 +178,9 @@ L.register('file-compress',root=>{
     </div>`;
 
   const zone=$('#drop',root), fileInput=$('#file',root), dirInput=$('#dirInput',root);
+  const mediaInput=$('#mediaInput',root), audioInput=$('#audioInput',root);
   const list=$('#list',root), sum=$('#sum',root), clearBtn=$('#clearAll',root), pickDirBtn=$('#pickDir',root);
+  const pickMediaBtn=$('#pickMedia',root), pickAudioBtn=$('#pickAudio',root), iosHint=$('#iosHint',root);
   const optPanel=$('#optPanel',root), outPanel=$('#outPanel',root), out=$('#out',root);
   const lvlSel=$('#arcLevel',root), nameInput=$('#arcName',root), pwdInput=$('#arcPwd',root), bigWarn=$('#bigWarn',root);
   const runBtn=$('#run',root), prog=$('#prog',root), bar=$('#bar',root), progTxt=$('#progTxt',root), progPct=$('#progPct',root);
@@ -211,15 +218,27 @@ L.register('file-compress',root=>{
   }
 
   /* ---------- 批量选择：多选文件、选择文件夹、拖入多个文件/文件夹（可累加） ---------- */
+  /* iOS / iPadOS 的 WebKit 由 accept 决定弹出哪种系统选择器：
+     无 accept 只给「浏览」（文件 App），含 image/video 才会给「照片图库」。
+     因此提供带 accept 的专用入口；同时 iOS 不支持 webkitdirectory，隐藏该按钮。 */
+  const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(IS_IOS){ vis(pickDirBtn,false); vis(iosHint,true); }
+
   zone.addEventListener('click',()=>{ if(!busy) fileInput.click(); });
+  const bindPicker=(btn,input,withPath)=>{
+    btn.onclick=()=>{ if(!busy) input.click(); };
+    input.addEventListener('change',()=>{
+      if(input.files.length) addFiles([...input.files].map(f=>({path:withPath?(f.webkitRelativePath||f.name):f.name,file:f})));
+      input.value='';
+    });
+  };
+  bindPicker(pickDirBtn,dirInput,true);
+  bindPicker(pickMediaBtn,mediaInput,false);
+  bindPicker(pickAudioBtn,audioInput,false);
   fileInput.addEventListener('change',()=>{
     if(fileInput.files.length) addFiles([...fileInput.files].map(f=>({path:f.name,file:f})));
     fileInput.value='';
-  });
-  pickDirBtn.onclick=()=>{ if(!busy) dirInput.click(); };
-  dirInput.addEventListener('change',()=>{
-    if(dirInput.files.length) addFiles([...dirInput.files].map(f=>({path:f.webkitRelativePath||f.name,file:f})));
-    dirInput.value='';
   });
   ['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{ e.preventDefault(); zone.classList.add('over'); }));
   ['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{ e.preventDefault(); zone.classList.remove('over'); }));
@@ -259,7 +278,7 @@ L.register('file-compress',root=>{
     progPct.textContent=v+'%';
   }
   function lockControls(lock){
-    [runBtn,clearBtn,pickDirBtn,lvlSel,nameInput,pwdInput].forEach(el=>{ if(el) el.disabled=lock; });
+    [runBtn,clearBtn,pickDirBtn,pickMediaBtn,pickAudioBtn,lvlSel,nameInput,pwdInput].forEach(el=>{ if(el) el.disabled=lock; });
   }
   function renderResult(r){
     let ratio='';
