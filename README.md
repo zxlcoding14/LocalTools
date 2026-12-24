@@ -11,9 +11,11 @@
 | 音频与视频 | AI 音频识别、AI 视频识别、视频取帧（九宫格拼图）、视频转 GIF、音频格式转换、音频裁剪拼接、音频压缩、音量调整、音频降噪、音频元数据清除、视频提取音频、视频裁剪、视频压缩与转码、视频静音与替换音轨、图片合成视频、录音与录屏、字幕转换 |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换 |
 
+| 文件打包 | ZIP 打包（多文件 / 文件夹批量打包，保留目录结构，可调压缩级别与 AES-256 加密）、ZIP 解包（批量导入多个压缩包，勾选提取，支持 ZipCrypto / AES 密码） |
+
 ## 多语言
 
-默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、57 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、59 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
 ## 本地运行
 
@@ -54,12 +56,16 @@ LocalTools/
 │   ├── tools10.js          # 视频取帧 / 九宫格拼图 与 视频转 GIF
 │   ├── tools11.js          # 音频引擎（解码/重采样/WAV·MP3 编码/标签无损清除）+ 格式转换、裁剪拼接、压缩、音量调整、元数据清除
 │   ├── tools12.js          # 字幕转换、录音与录屏、音频降噪（STFT 频谱门限）
-│   └── tools13.js          # 视频提取音频、视频裁剪、视频压缩、静音与替换音轨、图片合成视频（最后加载并启动应用）
+│   ├── tools13.js          # 视频提取音频、视频裁剪、视频压缩、静音与替换音轨、图片合成视频
+│   ├── tools14.js          # ZIP 打包（纯 JS，多文件 / 文件夹批量打包，支持 AES-256 加密）
+│   └── tools15.js          # ZIP 解包（批量压缩包、密码、勾选提取，最后加载并启动应用）
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
     ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
     ├── pdf.worker.min.js   # pdf.js Worker
-    ├── jszip.min.js        # 批量打包下载
+    ├── jszip.min.js        # 批量打包下载（MIT）
+    ├── zip-core.min.js      # zip.js：加密 ZIP 读写 / 解包（纯 JS，无 WASM）
+    ├── zip.js-LICENSE.txt   # zip.js 许可证（BSD-3-Clause）
     ├── qrcode.js           # 二维码生成
     ├── qrcode_utf8.js      # 二维码 UTF-8（中文）支持
     ├── docx.iife.js        # DOCX 生成（按需加载）
@@ -130,14 +136,38 @@ LocalTools/
 - **视频转 GIF**：选择起止时间（可先用预览定位）、帧率（5–24 fps）、宽度、画质与循环方式，使用本地 `gif.js` 的 Web Worker 编码；支持进度显示与取消。为控制内存，单次最多 150 帧，且限制「帧数 × 宽 × 高」总量；GIF 最多 256 色，帧率 / 宽度越高文件越大。
 - 视频通过 `blob:` URL 在本地加载，不经过服务器；`_headers` 的 CSP 已补充 `media-src blob:` 与 `worker-src 'self'`。
 
+## 文件打包说明（tools14 / tools15）
+
+### ZIP 打包（tools14）
+
+- **批量选择**：可一次多选文件、通过「选择文件夹」添加整个文件夹（含子文件夹），也可以把多个文件 / 文件夹直接拖入；多次添加会在列表里累加，逐项可移除或一键清空。
+- **目录结构**：选择或拖入文件夹时按相对路径写入压缩包；重名文件自动追加 ` (1)`、` (2)` 后缀，解压不覆盖。
+- **设置与结果**：压缩级别 0（仅打包 / STORE）到 9（极限），默认 5；压缩包名称可自定义，后缀固定 `.zip`；处理时显示进度百分比，完成后展示文件数、前后体积、体积变化与用时，并可直接下载。
+- **密码加密**：填写密码后使用 `zip.js` 写 AES-256（AE-2）加密包，文件内容加密、文件名仍可见；密码只在本机内存使用，不上传不保存，丢失无法找回。加密打包时压缩级别固定为标准。
+- **实现**：双引擎——无密码复用 `vendor/jszip.min.js`（MIT，保留 0–9 压缩级别），有密码用 `vendor/zip-core.min.js`（BSD-3-Clause）。均为纯 JS，**不引入 WASM、不改 CSP、不启用 Worker**。
+
+### ZIP 解包（tools15）
+
+- **批量压缩包**：一次加入多个 ZIP、拖放或多次累加；逐包显示读取状态，可移除或清空。密码框对所有包生效。
+- **清单与提取**：读取中央目录后列出文件名、体积与目录结构；支持全选、按文件名筛选、单项下载、把勾选项打包下载、以及全部提取；进度可中途取消。
+- **加密格式**：支持标准 ZIP、ZipCrypto 与 WinZIP AES 加密包（由 `zip.js` 解密）；错误密码、损坏文件、非 ZIP 输入分别给出明确提示。
+- **安全**：路径规范化防目录穿越（Zip Slip），声明体积上限防解压炸弹；单条目 > 512 MB 跳过，声明总量 > 512 MB 提示、> 2 GB 拒绝；密码不写入任何存储。
+
+### 边界
+
+- 受浏览器内存与 JSZip（无 ZIP64）限制，无密码打包单次总量超过 512 MB 会提示内存与耗时风险，超过 3.5 GB 直接拒绝并建议分批打包。
+- zip.js 使用 `core` 纯 JS 构建（约 106 KB），依赖浏览器原生 `CompressionStream('deflate-raw')`（Chrome 80+ / Firefox 113+ / Safari 16.4+）；该构建不支持 Deflate64 解压与自定义压缩级别，因此无密码的级别选择仍由 JSZip 承担。
+- **7z / RAR 生成**：不提供。7z 需引入 WASM 引擎（如 7z-wasm，约 1.7 MB），RAR 为专有格式，浏览器内只能解压、无法生成。
+- 浏览器无法直接「解压到指定文件夹」，提取结果通过逐个下载或打包成 ZIP 下载。
+
 ## 反馈与客服
 
 使用中遇到问题或有功能建议，欢迎添加客服 QQ：**3493396469**。页面顶栏 💬 按钮与页脚「反馈与客服」均可打开反馈弹窗并一键复制 QQ 号（英文 / 俄文界面下品牌名为 WaOu Local Toolbox）。
 
 ## 隐私说明
 
-所有文件处理都通过浏览器 API（Canvas、Web Crypto、FileReader）和本地 WASM/JS 库完成，**不会发送到任何服务器**。唯一的外部请求发生在首次加载页面时读取本地静态资源；运行期间无上传行为。
+所有文件处理都通过浏览器 API（Canvas、Web Crypto、FileReader、Compression Streams）和本地 JS 库完成，**不会发送到任何服务器**。唯一的外部请求发生在首次加载页面时读取本地静态资源；运行期间无上传行为。
 
 ## 依赖许可
 
-pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)、lamejs (LGPL-3.0，MP3 编码)、gif.js (MIT，GIF 编码)、mp4-muxer (MIT，MP4 封装)。详见各库许可证。
+pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)、lamejs (LGPL-3.0，MP3 编码)、gif.js (MIT，GIF 编码)、mp4-muxer (MIT，MP4 封装)、zip.js (BSD-3-Clause，ZIP 加密读写与解包，许可证见 `vendor/zip.js-LICENSE.txt`)。详见各库许可证。

@@ -67,12 +67,16 @@ const TOOLS = [
   {id:'images-to-video', group:'media', icon:'🎥', name:'图片合成视频', desc:'多张图片按顺序合成 MP4，支持转场与背景色'},
   {id:'media-recorder', group:'media', icon:'🎙️', name:'录音与录屏', desc:'浏览器录制麦克风、摄像头或屏幕，导出 WebM'},
   {id:'subtitle-convert', group:'media', icon:'📝', name:'字幕转换', desc:'SRT / VTT 互转，支持时间轴偏移与缩放'},
+  // 文件与压缩
+  {id:'file-compress',   group:'file',  icon:'🗜️', name:'ZIP 打包',      desc:'把多个文件或文件夹打包成 ZIP，保留目录结构，可调压缩级别与 AES-256 加密'},
+  {id:'file-extract',    group:'file',  icon:'📂', name:'ZIP 解包',      desc:'批量导入多个压缩包，勾选提取文件，支持 ZipCrypto 与 AES 密码'},
 ];
 const GROUPS = [
   {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印', note:'全部在浏览器本地处理'},
   {id:'media', icon:'🎬', name:'音频与视频', desc:'AI 元数据取证与音视频处理', note:'音视频全程在本地处理'},
   {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转', note:'转换全程在本地完成'},
   {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成', note:'零后端，数据不出浏览器'},
+  {id:'file',  icon:'📦', name:'文件打包', desc:'ZIP 批量打包与解包，支持密码', note:'全程本地处理，不上传'},
 ];
 const TOOL_META = {
   'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
@@ -93,7 +97,8 @@ const TOOL_META = {
   'audio-convert':['格式','采样率','WAV'], 'audio-trim':['波形','拼接','淡入淡出'], 'audio-compress':['目标大小','MP3'],
   'audio-volume':['增益','标准化','倒放'], 'audio-denoise':['降噪','语音'], 'audio-metadata-clean':['隐私','ID3','无损'],
   'video-extract-audio':['音轨','WAV'], 'video-trim':['片段','WebM'], 'video-compress':['压缩','目标大小'],
-  'video-audio':['静音','替换音轨'], 'images-to-video':['MP4','转场'], 'media-recorder':['录音','录屏'], 'subtitle-convert':['SRT','VTT','时间轴']
+  'video-audio':['静音','替换音轨'], 'images-to-video':['MP4','转场'], 'media-recorder':['录音','录屏'], 'subtitle-convert':['SRT','VTT','时间轴'],
+  'file-compress':['ZIP','批量','文件夹'], 'file-extract':['解包','密码','批量']
 };
 TOOLS.forEach(t=>{t.tags=TOOL_META[t.id]||[];});
 const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-split','dev-json','dev-base64'];

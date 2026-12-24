@@ -1055,6 +1055,3 @@ L.register('images-to-video',root=>{
   L.onLeave(()=>{ if(token) token.cancelled=true; });
 });
 })();
-
-/* 全部工具注册完成后启动 */
-window.LT.boot();

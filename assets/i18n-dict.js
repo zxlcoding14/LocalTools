@@ -4619,5 +4619,433 @@ window.LT_I18N_DICT = {
   "挖藕": {
     "en": "WaOu",
     "ru": "WaOu"
+  },
+  "选择文件": {
+    "en": "Select files",
+    "ru": "Выберите файлы"
+  },
+  "拖入文件或文件夹，或点击选择文件": {
+    "en": "Drop files or folders here, or click to select files",
+    "ru": "Перетащите файлы или папки сюда или нажмите для выбора"
+  },
+  "📁 选择文件夹": {
+    "en": "📁 Select folder",
+    "ru": "📁 Выбрать папку"
+  },
+  "清空列表": {
+    "en": "Clear list",
+    "ru": "Очистить список"
+  },
+  " 个文件 · 合计 ": {
+    "en": " files · total ",
+    "ru": " файл(ов) · всего "
+  },
+  "仅显示前 200 个，其余 ": {
+    "en": "Showing the first 200; the remaining ",
+    "ru": "Показаны первые 200; остальные "
+  },
+  " 个已包含在压缩包中": {
+    "en": " are still included in the archive",
+    "ru": " также войдут в архив"
+  },
+  "没有找到可添加的文件": {
+    "en": "No files found to add",
+    "ru": "Не найдено файлов для добавления"
+  },
+  "压缩级别": {
+    "en": "Compression level",
+    "ru": "Уровень сжатия"
+  },
+  "仅打包（不压缩，最快）": {
+    "en": "Store only (no compression, fastest)",
+    "ru": "Только упаковка (без сжатия, быстрее всего)"
+  },
+  "最快": {
+    "en": "Fastest",
+    "ru": "Самый быстрый"
+  },
+  "较快": {
+    "en": "Fast",
+    "ru": "Быстрый"
+  },
+  "标准（推荐）": {
+    "en": "Standard (recommended)",
+    "ru": "Стандартный (рекомендуется)"
+  },
+  "较高": {
+    "en": "High",
+    "ru": "Высокий"
+  },
+  "极限（最慢，体积最小）": {
+    "en": "Ultra (slowest, smallest)",
+    "ru": "Максимальный (медленнее всего, минимальный размер)"
+  },
+  "压缩包名称": {
+    "en": "Archive name",
+    "ru": "Имя архива"
+  },
+  " 个文件 · 原始 ": {
+    "en": " files · original ",
+    "ru": " файл(ов) · исходно "
+  },
+  " → 压缩包 ": {
+    "en": " → archive ",
+    "ru": " → архив "
+  },
+  " · 体积减小 ": {
+    "en": " · size reduced by ",
+    "ru": " · размер меньше на "
+  },
+  " · 体积增大 ": {
+    "en": " · size increased by ",
+    "ru": " · размер больше на "
+  },
+  " · 体积不变": {
+    "en": " · size unchanged",
+    "ru": " · размер не изменился"
+  },
+  " · 用时 ": {
+    "en": " · time ",
+    "ru": " · время "
+  },
+  "下载压缩包": {
+    "en": "Download archive",
+    "ru": "Скачать архив"
+  },
+  "ZIP 打包组件未加载": {
+    "en": "ZIP library is not loaded",
+    "ru": "Библиотека ZIP не загружена"
+  },
+  "ZIP 打包": {
+    "en": "ZIP Packer",
+    "ru": "Упаковка в ZIP"
+  },
+  "文件夹": {
+    "en": "Folders",
+    "ru": "Папки"
+  },
+  "文件打包": {
+    "en": "File Archiver",
+    "ru": "Упаковка файлов"
+  },
+  "支持批量多选文件与整个文件夹（含子文件夹），可分多次添加，自动保留目录结构": {
+    "en": "Batch-select multiple files or whole folders (including subfolders); add in several rounds and keep the folder structure",
+    "ru": "Пакетный выбор нескольких файлов или целых папок (с вложенными); можно добавлять частями, структура папок сохраняется"
+  },
+  "打包设置": {
+    "en": "Archive settings",
+    "ru": "Настройки архива"
+  },
+  "文件总量较大，浏览器内打包会占用较多内存、耗时较长，建议单次不超过 1 GB；若页面无响应请减少文件后重试。": {
+    "en": "The total size is large; packing in the browser takes more memory and time. Keep a single run under 1 GB; if the page stops responding, remove some files and try again.",
+    "ru": "Большой общий размер: упаковка в браузере потребует больше памяти и времени. Рекомендуем не более 1 ГБ за раз; если страница не отвечает, уменьшите число файлов и повторите."
+  },
+  "开始打包": {
+    "en": "Start packing",
+    "ru": "Начать упаковку"
+  },
+  "打包结果": {
+    "en": "Archive result",
+    "ru": "Результат упаковки"
+  },
+  "正在打包，请稍候": {
+    "en": "Packing, please wait",
+    "ru": "Идёт упаковка, подождите"
+  },
+  "请先选择要打包的文件": {
+    "en": "Select files to pack first",
+    "ru": "Сначала выберите файлы для упаковки"
+  },
+  "ZIP 打包总量超过 4 GB 上限，请分批打包": {
+    "en": "Total size exceeds the 4 GB ZIP limit; pack in smaller batches",
+    "ru": "Суммарный размер превышает лимит ZIP в 4 ГБ; упакуйте частями"
+  },
+  "✅ 打包完成：": {
+    "en": "✅ Done: ",
+    "ru": "✅ Готово: "
+  },
+  "❌ 打包失败，原因：": {
+    "en": "❌ Packing failed: ",
+    "ru": "❌ Ошибка упаковки: "
+  },
+  "打包完成": {
+    "en": "Packing complete",
+    "ru": "Упаковка завершена"
+  },
+  "ZIP 解包": {
+    "en": "ZIP Extractor",
+    "ru": "Распаковка ZIP"
+  },
+  "批量导入多个压缩包，勾选提取文件，支持 ZipCrypto 与 AES 密码": {
+    "en": "Import multiple archives at once, select files to extract, with ZipCrypto and AES password support",
+    "ru": "Пакетный импорт нескольких архивов, выбор файлов для извлечения, поддержка паролей ZipCrypto и AES"
+  },
+  "把多个文件或文件夹打包成 ZIP，保留目录结构，可调压缩级别与 AES-256 加密": {
+    "en": "Pack multiple files or folders into a ZIP archive, keeping the folder structure, with adjustable compression level and AES-256 encryption",
+    "ru": "Упаковка файлов и папок в ZIP с сохранением структуры, настройкой уровня сжатия и шифрованием AES-256"
+  },
+  "ZIP 批量打包与解包，支持密码": {
+    "en": "Batch ZIP packing and extraction, with password support",
+    "ru": "Пакетная упаковка и распаковка ZIP с поддержкой пароля"
+  },
+  "全程本地处理，不上传": {
+    "en": "Processed locally, never uploaded",
+    "ru": "Обработка локально, без загрузки"
+  },
+  "解包": {
+    "en": "Extract",
+    "ru": "Распаковка"
+  },
+  "选择压缩包": {
+    "en": "Select archives",
+    "ru": "Выбор архивов"
+  },
+  "拖入 ZIP 文件，或点击选择": {
+    "en": "Drop ZIP files here, or click to select",
+    "ru": "Перетащите ZIP-файлы или нажмите для выбора"
+  },
+  "支持一次加入多个压缩包，可分多次添加；密码对所有压缩包生效": {
+    "en": "Add several archives at once or in multiple rounds; the password applies to all archives",
+    "ru": "Можно добавить несколько архивов сразу или частями; пароль действует на все архивы"
+  },
+  "解压密码（可选）": {
+    "en": "Extraction password (optional)",
+    "ru": "Пароль для распаковки (необязательно)"
+  },
+  "留空表示普通 ZIP": {
+    "en": "Leave blank for an unencrypted ZIP",
+    "ru": "Оставьте пустым для обычного ZIP"
+  },
+  "支持标准 ZIP、ZipCrypto 与 AES 加密包；文件名即便加密也仍可见。密码仅在本机内存中用于解密，不会上传或保存。": {
+    "en": "Supports standard ZIP, ZipCrypto and AES-encrypted archives; filenames remain visible even when the contents are encrypted. The password is used only in local memory, never uploaded or saved.",
+    "ru": "Поддерживаются обычные ZIP, архивы с ZipCrypto и AES; имена файлов видны даже при шифровании содержимого. Пароль используется только в локальной памяти, не передаётся и не сохраняется."
+  },
+  "压缩密码（可选，AES-256 加密）": {
+    "en": "Archive password (optional, AES-256)",
+    "ru": "Пароль архива (необязательно, AES-256)"
+  },
+  "留空表示不加密": {
+    "en": "Leave blank for no encryption",
+    "ru": "Оставьте пустым без шифрования"
+  },
+  "输出标准 ZIP 文件，Windows / macOS 双击即可打开，文件夹结构原样保留。压缩级别越高越慢、体积越小；JPG、MP4 等已压缩格式通常无法再明显变小。填写密码后使用 AES-256 加密文件内容，文件名仍可见；请牢记密码，丢失后无法找回。加密打包时压缩级别固定为标准。": {
+    "en": "Outputs a standard ZIP file that opens with a double-click on Windows / macOS and keeps the folder structure intact. Higher compression levels are slower and produce smaller files; already-compressed formats such as JPG and MP4 rarely shrink much further. With a password, file contents are encrypted with AES-256 while filenames stay visible; remember the password, it cannot be recovered. Encrypted archives always use the standard compression level.",
+    "ru": "Создаёт стандартный ZIP, открывающийся двойным щелчком в Windows / macOS, структура папок сохраняется. Чем выше уровень сжатия, тем медленнее и меньше результат; уже сжатые форматы (JPG, MP4) почти не уменьшаются. При указании пароля содержимое шифруется AES-256, имена файлов остаются видимыми; запомните пароль — восстановить его нельзя. Для зашифрованного архива уровень сжатия фиксирован."
+  },
+  "读取文件列表": {
+    "en": "Read file list",
+    "ru": "Прочитать список файлов"
+  },
+  "压缩包内容": {
+    "en": "Archive contents",
+    "ru": "Содержимое архива"
+  },
+  "全选 / 取消全选": {
+    "en": "Select all / Deselect all",
+    "ru": "Выбрать всё / Снять выделение"
+  },
+  "按文件名筛选": {
+    "en": "Filter by filename",
+    "ru": "Фильтр по имени файла"
+  },
+  "声明的总体积较大，解压会占用较多内存、耗时较长，建议只勾选需要的文件；若页面无响应请减少勾选后重试。": {
+    "en": "The declared total size is large; extraction will use more memory and time. Select only the files you need, and if the page stops responding, reduce the selection and try again.",
+    "ru": "Заявленный общий размер велик: распаковка потребует больше памяти и времени. Отмечайте только нужные файлы; если страница не отвечает, уменьшите выбор и повторите."
+  },
+  "打包下载所选": {
+    "en": "Download selected as ZIP",
+    "ru": "Скачать выбранное в ZIP"
+  },
+  "全部提取": {
+    "en": "Extract all",
+    "ru": "Извлечь всё"
+  },
+  "正在提取：": {
+    "en": "Extracting: ",
+    "ru": "Извлечение: "
+  },
+  "个压缩包 · 合计": {
+    "en": " archives · total ",
+    "ru": " архивов · всего "
+  },
+  "个条目": {
+    "en": " entries",
+    "ru": " записей"
+  },
+  "待读取": {
+    "en": "Not read yet",
+    "ru": "Ещё не прочитан"
+  },
+  "个文件 · 已选": {
+    "en": " files · selected ",
+    "ru": " файлов · выбрано "
+  },
+  "个 ·": {
+    "en": " · ",
+    "ru": " · "
+  },
+  "仅显示前 300 个，其余": {
+    "en": "Showing the first 300, the remaining ",
+    "ru": "Показаны первые 300, остальные "
+  },
+  "个仍可参与提取": {
+    "en": " are still included in extraction",
+    "ru": " тоже участвуют в извлечении"
+  },
+  "正在读取压缩包…": {
+    "en": "Reading archives…",
+    "ru": "Чтение архивов…"
+  },
+  "已取消读取": {
+    "en": "Reading cancelled",
+    "ru": "Чтение отменено"
+  },
+  "✅ 已读取": {
+    "en": "✅ Read ",
+    "ru": "✅ Прочитано "
+  },
+  "个压缩包，共": {
+    "en": " archives, ",
+    "ru": " архивов, всего "
+  },
+  "个文件 · 声明体积": {
+    "en": " files · declared size ",
+    "ru": " файлов · заявленный размер "
+  },
+  "个读取失败": {
+    "en": " failed to read",
+    "ru": " не удалось прочитать"
+  },
+  "个条目因路径或体积被跳过": {
+    "en": " entries skipped due to path or size",
+    "ru": " записей пропущено из-за пути или размера"
+  },
+  "声明的总体积超过 2 GB 上限，请减少勾选或分批处理": {
+    "en": "Declared total size exceeds the 2 GB limit; reduce the selection or process in batches",
+    "ru": "Заявленный размер превышает лимит 2 ГБ; уменьшите выбор или обработайте частями"
+  },
+  "❌ 读取失败，原因：": {
+    "en": "❌ Could not read: ",
+    "ru": "❌ Не удалось прочитать: "
+  },
+  "正在提取…": {
+    "en": "Extracting…",
+    "ru": "Извлечение…"
+  },
+  "已取消提取": {
+    "en": "Extraction cancelled",
+    "ru": "Извлечение отменено"
+  },
+  "✅ 已下载：": {
+    "en": "✅ Downloaded: ",
+    "ru": "✅ Скачано: "
+  },
+  "✅ 提取完成：": {
+    "en": "✅ Extraction complete: ",
+    "ru": "✅ Извлечение завершено: "
+  },
+  "个文件 · 解压后": {
+    "en": " files · uncompressed ",
+    "ru": " файлов · после распаковки "
+  },
+  "→ 打包": {
+    "en": "→ packed",
+    "ru": "→ в архиве"
+  },
+  "· 用时": {
+    "en": "· time ",
+    "ru": "· время "
+  },
+  "下载提取结果": {
+    "en": "Download extracted files",
+    "ru": "Скачать извлечённые файлы"
+  },
+  "❌ 提取失败，原因：": {
+    "en": "❌ Extraction failed: ",
+    "ru": "❌ Не удалось извлечь: "
+  },
+  "不是有效的 ZIP 文件或文件已损坏": {
+    "en": "Not a valid ZIP file or the file is corrupted",
+    "ru": "Некорректный ZIP-файл или файл повреждён"
+  },
+  "密码错误或文件损坏": {
+    "en": "Wrong password or corrupted file",
+    "ru": "Неверный пароль или повреждённый файл"
+  },
+  "包含不安全的文件路径，已跳过": {
+    "en": "Contains an unsafe file path; skipped",
+    "ru": "Содержит небезопасный путь; пропущено"
+  },
+  "数据校验失败，文件可能已损坏": {
+    "en": "Integrity check failed, the file may be corrupted",
+    "ru": "Ошибка проверки целостности, файл может быть повреждён"
+  },
+  "包含当前浏览器不支持的压缩方式": {
+    "en": "Uses a compression method unsupported by this browser",
+    "ru": "Используется метод сжатия, не поддерживаемый браузером"
+  },
+  "没有找到可添加的压缩包": {
+    "en": "No archives found to add",
+    "ru": "Не найдено архивов для добавления"
+  },
+  "只支持 ZIP 格式：": {
+    "en": "Only ZIP is supported: ",
+    "ru": "Поддерживается только ZIP: "
+  },
+  "请先选择 ZIP 压缩包": {
+    "en": "Select ZIP archives first",
+    "ru": "Сначала выберите ZIP-архивы"
+  },
+  "解包组件未加载": {
+    "en": "Extraction component not loaded",
+    "ru": "Компонент распаковки не загружен"
+  },
+  "加密打包组件未加载": {
+    "en": "Encryption component not loaded",
+    "ru": "Компонент шифрования не загружен"
+  },
+  "请先勾选要提取的文件": {
+    "en": "Select files to extract first",
+    "ru": "Сначала отметьте файлы для извлечения"
+  },
+  "声明的总体积超过 2 GB 上限，请减少勾选": {
+    "en": "Declared total size exceeds the 2 GB limit; reduce the selection",
+    "ru": "Заявленный размер превышает лимит 2 ГБ; уменьшите выбор"
+  },
+  "· 已加密 (AES-256)": {
+    "en": "· Encrypted (AES-256)",
+    "ru": "· Зашифровано (AES-256)"
+  },
+  "个文件 · 合计": {
+    "en": " files · total ",
+    "ru": " файлов · всего "
+  },
+  "仅显示前 200 个，其余": {
+    "en": "Showing the first 200, the remaining ",
+    "ru": "Показаны первые 200, остальные "
+  },
+  "个已包含在压缩包中": {
+    "en": " are still included in the archive",
+    "ru": " тоже включены в архив"
+  },
+  "· 体积减小": {
+    "en": "· size reduced by ",
+    "ru": "· размер уменьшен на "
+  },
+  "· 体积增大": {
+    "en": "· size increased by ",
+    "ru": "· размер увеличен на "
+  },
+  "· 体积不变": {
+    "en": "· size unchanged",
+    "ru": "· размер не изменился"
+  },
+  "个文件 · 原始": {
+    "en": " files · original ",
+    "ru": " файлов · исходный "
+  },
+  "→ 压缩包": {
+    "en": "→ archive ",
+    "ru": "→ архив "
   }
 };
