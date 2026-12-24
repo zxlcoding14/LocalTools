@@ -5047,17 +5047,5 @@ window.LT_I18N_DICT = {
   "支持图片、音视频、文档等任意文件，可批量多选并分多次添加": {
     "en": "Images, audio, video, documents and any other file type; batch-select and add in several rounds",
     "ru": "Изображения, аудио, видео, документы и любые другие типы файлов; пакетный выбор и добавление частями"
-  },
-  "🖼️ 选择图片/视频": {
-    "en": "🖼️ Select photos/videos",
-    "ru": "🖼️ Выбрать фото/видео"
-  },
-  "🎵 选择音频": {
-    "en": "🎵 Select audio",
-    "ru": "🎵 Выбрать аудио"
-  },
-  "iOS 上请点「选择图片/视频」后从「照片图库」挑选图片与视频；文档、压缩包等请点上方拖放区，通过「浏览」或「文件」App 选取。iOS 不支持选择整个文件夹，请逐个添加文件。": {
-    "en": "On iOS, tap \"Select photos/videos\" and pick from the Photo Library. For documents and archives, tap the drop area above and use \"Browse\" or the Files app. iOS cannot select a whole folder, so add files one by one.",
-    "ru": "В iOS нажмите «Выбрать фото/видео» и выберите из библиотеки фото. Для документов и архивов нажмите область выше и используйте «Обзор» или приложение «Файлы». iOS не поддерживает выбор папки — добавляйте файлы по одному."
   }
 };
