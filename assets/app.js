@@ -70,8 +70,8 @@ const TOOLS = [
 ];
 const GROUPS = [
   {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印', note:'全部在浏览器本地处理'},
-  {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转', note:'转换全程在本地完成'},
   {id:'media', icon:'🎬', name:'音频与视频', desc:'AI 元数据取证与音视频处理', note:'音视频全程在本地处理'},
+  {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转', note:'转换全程在本地完成'},
   {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成', note:'零后端，数据不出浏览器'},
 ];
 const TOOL_META = {
@@ -333,7 +333,7 @@ function dropHTML(title,sub,accept){
 /* ---------- 布局 ---------- */
 function shell(){
   return `<header class="topbar"><div class="wrap">
-    <a class="brand" href="#/" onclick="return LT.go('/')"><span class="logo">🛠</span>LocalTools<small>纯本地工具站</small></a>
+    <a class="brand" href="#/" onclick="return LT.go('/')"><span class="logo">🛠</span>挖藕<small>本地工具站</small></a>
     <span class="spacer"></span>
     <span class="badge"><span class="dot"></span>零上传 · 离线可用</span>
     <div class="lang-picker" id="langPicker" data-no-i18n>
@@ -347,11 +347,69 @@ function shell(){
       </button>
       <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" aria-hidden="true"></div>
     </div>
+    <button class="icon-btn" id="feedbackBtn" title="反馈" aria-label="反馈">💬</button>
     <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">🌙</button>
   </div></header>
   <main id="main"></main>
-  <footer class="foot"><div class="wrap"><span>LocalTools · 文件永不离开你的设备</span></div></footer>
+  <footer class="foot"><div class="wrap">
+    <span>挖藕 本地工具站 · 文件永不离开你的设备</span>
+    <button type="button" class="foot-link" id="footFeedback">反馈与客服</button>
+    <span class="foot-qq">客服 QQ：3493396469</span>
+  </div></footer>
   <div class="toast" id="toast"></div>`;
+}
+
+/* ---------- 反馈与客服弹窗（客服 QQ：3493396469） ---------- */
+function closeFeedback(){ const old=$('#lt-feedback'); if(old) old.remove(); }
+function openFeedback(){
+  closeFeedback();
+  const prev=document.activeElement;
+  const wrap=document.createElement('div');
+  wrap.id='lt-feedback'; wrap.className='fb-modal';
+  wrap.innerHTML=`
+    <div class="fb-box" role="dialog" aria-modal="true" aria-labelledby="fbTitle" tabindex="-1">
+      <button type="button" class="icon-btn fb-close" id="fbClose" title="关闭" aria-label="关闭">✕</button>
+      <div class="fb-ic" aria-hidden="true">💬</div>
+      <h3 id="fbTitle">反馈与客服</h3>
+      <p class="fb-desc">遇到问题或有功能建议？欢迎添加客服 QQ 反馈。</p>
+      <div class="fb-qq">
+        <span class="fb-qq-label">客服 QQ</span>
+        <b class="fb-qq-num" id="fbQQ">3493396469</b>
+      </div>
+      <div class="fb-actions">
+        <button type="button" class="btn primary" id="fbCopy">📋 复制 QQ 号</button>
+      </div>
+      <p class="fb-tip">复制后在 QQ 中搜索该号码添加好友即可。</p>
+    </div>`;
+  document.body.appendChild(wrap);
+  const box=$('.fb-box',wrap);
+  const onKey=e=>{ if(e.key==='Escape') close(); };
+  function close(){
+    document.removeEventListener('keydown',onKey);
+    wrap.remove();
+    if(prev && prev.focus){ try{ prev.focus(); }catch(e){} }
+  }
+  document.addEventListener('keydown',onKey);
+  wrap.addEventListener('click',e=>{ if(e.target===wrap) close(); });
+  $('#fbClose',wrap).onclick=close;
+  $('#fbCopy',wrap).onclick=async()=>{
+    const qq=$('#fbQQ',wrap).textContent.trim();
+    let ok=false;
+    try{ await navigator.clipboard.writeText(qq); ok=true; }catch(e){}
+    if(!ok){
+      try{
+        const ta=document.createElement('textarea');
+        ta.value=qq; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove();
+      }catch(e){ ok=false; }
+    }
+    toast(ok?'已复制 QQ 号':'复制失败，请手动记录');
+  };
+  try{ box.focus(); }catch(e){}
+}
+function initFeedback(){
+  $('#feedbackBtn')?.addEventListener('click',openFeedback);
+  $('#footFeedback')?.addEventListener('click',openFeedback);
 }
 function groupName(id){return (GROUPS.find(g=>g.id===id)||{}).name||id;}
 function toolCard(t){
@@ -488,7 +546,7 @@ function parseHash(){
   return h;
 }
 function route(){
-  stopActiveMedia(); clearPreviewURLs(); closeCompare();
+  stopActiveMedia(); clearPreviewURLs(); closeCompare(); closeFeedback();
   const p = parseHash();
   if(p.startsWith('/tool/')){
     renderTool(p.slice(6));
@@ -528,13 +586,14 @@ const TOOL_RENDERERS = {};
 window.LT = {
   TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast,
   readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, zipDownload, batchResult, canvasToBlob,
-  bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL, loadVendor, onLeave,
+  bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL, loadVendor, onLeave, openFeedback,
   register(id, fn){ TOOL_RENDERERS[id]=fn; },
   boot(){
     document.body.innerHTML = shell();
     initTheme();
     $('#themeBtn')?.addEventListener('click',toggleTheme);
     initLangPicker();
+    initFeedback();
     document.addEventListener('visibilitychange',()=>{ if(document.hidden) pausePlayback(); });
     route();
     window.LT_I18N?.refresh();

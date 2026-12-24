@@ -573,3 +573,21 @@ input[type=color]{width:64px;height:38px;padding:3px;border:1px solid var(--bord
   .au-prog-row .btn{margin-left:0}
   .au-wave-meta{flex-wrap:wrap}
 }
+
+/* 反馈与客服入口 */
+.foot-link{border:0;background:none;padding:0;color:var(--text-2);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--text-3) 55%,transparent);text-underline-offset:3px;transition:color .15s}
+.foot-link:hover{color:var(--accent)}
+.foot-qq{color:var(--text-3);white-space:nowrap}
+.fb-modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}
+.fb-box{position:relative;width:min(380px,100%);padding:28px 24px 22px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center;outline:none;animation:fbpop .18s ease-out}
+@keyframes fbpop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.fb-close{position:absolute;right:12px;top:12px;width:32px;height:32px;font-size:14px}
+.fb-ic{width:52px;height:52px;margin:0 auto 12px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:var(--accent-soft);color:var(--accent)}
+.fb-box h3{margin:0 0 6px;font-size:18px;letter-spacing:-.2px}
+.fb-desc{margin:0 0 16px;font-size:13px;color:var(--text-2);line-height:1.6}
+.fb-qq{display:flex;flex-direction:column;gap:3px;padding:14px 16px;margin-bottom:16px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:12px;background:var(--accent-soft)}
+.fb-qq-label{font-size:11.5px;font-weight:650;letter-spacing:.4px;color:var(--text-2)}
+.fb-qq-num{font:750 24px/1.25 var(--mono);letter-spacing:.5px;color:var(--accent);user-select:all}
+.fb-actions{display:flex;justify-content:center}
+.fb-actions .btn{min-width:160px}
+.fb-tip{margin:12px 0 0;font-size:12px;color:var(--text-3)}

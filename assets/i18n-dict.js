@@ -132,9 +132,9 @@ window.LT_I18N_DICT = {
     "en": "Please select a .docx file (legacy .doc is not supported)",
     "ru": "Выберите файл .docx (старый формат .doc не поддерживается)"
   },
-  "LocalTools · 文件永不离开你的设备": {
-    "en": "LocalTools · Your files never leave your device",
-    "ru": "LocalTools · Ваши файлы никогда не покидают устройство"
+  "挖藕 本地工具站 · 文件永不离开你的设备": {
+    "en": "WaOu Local Toolbox · Your files never leave your device",
+    "ru": "WaOu Локальный набор инструментов · Ваши файлы никогда не покидают устройство"
   },
   "保留标题/段落/表格/图片，自动按 A4 分页": {
     "en": "Keeps headings, paragraphs, tables and images, paginated to A4",
@@ -4571,5 +4571,53 @@ window.LT_I18N_DICT = {
   "仍有": {
     "en": "Still",
     "ru": "Осталось"
+  },
+  "反馈": {
+    "en": "Feedback",
+    "ru": "Обратная связь"
+  },
+  "反馈与客服": {
+    "en": "Feedback & Support",
+    "ru": "Обратная связь и поддержка"
+  },
+  "遇到问题或有功能建议？欢迎添加客服 QQ 反馈。": {
+    "en": "Found an issue or have a suggestion? Add our support QQ to send feedback.",
+    "ru": "Нашли проблему или есть предложение? Добавьте наш QQ поддержки и напишите нам."
+  },
+  "客服 QQ": {
+    "en": "Support QQ",
+    "ru": "QQ поддержки"
+  },
+  "客服 QQ：": {
+    "en": "Support QQ: ",
+    "ru": "QQ поддержки: "
+  },
+  "复制 QQ 号": {
+    "en": "Copy QQ number",
+    "ru": "Копировать номер QQ"
+  },
+  "已复制 QQ 号": {
+    "en": "QQ number copied",
+    "ru": "Номер QQ скопирован"
+  },
+  "复制失败，请手动记录": {
+    "en": "Copy failed, please note it down manually",
+    "ru": "Не удалось скопировать, запишите номер вручную"
+  },
+  "复制后在 QQ 中搜索该号码添加好友即可。": {
+    "en": "Copy the number and search it in QQ to add us as a friend.",
+    "ru": "Скопируйте номер и найдите его в QQ, чтобы добавить нас в друзья."
+  },
+  "本地工具站": {
+    "en": "Local Toolbox",
+    "ru": "Локальный набор инструментов"
+  },
+  "挖藕 本地工具站": {
+    "en": "WaOu Local Toolbox",
+    "ru": "WaOu Локальный набор инструментов"
+  },
+  "挖藕": {
+    "en": "WaOu",
+    "ru": "WaOu"
   }
 };

@@ -78,7 +78,7 @@ function refresh(root){
       else translateAttrs(node);
     });
     document.documentElement.lang=lang;
-    document.title=t('LocalTools · 纯本地工具站');
+    document.title=t('挖藕 本地工具站');
     const meta=document.querySelector('meta[name="description"]');
     if(meta) meta.content=t('图片压缩、PDF 与 Office 互转、程序员常用工具，全部在浏览器本地完成，文件零上传。');
     const sel=document.getElementById('langSelect');
