@@ -1705,7 +1705,7 @@ window.LT_I18N_DICT = {
     "ru": "Ввод текста"
   },
   "输入内容": {
-    "en": "Search",
+    "en": "Input",
     "ru": "Введите текст"
   },
   "纠错级别": {
@@ -1961,8 +1961,8 @@ window.LT_I18N_DICT = {
     "ru": "Бинарный"
   },
   "转换为": {
-    "en": "Convert To",
-    "ru": "Стоимость"
+    "en": " to ",
+    "ru": " в "
   },
   "右下角": {
     "en": "Bottom Right",
@@ -2174,7 +2174,7 @@ window.LT_I18N_DICT = {
   },
   "文本": {
     "en": "Text",
-    "ru": "Текст соглашения"
+    "ru": "Текст"
   },
   "表格": {
     "en": "Table Filter",
@@ -2185,7 +2185,7 @@ window.LT_I18N_DICT = {
     "ru": "Соблюдены ли веб-стандарты"
   },
   "加密": {
-    "en": "Cryp",
+    "en": "Encrypt",
     "ru": "Шифрование"
   },
   "随机": {
@@ -2225,8 +2225,8 @@ window.LT_I18N_DICT = {
     "ru": "Пароль"
   },
   "类型": {
-    "en": "&Genre",
-    "ru": "Модель"
+    "en": "Type",
+    "ru": "Тип"
   },
   "实体": {
     "en": "Entity",
@@ -2285,8 +2285,8 @@ window.LT_I18N_DICT = {
     "ru": "Результат"
   },
   "输入": {
-    "en": "Masukkan",
-    "ru": "Входы"
+    "en": "Input",
+    "ru": "Ввод"
   },
   "数量": {
     "en": "Quantity",
@@ -2369,8 +2369,8 @@ window.LT_I18N_DICT = {
     "ru": "место"
   },
   " 行": {
-    "en": " row ",
-    "ru": "Длина"
+    "en": " lines",
+    "ru": " строк"
   },
   "共": {
     "en": "Total",
@@ -3574,7 +3574,7 @@ window.LT_I18N_DICT = {
   },
   "导出失败": {
     "en": "Export failed",
-    "ru": "Не удалось экспортировать"
+    "ru": "Ошибка экспорта"
   },
   "导出完成": {
     "en": "Exported",
@@ -5047,5 +5047,845 @@ window.LT_I18N_DICT = {
   "支持图片、音视频、文档等任意文件，可批量多选并分多次添加": {
     "en": "Images, audio, video, documents and any other file type; batch-select and add in several rounds",
     "ru": "Изображения, аудио, видео, документы и любые другие типы файлов; пакетный выбор и добавление частями"
+  },
+  "复制失败，请手动复制": {
+    "en": "Copy failed, please copy manually",
+    "ru": "Не удалось скопировать, скопируйте вручную"
+  },
+  "处理中…": {
+    "en": "Processing…",
+    "ru": "Обработка…"
+  },
+  " 秒": {
+    "en": " s",
+    "ru": " с"
+  },
+  " 分 ": {
+    "en": " min ",
+    "ru": " мин "
+  },
+  "文件哈希校验": {
+    "en": "File Hash Checker",
+    "ru": "Проверка хешей файлов"
+  },
+  "批量计算文件 MD5 / SHA-1 / SHA-256 等哈希，可粘贴期望值比对": {
+    "en": "Compute MD5 / SHA-1 / SHA-256 and more for many files, and compare with an expected value",
+    "ru": "Вычисляет MD5 / SHA-1 / SHA-256 и другие хеши для множества файлов и сверяет с ожидаемым значением"
+  },
+  "拖入文件，或点击选择": {
+    "en": "Drop files here, or click to select",
+    "ru": "Перетащите файлы или нажмите для выбора"
+  },
+  "支持批量选择多个文件，添加后自动逐个计算，全部在本机完成": {
+    "en": "Select multiple files at once; hashes are computed one by one on this device",
+    "ru": "Можно выбрать несколько файлов; хеши считаются по очереди на этом устройстве"
+  },
+  "计算设置": {
+    "en": "Calculation settings",
+    "ru": "Настройки вычисления"
+  },
+  "哈希算法（可多选）": {
+    "en": "Hash algorithms (multi-select)",
+    "ru": "Хеш-алгоритмы (можно несколько)"
+  },
+  "期望值（可选，自动比对）": {
+    "en": "Expected value (optional, auto-compared)",
+    "ru": "Ожидаемое значение (необязательно, автосверка)"
+  },
+  "粘贴官方公布的 MD5 / SHA-256 值，与计算结果自动比对": {
+    "en": "Paste the published MD5 / SHA-256 value to compare automatically",
+    "ru": "Вставьте опубликованное значение MD5 / SHA-256 для автоматической сверки"
+  },
+  "MD5 由本机 JS 计算，SHA 系列使用浏览器 Web Crypto；切换算法会自动重新计算。所有文件只在本机读取，不上传。": {
+    "en": "MD5 is computed by local JavaScript and the SHA family uses the browser Web Crypto; switching algorithms recalculates automatically. Files are read only on this device and never uploaded.",
+    "ru": "MD5 вычисляется локальным JavaScript, семейство SHA — через Web Crypto браузера; при смене алгоритмов пересчёт выполняется автоматически. Файлы читаются только на этом устройстве и никуда не загружаются."
+  },
+  "计算结果": {
+    "en": "Results",
+    "ru": "Результаты"
+  },
+  "存在超过 128 MB 的文件，计算会占用较多内存与时间；单文件超过 512 MB 会被跳过。": {
+    "en": "Some files exceed 128 MB, so hashing may use more memory and time; files over 512 MB are skipped.",
+    "ru": "Есть файлы больше 128 МБ: вычисление займёт больше памяти и времени; файлы больше 512 МБ пропускаются."
+  },
+  "等待计算": {
+    "en": "Queued",
+    "ru": "В очереди"
+  },
+  "计算中…": {
+    "en": "Hashing…",
+    "ru": "Вычисление…"
+  },
+  "已跳过": {
+    "en": "Skipped",
+    "ru": "Пропущен"
+  },
+  "计算失败": {
+    "en": "Failed",
+    "ru": "Ошибка"
+  },
+  "已完成": {
+    "en": "Done",
+    "ru": "Готово"
+  },
+  "未选择哈希算法": {
+    "en": "No hash algorithm selected",
+    "ru": "Хеш-алгоритмы не выбраны"
+  },
+  "⚠️ 文件超过 512 MB，已跳过": {
+    "en": "⚠️ File exceeds 512 MB, skipped",
+    "ru": "⚠️ Файл больше 512 МБ, пропущен"
+  },
+  "❌ 计算失败：": {
+    "en": "❌ Calculation failed: ",
+    "ru": "❌ Ошибка вычисления: "
+  },
+  "✅ 校验通过：与期望值一致": {
+    "en": "✅ Verified: matches the expected value",
+    "ru": "✅ Проверка пройдена: совпадает с ожидаемым значением"
+  },
+  "❌ 校验失败：与期望值不一致": {
+    "en": "❌ Verification failed: does not match the expected value",
+    "ru": "❌ Проверка не пройдена: не совпадает с ожидаемым значением"
+  },
+  "请至少选择一种哈希算法": {
+    "en": "Select at least one hash algorithm",
+    "ru": "Выберите хотя бы один хеш-алгоритм"
+  },
+  "当前环境不支持 Web Crypto，请通过 HTTPS 或 localhost 访问": {
+    "en": "Web Crypto is unavailable here; open the site over HTTPS or localhost",
+    "ru": "Web Crypto недоступен: откройте сайт по HTTPS или через localhost"
+  },
+  "文本工具": {
+    "en": "Text Tools",
+    "ru": "Текстовые инструменты"
+  },
+  "字数统计、去重排序与文本加密": {
+    "en": "Word count, dedupe & sort, and text encryption",
+    "ru": "Статистика текста, удаление дублей и шифрование"
+  },
+  "纯文本本地处理，不上传": {
+    "en": "Plain-text processing locally, nothing uploaded",
+    "ru": "Локальная обработка текста, без загрузки"
+  },
+  "字数统计": {
+    "en": "Word count",
+    "ru": "Статистика текста"
+  },
+  "统计字符、汉字、单词、行数、段落与阅读时长": {
+    "en": "Count characters, Chinese characters, words, lines, paragraphs and reading time",
+    "ru": "Считает символы, иероглифы, слова, строки, абзацы и время чтения"
+  },
+  "长图": {
+    "en": "Long image",
+    "ru": "Длинное изображение"
+  },
+  "网格": {
+    "en": "Grid",
+    "ru": "Сетка"
+  },
+  "框选": {
+    "en": "Selection",
+    "ru": "Выделение"
+  },
+  "马赛克": {
+    "en": "Mosaic",
+    "ru": "Мозаика"
+  },
+  "字数": {
+    "en": "Count",
+    "ru": "Подсчёт"
+  },
+  "阅读时长": {
+    "en": "Reading time",
+    "ru": "Время чтения"
+  },
+  "排序": {
+    "en": "Sort",
+    "ru": "Сортировка"
+  },
+  "粘贴或输入要统计的文本，结果实时更新": {
+    "en": "Paste or type text to count; statistics update live",
+    "ru": "Вставьте или введите текст — статистика обновляется сразу"
+  },
+  "📋 复制统计": {
+    "en": "📋 Copy statistics",
+    "ru": "📋 Копировать статистику"
+  },
+  "统计结果": {
+    "en": "Statistics",
+    "ru": "Статистика"
+  },
+  "字符数（含空格）": {
+    "en": "Characters (with spaces)",
+    "ru": "Символы (с пробелами)"
+  },
+  "字符数（不含空格）": {
+    "en": "Characters (no spaces)",
+    "ru": "Символы (без пробелов)"
+  },
+  "汉字数": {
+    "en": "Chinese characters",
+    "ru": "Китайские иероглифы"
+  },
+  "英文 / 数字单词": {
+    "en": "Latin words / numbers",
+    "ru": "Слова и числа (латиница)"
+  },
+  "行数": {
+    "en": "Lines",
+    "ru": "Строки"
+  },
+  "非空行": {
+    "en": "Non-empty lines",
+    "ru": "Непустые строки"
+  },
+  "段落数": {
+    "en": "Paragraphs",
+    "ru": "Абзацы"
+  },
+  "句子数": {
+    "en": "Sentences",
+    "ru": "Предложения"
+  },
+  "去重字符数": {
+    "en": "Unique characters",
+    "ru": "Уникальные символы"
+  },
+  "UTF-8 字节数": {
+    "en": "UTF-8 bytes",
+    "ru": "Байты UTF-8"
+  },
+  "预计阅读时长：": {
+    "en": "Estimated reading time: ",
+    "ru": "Примерное время чтения: "
+  },
+  "0 秒": {
+    "en": "0 s",
+    "ru": "0 с"
+  },
+  "预计阅读时长": {
+    "en": "Estimated reading time",
+    "ru": "Примерное время чтения"
+  },
+  "请先输入文本": {
+    "en": "Enter some text first",
+    "ru": "Сначала введите текст"
+  },
+  "文本去重排序": {
+    "en": "Dedupe & Sort Lines",
+    "ru": "Удаление дублей и сортировка"
+  },
+  "按行去重、去空行、忽略大小写，支持多种排序": {
+    "en": "Remove duplicate or empty lines, ignore case, and sort in several ways",
+    "ru": "Удаляет дубликаты и пустые строки, игнорирует регистр, сортирует разными способами"
+  },
+  "每行一条内容，例如待去重的关键词、邮箱或链接": {
+    "en": "One item per line, e.g. keywords, emails or links to deduplicate",
+    "ru": "По одному элементу в строке: ключевые слова, e-mail или ссылки"
+  },
+  "处理选项": {
+    "en": "Options",
+    "ru": "Параметры обработки"
+  },
+  "去重": {
+    "en": "Remove duplicates",
+    "ru": "Удалять дубликаты"
+  },
+  "去除空行": {
+    "en": "Remove empty lines",
+    "ru": "Удалять пустые строки"
+  },
+  "去除首尾空白": {
+    "en": "Trim whitespace",
+    "ru": "Обрезать пробелы"
+  },
+  "排序方式": {
+    "en": "Sort order",
+    "ru": "Порядок сортировки"
+  },
+  "保持原始顺序": {
+    "en": "Keep original order",
+    "ru": "Исходный порядок"
+  },
+  "升序（A → Z）": {
+    "en": "Ascending (A → Z)",
+    "ru": "По возрастанию (A → Z)"
+  },
+  "降序（Z → A）": {
+    "en": "Descending (Z → A)",
+    "ru": "По убыванию (Z → A)"
+  },
+  "按长度升序": {
+    "en": "Length ascending",
+    "ru": "По длине по возрастанию"
+  },
+  "按长度降序": {
+    "en": "Length descending",
+    "ru": "По длине по убыванию"
+  },
+  "处理": {
+    "en": "Process",
+    "ru": "Обработать"
+  },
+  "⬇️ 下载 .txt": {
+    "en": "⬇️ Download .txt",
+    "ru": "⬇️ Скачать .txt"
+  },
+  "行 → 输出": {
+    "en": "lines → output",
+    "ru": "строк → вывод"
+  },
+  "行 · 移除重复": {
+    "en": "lines · duplicates removed",
+    "ru": "строк · удалено дубликатов"
+  },
+  "行 · 移除空行": {
+    "en": "lines · empty removed",
+    "ru": "строк · удалено пустых"
+  },
+  "没有可复制的结果": {
+    "en": "Nothing to copy",
+    "ru": "Нечего копировать"
+  },
+  "没有可下载的结果": {
+    "en": "Nothing to download",
+    "ru": "Нечего скачать"
+  },
+  "文本加密": {
+    "en": "Text Encryption",
+    "ru": "Шифрование текста"
+  },
+  "AES-256-GCM 加密解密文本，密码不出浏览器": {
+    "en": "Encrypt and decrypt text with AES-256-GCM; the password never leaves the browser",
+    "ru": "Шифрует и расшифровывает текст через AES-256-GCM; пароль не покидает браузер"
+  },
+  "🔒 加密": {
+    "en": "🔒 Encrypt",
+    "ru": "🔒 Зашифровать"
+  },
+  "🔓 解密": {
+    "en": "🔓 Decrypt",
+    "ru": "🔓 Расшифровать"
+  },
+  "解密": {
+    "en": "Decrypt",
+    "ru": "Расшифровать"
+  },
+  "输入要加密的文本，或粘贴 LTENC1. 开头的密文": {
+    "en": "Enter text to encrypt, or paste ciphertext starting with LTENC1.",
+    "ru": "Введите текст для шифрования или вставьте шифртекст, начинающийся с LTENC1."
+  },
+  "输入密码，不会保存或上传": {
+    "en": "Enter password; never saved or uploaded",
+    "ru": "Введите пароль; он не сохраняется и не передаётся"
+  },
+  "加密算法为 AES-256-GCM，密钥由密码经 PBKDF2-HMAC-SHA256（250,000 次迭代）与本机随机盐派生，每次加密都会生成新的随机盐与 IV。密文以 LTENC1. 开头，只有密码才能还原；密码不会被保存或上传，忘记密码将无法解密。": {
+    "en": "Encryption uses AES-256-GCM; the key is derived from the password with PBKDF2-HMAC-SHA256 (250,000 iterations) and a random salt generated on this device. Every encryption uses a fresh random salt and IV. Ciphertext starts with LTENC1. and can only be restored with the password; the password is never stored or uploaded, and cannot be recovered if forgotten.",
+    "ru": "Шифрование — AES-256-GCM, ключ выводится из пароля через PBKDF2-HMAC-SHA256 (250 000 итераций) со случайной солью, создаваемой на устройстве. При каждом шифровании используются новые соль и IV. Шифртекст начинается с LTENC1. и восстанавливается только паролем; пароль не сохраняется и не передаётся, забытый пароль восстановить нельзя."
+  },
+  "❌ 操作失败：": {
+    "en": "❌ Failed: ",
+    "ru": "❌ Ошибка: "
+  },
+  "✅ 加密完成 · 明文": {
+    "en": "✅ Encrypted · plaintext",
+    "ru": "✅ Зашифровано · открытый текст"
+  },
+  "字符 → 密文": {
+    "en": "chars → ciphertext",
+    "ru": "симв. → шифртекст"
+  },
+  "字符": {
+    "en": "chars",
+    "ru": "симв."
+  },
+  "✅ 解密完成 · 已还原": {
+    "en": "✅ Decrypted · restored",
+    "ru": "✅ Расшифровано · восстановлено"
+  },
+  "密文格式不正确：应为 LTENC1. 开头的文本": {
+    "en": "Invalid ciphertext: it must start with LTENC1.",
+    "ru": "Неверный формат шифртекста: должен начинаться с LTENC1."
+  },
+  "密文已损坏：Base64 解码失败": {
+    "en": "Ciphertext is corrupted: Base64 decoding failed",
+    "ru": "Шифртекст повреждён: ошибка декодирования Base64"
+  },
+  "密文已损坏：长度不足": {
+    "en": "Ciphertext is corrupted: too short",
+    "ru": "Шифртекст повреждён: слишком короткий"
+  },
+  "密码错误或密文已损坏": {
+    "en": "Wrong password or corrupted ciphertext",
+    "ru": "Неверный пароль или повреждённый шифртекст"
+  },
+  "请输入要加密的文本": {
+    "en": "Enter the text to encrypt",
+    "ru": "Введите текст для шифрования"
+  },
+  "请输入要解密的密文": {
+    "en": "Enter the ciphertext to decrypt",
+    "ru": "Введите шифртекст для расшифрования"
+  },
+  "请输入密码": {
+    "en": "Enter a password",
+    "ru": "Введите пароль"
+  },
+  "图片拼接": {
+    "en": "Image Stitch",
+    "ru": "Склейка изображений"
+  },
+  "多张图片纵向、横向或网格拼接为一张长图": {
+    "en": "Combine multiple images into one long image vertically, horizontally or as a grid",
+    "ru": "Объединяет несколько изображений в одно: вертикально, горизонтально или сеткой"
+  },
+  "支持批量选择多张图片，按列表顺序拼接，可调整前后顺序": {
+    "en": "Select multiple images; they are stitched in list order, which you can rearrange",
+    "ru": "Выберите несколько изображений; склейка идёт в порядке списка, который можно менять"
+  },
+  "拼接设置": {
+    "en": "Stitch settings",
+    "ru": "Настройки склейки"
+  },
+  "拼接方式": {
+    "en": "Layout",
+    "ru": "Способ склейки"
+  },
+  "纵向长图（上下拼接）": {
+    "en": "Vertical (stacked top to bottom)",
+    "ru": "Вертикально (друг под другом)"
+  },
+  "横向长图（左右拼接）": {
+    "en": "Horizontal (side by side)",
+    "ru": "Горизонтально (рядом)"
+  },
+  "网格拼接": {
+    "en": "Grid",
+    "ru": "Сеткой"
+  },
+  "网格列数": {
+    "en": "Grid columns",
+    "ru": "Столбцов в сетке"
+  },
+  "间距（像素）": {
+    "en": "Gap (px)",
+    "ru": "Отступ (пкс)"
+  },
+  "统一宽度（像素，0 = 原始尺寸）": {
+    "en": "Uniform width (px, 0 = original size)",
+    "ru": "Единая ширина (пкс, 0 = исходный размер)"
+  },
+  "JPG（体积更小）": {
+    "en": "JPG (smaller file)",
+    "ru": "JPG (меньший размер)"
+  },
+  "纵向、横向拼接时按统一宽度等比缩放后居中排列；网格按行优先排列，单元格取统一后的最大宽高。间距用背景色填充；JPG 不支持透明，透明区域会填充背景色。输出最长边超过 12000 像素或总像素超过 4000 万时会拒绝处理。": {
+    "en": "Vertical and horizontal layouts scale images proportionally to the uniform width and center them; grid fills row by row and uses the largest scaled cell size. The gap is filled with the background color. JPG has no transparency, so transparent areas are filled with the background color. Outputs whose longest side exceeds 12000 px or whose total pixels exceed 40 million are rejected.",
+    "ru": "При вертикальной и горизонтальной склейке изображения пропорционально масштабируются до единой ширины и центрируются; сетка заполняется по строкам и использует наибольший масштабированный размер ячейки. Отступ заполняется цветом фона. JPG не поддерживает прозрачность — прозрачные области заливаются фоном. Результат с длинной стороной больше 12000 пкс или площадью больше 40 млн пикселей отклоняется."
+  },
+  "开始拼接": {
+    "en": "Stitch images",
+    "ru": "Склеить"
+  },
+  "拼接结果": {
+    "en": "Result",
+    "ru": "Результат"
+  },
+  "张图片 · 合计": {
+    "en": "images · total",
+    "ru": "изобр. · всего"
+  },
+  "✅ 拼接完成：": {
+    "en": "✅ Stitched: ",
+    "ru": "✅ Готово: "
+  },
+  "张图片 →": {
+    "en": "images →",
+    "ru": "изобр. →"
+  },
+  "⬇️ 下载图片": {
+    "en": "⬇️ Download image",
+    "ru": "⬇️ Скачать изображение"
+  },
+  "拼接结果预览": {
+    "en": "Stitched preview",
+    "ru": "Предпросмотр результата"
+  },
+  "没有可用的图片文件": {
+    "en": "No usable image files",
+    "ru": "Нет подходящих изображений"
+  },
+  "有图片无法解码，已跳过": {
+    "en": "Some images could not be decoded and were skipped",
+    "ru": "Часть изображений не удалось декодировать, они пропущены"
+  },
+  "至少需要两张图片": {
+    "en": "At least two images are required",
+    "ru": "Нужно минимум два изображения"
+  },
+  "输出尺寸过大，请减少图片或设置统一宽度后重试": {
+    "en": "Output size is too large; use fewer images or set a uniform width",
+    "ru": "Слишком большой результат: уменьшите число изображений или задайте единую ширину"
+  },
+  "拼接中…": {
+    "en": "Stitching…",
+    "ru": "Склейка…"
+  },
+  "拼接失败": {
+    "en": "Stitching failed",
+    "ru": "Ошибка склейки"
+  },
+  "图片打码": {
+    "en": "Image Censor",
+    "ru": "Цензура изображений"
+  },
+  "框选区域加马赛克或模糊，保护隐私信息": {
+    "en": "Select areas to mosaic or blur and hide private details",
+    "ru": "Выделите области и скройте их мозаикой или размытием"
+  },
+  "支持 JPG / PNG / WebP 等常见图片，每次处理一张，重新选择会替换当前图片": {
+    "en": "Supports JPG / PNG / WebP and other common images; one image at a time, selecting another replaces it",
+    "ru": "Поддерживаются JPG / PNG / WebP и другие форматы; по одному изображению, новое заменяет текущее"
+  },
+  "框选需要打码的区域": {
+    "en": "Select the areas to censor",
+    "ru": "Выделите области для скрытия"
+  },
+  "打码方式": {
+    "en": "Censor mode",
+    "ru": "Тип скрытия"
+  },
+  "马赛克（像素化）": {
+    "en": "Mosaic (pixelate)",
+    "ru": "Мозаика (пикселизация)"
+  },
+  "高斯模糊": {
+    "en": "Gaussian blur",
+    "ru": "Размытие по Гауссу"
+  },
+  "强度（像素）": {
+    "en": "Strength (px)",
+    "ru": "Интенсивность (пкс)"
+  },
+  "在图片上按住鼠标或手指拖动，框选要隐藏的区域，松开即生效；可连续框选多次。范围越大需要越高的强度才能完全遮盖文字，也可直接点「整图打码」。": {
+    "en": "Press and drag with the mouse or a finger on the image to select the area to hide; it applies on release, and you can select several areas. Larger areas need higher strength to cover text completely, or use \"Censor whole image\".",
+    "ru": "Нажмите и проведите мышью или пальцем по изображению, чтобы выделить область для скрытия; эффект применяется после отпускания, выделять можно несколько раз. Для больших областей нужна большая интенсивность, чтобы полностью скрыть текст, или нажмите «Скрыть всё изображение»."
+  },
+  "整图打码": {
+    "en": "Censor whole image",
+    "ru": "Скрыть всё изображение"
+  },
+  "↩️ 撤销": {
+    "en": "↩️ Undo",
+    "ru": "↩️ Отменить"
+  },
+  "重置": {
+    "en": "Reset",
+    "ru": "Сбросить"
+  },
+  "导出": {
+    "en": "Export",
+    "ru": "Экспорт"
+  },
+  "打码只改动内存中的图片副本，原文件不会被修改。": {
+    "en": "Censoring only changes the in-memory copy; the original file is untouched.",
+    "ru": "Скрытие меняет только копию в памяти; исходный файл не изменяется."
+  },
+  "⬇️ 下载 JPG": {
+    "en": "⬇️ Download JPG",
+    "ru": "⬇️ Скачать JPG"
+  },
+  "已处理": {
+    "en": "Applied",
+    "ru": "Обработано"
+  },
+  "处，可继续框选，或直接下载": {
+    "en": "area(s); keep selecting or download now",
+    "ru": "обл.; продолжайте выделять или скачайте"
+  },
+  "已载入": {
+    "en": "Loaded",
+    "ru": "Загружено"
+  },
+  "· 原图": {
+    "en": "· original",
+    "ru": "· исходник"
+  },
+  "· 超过 4096 像素，已等比缩小至": {
+    "en": "· over 4096 px, scaled down to",
+    "ru": "· больше 4096 пкс, уменьшено до"
+  },
+  "；重新选择会替换当前图片": {
+    "en": "; choosing another image replaces this one",
+    "ru": "; выбор другого изображения заменит текущее"
+  },
+  "无法读取图片尺寸": {
+    "en": "Cannot read image dimensions",
+    "ru": "Не удалось определить размеры изображения"
+  },
+  "图片解码失败，请更换文件": {
+    "en": "Image decoding failed, please try another file",
+    "ru": "Не удалось декодировать изображение, попробуйте другой файл"
+  },
+  "请先选择图片": {
+    "en": "Select an image first",
+    "ru": "Сначала выберите изображение"
+  },
+  "没有可撤销的操作": {
+    "en": "Nothing to undo",
+    "ru": "Нечего отменять"
+  },
+  "图片 Base64": {
+    "en": "Image Base64",
+    "ru": "Изображение в Base64"
+  },
+  "图片转 Data URL / Base64，或把 Base64 还原为图片": {
+    "en": "Convert an image to a Data URL / Base64, or turn Base64 back into an image",
+    "ru": "Преобразует изображение в Data URL / Base64 или Base64 обратно в изображение"
+  },
+  "图片 → Base64": {
+    "en": "Image → Base64",
+    "ru": "Изображение → Base64"
+  },
+  "选择一张图片，转换为 Data URL 或纯 Base64 文本": {
+    "en": "Choose one image to convert into a Data URL or plain Base64 text",
+    "ru": "Выберите изображение для преобразования в Data URL или чистый Base64"
+  },
+  "包含 data:image 前缀（Data URL）": {
+    "en": "Include the data:image prefix (Data URL)",
+    "ru": "Добавлять префикс data:image (Data URL)"
+  },
+  "选择图片后在此显示 Base64": {
+    "en": "Base64 will appear here after choosing an image",
+    "ru": "Base64 появится здесь после выбора изображения"
+  },
+  "📋 复制 Base64": {
+    "en": "📋 Copy Base64",
+    "ru": "📋 Копировать Base64"
+  },
+  "Base64 共": {
+    "en": "Base64 length",
+    "ru": "Длина Base64"
+  },
+  "字符 · 原图": {
+    "en": "chars · file",
+    "ru": "симв. · файл"
+  },
+  "· 类型": {
+    "en": "· type",
+    "ru": "· тип"
+  },
+  "Base64 → 图片": {
+    "en": "Base64 → Image",
+    "ru": "Base64 → Изображение"
+  },
+  "粘贴 Data URL（data:image/png;base64,...）或纯 Base64 字符串": {
+    "en": "Paste a Data URL (data:image/png;base64,...) or raw Base64",
+    "ru": "Вставьте Data URL (data:image/png;base64,...) или чистый Base64"
+  },
+  "解析并预览": {
+    "en": "Decode and preview",
+    "ru": "Декодировать и показать"
+  },
+  "❌ 解析失败：": {
+    "en": "❌ Decode failed: ",
+    "ru": "❌ Ошибка разбора: "
+  },
+  "✅ 解析完成：": {
+    "en": "✅ Decoded: ",
+    "ru": "✅ Разобрано: "
+  },
+  "解析结果预览": {
+    "en": "Decoded preview",
+    "ru": "Предпросмотр"
+  },
+  "⚠️ 数据不是浏览器可显示的图片格式，但仍可下载为文件": {
+    "en": "⚠️ This data is not an image format the browser can render, but you can still download it as a file",
+    "ru": "⚠️ Данные не являются форматом изображения, который умеет показывать браузер, но их можно скачать как файл"
+  },
+  "请选择图片文件": {
+    "en": "Please choose an image file",
+    "ru": "Выберите файл изображения"
+  },
+  "读取图片失败": {
+    "en": "Failed to read the image",
+    "ru": "Не удалось прочитать изображение"
+  },
+  "请粘贴 Base64 或 Data URL": {
+    "en": "Paste Base64 or a Data URL first",
+    "ru": "Сначала вставьте Base64 или Data URL"
+  },
+  "不是有效的 Base64 字符串": {
+    "en": "Not a valid Base64 string",
+    "ru": "Некорректная строка Base64"
+  },
+  "内容为空，没有可显示的图片数据": {
+    "en": "Empty content: no image data to display",
+    "ru": "Пустое содержимое: нет данных изображения"
+  },
+  "JSON·CSV·YAML 转换": {
+    "en": "JSON · CSV · YAML Converter",
+    "ru": "Конвертер JSON · CSV · YAML"
+  },
+  "三种数据格式互转，自动识别输入格式": {
+    "en": "Convert between the three data formats with automatic input detection",
+    "ru": "Взаимное преобразование трёх форматов с автоопределением ввода"
+  },
+  "输入数据": {
+    "en": "Input data",
+    "ru": "Входные данные"
+  },
+  "粘贴 JSON、CSV 或 YAML 内容": {
+    "en": "Paste JSON, CSV or YAML content",
+    "ru": "Вставьте JSON, CSV или YAML"
+  },
+  "输入格式": {
+    "en": "Input format",
+    "ru": "Формат ввода"
+  },
+  "自动检测": {
+    "en": "Auto detect",
+    "ru": "Автоопределение"
+  },
+  "JSON（缩进）": {
+    "en": "JSON (pretty)",
+    "ru": "JSON (с отступами)"
+  },
+  "JSON（压缩）": {
+    "en": "JSON (minified)",
+    "ru": "JSON (сжатый)"
+  },
+  "检测到输入格式：": {
+    "en": "Detected input format: ",
+    "ru": "Определён формат ввода: "
+  },
+  "⬇️ 下载文件": {
+    "en": "⬇️ Download file",
+    "ru": "⬇️ Скачать файл"
+  },
+  "↪️ 继续编辑结果": {
+    "en": "↪️ Edit the result",
+    "ru": "↪️ Редактировать результат"
+  },
+  "CSV 首行作为表头，单元格按文本读取；转换为 CSV 时嵌套对象与数组会序列化为 JSON 字符串，下载文件会附带 UTF-8 BOM 以便 Excel 正确识别中文。YAML 使用本地 js-yaml 解析与生成（首次使用某个方向时加载），多文档 YAML 会输出为数组。": {
+    "en": "The first CSV row is used as the header and cells are read as text; when converting to CSV, nested objects and arrays are serialized as JSON strings, and downloads include a UTF-8 BOM so Excel shows Chinese correctly. YAML is parsed and generated by the local js-yaml (loaded on first use of that direction); multi-document YAML is output as an array.",
+    "ru": "Первая строка CSV используется как заголовок, ячейки читаются как текст; при преобразовании в CSV вложенные объекты и массивы сериализуются в строки JSON, а скачиваемый файл получает UTF-8 BOM, чтобы Excel корректно показывал китайский текст. YAML разбирается и формируется локальным js-yaml (загружается при первом использовании) ; много документов YAML выводятся массивом."
+  },
+  "✅ 已从": {
+    "en": "✅ Converted from",
+    "ru": "✅ Преобразовано из"
+  },
+  "❌ 转换失败：": {
+    "en": "❌ Conversion failed: ",
+    "ru": "❌ Ошибка преобразования: "
+  },
+  "请先输入要转换的内容": {
+    "en": "Enter content to convert first",
+    "ru": "Сначала введите данные для преобразования"
+  },
+  "无法识别输入格式": {
+    "en": "Cannot detect the input format",
+    "ru": "Не удалось определить формат ввода"
+  },
+  "转换中…": {
+    "en": "Converting…",
+    "ru": "Преобразование…"
+  },
+  "没有可继续编辑的结果": {
+    "en": "No result to continue editing",
+    "ru": "Нет результата для продолжения"
+  },
+  "已把结果放入输入区": {
+    "en": "Result moved to the input box",
+    "ru": "Результат перенесён в поле ввода"
+  },
+  "CSV 内容为空": {
+    "en": "CSV content is empty",
+    "ru": "Содержимое CSV пусто"
+  },
+  "没有可转换为 CSV 的数据": {
+    "en": "No data to convert to CSV",
+    "ru": "Нет данных для преобразования в CSV"
+  },
+  "没有可转换为 CSV 的字段": {
+    "en": "No fields to convert to CSV",
+    "ru": "Нет полей для преобразования в CSV"
+  },
+  "当前数据不是数组或对象，无法转换为 CSV": {
+    "en": "This data is neither an array nor an object, so it cannot become CSV",
+    "ru": "Данные не являются массивом или объектом, преобразование в CSV невозможно"
+  },
+  "JSON 解析失败": {
+    "en": "JSON parsing failed",
+    "ru": "Ошибка разбора JSON"
+  },
+  "YAML 解析失败": {
+    "en": "YAML parsing failed",
+    "ru": "Ошибка разбора YAML"
+  },
+  "YAML 内容为空": {
+    "en": "YAML content is empty",
+    "ru": "Содержимое YAML пусто"
+  },
+  "YAML 生成失败": {
+    "en": "YAML generation failed",
+    "ru": "Ошибка формирования YAML"
+  },
+  "二维码识别": {
+    "en": "QR Code Scanner",
+    "ru": "Распознавание QR-кодов"
+  },
+  "批量上传图片，识别其中的二维码内容": {
+    "en": "Upload images in batch and decode the QR codes inside",
+    "ru": "Пакетная загрузка изображений и распознавание QR-кодов"
+  },
+  "拖入二维码图片，或点击选择": {
+    "en": "Drop QR code images here, or click to select",
+    "ru": "Перетащите изображения с QR-кодом или нажмите для выбора"
+  },
+  "支持 PNG / JPG / WebP 等图片，可一次选择多张；请尽量使用清晰的二维码截图": {
+    "en": "Supports PNG / JPG / WebP and more, multiple files at once; use a clear QR screenshot when possible",
+    "ru": "Поддерживаются PNG / JPG / WebP и другие, можно выбрать несколько; используйте чёткий скриншот QR-кода"
+  },
+  "识别在浏览器本地完成（jsQR 纯 JS 解码），图片不会上传；暂不支持摄像头实时扫描。": {
+    "en": "Decoding runs locally in your browser (jsQR, pure JavaScript); images are never uploaded. Live camera scanning is not supported yet.",
+    "ru": "Распознавание идёт локально в браузере (jsQR, чистый JavaScript), изображения не загружаются. Сканирование с камеры пока не поддерживается."
+  },
+  "识别结果": {
+    "en": "Results",
+    "ru": "Результаты"
+  },
+  "张 · 识别成功": {
+    "en": "images · decoded",
+    "ru": "изобр. · распознано"
+  },
+  "识别中…": {
+    "en": "Decoding…",
+    "ru": "Распознавание…"
+  },
+  "⚠️ 未识别到二维码": {
+    "en": "⚠️ No QR code found",
+    "ru": "⚠️ QR-код не найден"
+  },
+  "❌ 读取失败": {
+    "en": "❌ Read failed",
+    "ru": "❌ Ошибка чтения"
+  },
+  "✅ 识别成功": {
+    "en": "✅ Decoded",
+    "ru": "✅ Распознано"
+  },
+  "📋 复制内容": {
+    "en": "📋 Copy content",
+    "ru": "📋 Копировать"
+  },
+  "🔗 打开链接": {
+    "en": "🔗 Open link",
+    "ru": "🔗 Открыть ссылку"
+  },
+  " 张": {
+    "en": " images",
+    "ru": " изобр."
   }
 };

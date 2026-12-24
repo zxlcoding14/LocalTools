@@ -350,5 +350,3 @@ L.register('file-extract',root=>{
 });
 })();
 
-/* 全部工具注册完成后启动（本文件为最后加载的脚本） */
-window.LT.boot();

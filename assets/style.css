@@ -591,3 +591,23 @@ input[type=color]{width:64px;height:38px;padding:3px;border:1px solid var(--bord
 .fb-actions{display:flex;justify-content:center}
 .fb-actions .btn{min-width:160px}
 .fb-tip{margin:12px 0 0;font-size:12px;color:var(--text-3)}
+
+/* 文本统计 / 图片拼接 / 图片打码 / Base64 / 二维码识别 */
+.stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.stat-card{display:flex;flex-direction:column;gap:3px;padding:12px 12px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);min-width:0}
+.stat-card b{font:750 20px/1.25 var(--mono);color:var(--text);letter-spacing:-.3px;overflow-wrap:anywhere}
+.stat-card span{font-size:11.5px;color:var(--text-3);line-height:1.4}
+.stitch-preview{margin-top:4px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);display:flex;justify-content:center;padding:10px}
+.stitch-preview img{display:block;max-width:100%;max-height:460px;height:auto;border-radius:6px}
+.mosaic-stage{margin-top:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);display:flex;justify-content:center;overflow:hidden;padding:6px}
+.mosaic-stage canvas{display:block;max-width:100%;height:auto;border-radius:6px;cursor:crosshair;touch-action:none;user-select:none}
+.b64-preview{margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);padding:10px;text-align:center}
+.b64-preview img{display:block;max-width:100%;max-height:240px;margin:0 auto;border-radius:6px}
+.qr-text{margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font:13px/1.6 var(--mono);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:200px;overflow:auto}
+@media(max-width:760px){
+  .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stitch-preview img{max-height:320px}
+}
+@media(max-width:420px){
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
