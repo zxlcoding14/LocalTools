@@ -1,4 +1,4 @@
-/* LocalTools · 音频工具箱（纯浏览器本地运行，零上传）
+/* LocalTools · 音频工具箱
  * 引擎：Web Audio 解码 + 自写 WAV 编码 + lamejs（按需加载 vendor/lame.min.js）MP3 编码
  * 工具：音频格式转换、音频裁剪拼接、音频压缩、音量调整、音频元数据清除
  */
@@ -406,7 +406,7 @@ L.register('audio-convert',root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>选择音频</h2>
-      ${dropHTML('拖入音频，或点击选择','支持 MP3 / WAV / FLAC / OGG / M4A / AAC，全程在本地转换',AUDIO_ACCEPT)}
+      ${dropHTML('拖入音频，或点击选择','支持 MP3 / WAV / FLAC / OGG / M4A / AAC，可转 MP3 或 WAV',AUDIO_ACCEPT)}
       <div id="info" class="vf-info" hidden></div>
     </div>
     <div class="panel" id="optPanel" hidden>
@@ -429,7 +429,7 @@ L.register('audio-convert',root=>{
           <select id="ch"><option value="keep" selected>保持原样</option><option value="mono">单声道</option></select>
         </div>
       </div>
-      <div class="hint">WAV 输出为 16-bit PCM 无损格式，体积较大；MP3 体积小但会丢失部分细节。输出格式取决于选中的编码格式，不会上传文件。</div>
+      <div class="hint">WAV 输出为 16-bit PCM 无损格式，体积较大；MP3 体积小但会丢失部分细节。输出格式取决于选中的编码格式。</div>
       <div class="btn-row" style="margin-top:14px">
         <button class="btn primary" id="run">开始转换</button>
         <button class="btn" id="reset">清空</button>
@@ -840,7 +840,7 @@ L.register('audio-volume',root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>选择音频</h2>
-      ${dropHTML('拖入音频，或点击选择','支持 MP3 / WAV / FLAC / OGG / M4A / AAC，本地调整音量、淡入淡出、倒放与变速',AUDIO_ACCEPT)}
+      ${dropHTML('拖入音频，或点击选择','支持 MP3 / WAV / FLAC / OGG / M4A / AAC，调整音量、淡入淡出、倒放与变速',AUDIO_ACCEPT)}
       <div id="info" class="vf-info" hidden></div>
     </div>
     <div class="panel" id="optPanel" hidden>

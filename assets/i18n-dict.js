@@ -40,10 +40,6 @@ window.LT_I18N_DICT = {
     "en": "No extractable text found. This may be a scanned (image-based) PDF requiring OCR.",
     "ru": "Извлекаемый текст не найден. Возможно, это скан (PDF с изображениями), требующий OCR."
   },
-  "仅在本地解码 Base64URL，不校验签名，请勿在此处理真实生产令牌。": {
-    "en": "Decodes Base64URL locally without signature verification. Do not use real production tokens here.",
-    "ru": "Локальное декодирование Base64URL без проверки подписи. Не используйте здесь реальные рабочие токены."
-  },
   "按单元格内容绘制表格并自动分页；公式取缓存值，复杂样式与打印区域不保留。": {
     "en": "Draws tables from cell values with automatic pagination; formulas use cached values, complex styles and print areas are not preserved.",
     "ru": "Строит таблицы по значениям ячеек с автоматической разбивкой; формулы берут кэшированные значения, сложные стили и области печати не сохраняются."
@@ -59,10 +55,6 @@ window.LT_I18N_DICT = {
   "输入数字默认按 KB 计算；支持 K/KB、M/MB，逐张独立控制": {
     "en": "Plain numbers are treated as KB; K/KB and M/MB are supported, controlled per image.",
     "ru": "Числа без суффикса считаются КБ; поддерживаются K/KB и M/MB, отдельно для каждого изображения."
-  },
-  "本地解码 Header/Payload 与过期时间，不校验签名": {
-    "en": "Local decoding of Header/Payload with expiration time, without signature verification",
-    "ru": "Локальное декодирование заголовка/полезной нагрузки и времени истечения срока действия, без проверки подписи"
   },
   "每页作为一张高清图片嵌入幻灯片，视觉高保真，但文字不可编辑。": {
     "en": "Each page is embedded as a high-resolution image: visually faithful, but text is not editable.",
@@ -87,10 +79,6 @@ window.LT_I18N_DICT = {
   " px（比例模式按各自尺寸计算，自定义尺寸则统一输出）": {
     "en": "px (The proportional mode is calculated based on the respective dimensions, while custom dimensions are output uniformly.)",
     "ru": "пикс. (режим пропорций рассчитывается в соответствии с соответствующими размерами, а пользовательские размеры выводятся единообразно)"
-  },
-  "图片、PDF 与开发常用工具，全部在本地浏览器完成。": {
-    "en": "Image, PDF and developer tools — all run locally in your browser.",
-    "ru": "Инструменты для изображений, PDF и разработки — всё работает локально в браузере."
   },
   "Unix 秒/毫秒与日期时间互转，含 UTC/ISO": {
     "en": "Conversion between Unix seconds/milliseconds and date-time, including UTC/ISO",
@@ -131,10 +119,6 @@ window.LT_I18N_DICT = {
   "请选择 .docx 文件（不支持旧版 .doc）": {
     "en": "Please select a .docx file (legacy .doc is not supported)",
     "ru": "Выберите файл .docx (старый формат .doc не поддерживается)"
-  },
-  "挖藕 本地工具站 · 文件永不离开你的设备": {
-    "en": "WaOu Local Toolbox · Your files never leave your device",
-    "ru": "WaOu Локальный набор инструментов · Ваши файлы никогда не покидают устройство"
   },
   "保留标题/段落/表格/图片，自动按 A4 分页": {
     "en": "Keeps headings, paragraphs, tables and images, paginated to A4",
@@ -275,10 +259,6 @@ window.LT_I18N_DICT = {
   "解码失败：不是有效的 Base64": {
     "en": "Decoding failed: Not valid Base64",
     "ru": "Ошибка декодирования: недействительный Base64"
-  },
-  "不上传、不等待、无水印、免注册。": {
-    "en": "No uploads, no waiting, no watermarks, no sign-up.",
-    "ru": "Без загрузки, без ожидания, без водяных знаков, без регистрации."
   },
   "按行列均匀切割，一键打包 ZIP": {
     "en": "Cut evenly by rows and columns, and pack into a ZIP file with one click",
@@ -520,10 +500,6 @@ window.LT_I18N_DICT = {
     "en": "Encoding, Conversion, Verification, and Generation",
     "ru": "Кодирование, преобразование, проверка и генерация"
   },
-  "零后端，数据不出浏览器": {
-    "en": "No backend, data stays within the browser",
-    "ru": "Без бэкэнда, данные не выходят за пределы браузера"
-  },
   "证件照 295×413": {
     "en": "ID photo 295×413",
     "ru": "Фото на документы 295×413"
@@ -591,10 +567,6 @@ window.LT_I18N_DICT = {
   "Base64 编解码": {
     "en": "Base64 Encode/Decode",
     "ru": "Кодирование/декодирование Base64"
-  },
-  "全部在浏览器本地处理": {
-    "en": "All processing is done locally in the browser",
-    "ru": "Вся обработка выполняется локально в браузере"
   },
   "PDF 转 Word": {
     "en": "PDF to Word",
@@ -699,10 +671,6 @@ window.LT_I18N_DICT = {
   "没有找到匹配的工具": {
     "en": "No matching tools found",
     "ru": "Инструменты не найдены"
-  },
-  "转换全程在本地完成": {
-    "en": "The entire conversion process is completed locally",
-    "ru": "Весь процесс преобразования выполняется локально"
   },
   "删除 PDF 页面": {
     "en": "Delete PDF Pages",
@@ -964,14 +932,6 @@ window.LT_I18N_DICT = {
     "en": "Line · Same",
     "ru": "Строка · Идентично"
   },
-  "✅ 文件零上传": {
-    "en": "✅ Zero file uploads",
-    "ru": "✅ Файлы не загружаются"
-  },
-  "🌐 离线可用": {
-    "en": "🌐 Works offline",
-    "ru": "🌐 Работает офлайн"
-  },
   "清空搜索与筛选": {
     "en": "Clear search and filters",
     "ru": "Сбросить поиск и фильтры"
@@ -1175,14 +1135,6 @@ window.LT_I18N_DICT = {
   "正则语法错误：": {
     "en": "Regular expression syntax error:",
     "ru": "Ошибка синтаксиса регулярного выражения:"
-  },
-  "纯本地工具站": {
-    "en": "Local-only toolbox",
-    "ru": "Локальный набор инструментов"
-  },
-  "⚡ 即开即用": {
-    "en": "⚡ Instant use",
-    "ru": "⚡ Мгновенный запуск"
   },
   "图片格式转换": {
     "en": "Image Convert",
@@ -2212,10 +2164,6 @@ window.LT_I18N_DICT = {
     "en": "Code Breaking",
     "ru": "Декодирование"
   },
-  "本地": {
-    "en": "Perangkat ini",
-    "ru": "Местные"
-  },
   "安全": {
     "en": "SAFETY",
     "ru": "Техника безопасности"
@@ -2440,25 +2388,13 @@ window.LT_I18N_DICT = {
     "en": "Only .docx is supported",
     "ru": "Поддерживается только .docx"
   },
-  "本地解码": {
-    "en": "Local decoding",
-    "ru": "Локальное декодирование"
-  },
   " 共 ": {
     "en": " total ",
     "ru": " всего "
   },
-  "BROWSER-ONLY TOOLBOX": {
-    "en": "BROWSER-ONLY TOOLBOX",
-    "ru": "ЛОКАЛЬНЫЙ ИНСТРУМЕНТАРИЙ"
-  },
   "QUICK ACCESS": {
     "en": "QUICK ACCESS",
     "ru": "БЫСТРЫЙ ДОСТУП"
-  },
-  "LOCAL FIRST": {
-    "en": "LOCAL FIRST",
-    "ru": "СНАЧАЛА ЛОКАЛЬНО"
   },
   "来源": {
     "en": "Source",
@@ -2984,10 +2920,6 @@ window.LT_I18N_DICT = {
     "en": "AI metadata forensics and audio/video processing",
     "ru": "Исследование метаданных ИИ и обработка аудио/видео"
   },
-  "音视频全程在本地处理": {
-    "en": "All audio/video processing happens locally",
-    "ru": "Вся обработка аудио и видео выполняется локально"
-  },
   "AI 音频识别": {
     "en": "AI Audio Inspector",
     "ru": "Определение AI в аудио"
@@ -3087,10 +3019,6 @@ window.LT_I18N_DICT = {
   "选择视频": {
     "en": "Select video",
     "ru": "Выберите видео"
-  },
-  "支持 MP4 / MOV / WebM / MKV，在本地按时间点或均匀抽帧": {
-    "en": "Supports MP4 / MOV / WebM / MKV; extract frames locally by timestamp or at even intervals",
-    "ru": "Поддержка MP4 / MOV / WebM / MKV; локальное извлечение кадров по времени или равномерно"
   },
   "支持 MP4 / MOV / WebM，可先拖动预览并设置起止时间": {
     "en": "Supports MP4 / MOV / WebM; preview and scrub first to set start and end times",
@@ -3468,10 +3396,6 @@ window.LT_I18N_DICT = {
     "en": "Sample rate",
     "ru": "Частота дискретизации"
   },
-  "采用频谱门限降噪：自动估计背景噪声谱并压制噪声频段。强度越高降噪越明显，但过高可能让语音发闷或产生轻微「水声」；不会上传音频，全部在本地计算。": {
-    "en": "Uses spectral-gating noise reduction: it estimates the background noise spectrum and suppresses noisy bands. Higher strength removes more noise, but may make speech sound muffled or add slight watery artifacts. Audio is never uploaded; all processing is local.",
-    "ru": "Используется спектральное шумоподавление с порогом: оценивается спектр фонового шума и подавляются шумные полосы. Чем выше сила, тем сильнее подавление, но речь может стать глухой или появиться лёгкий «водянистый» призвук. Аудио не загружается на сервер, всё считается локально."
-  },
   "残留项目": {
     "en": "Remaining items",
     "ru": "Осталось элементов"
@@ -3491,10 +3415,6 @@ window.LT_I18N_DICT = {
   "处理完成": {
     "en": "Done",
     "ru": "Готово"
-  },
-  "从 MP4 / MOV / M4V / WebM / MKV 中提取音轨，本地导出为 WAV 或 MP3": {
-    "en": "Extract the audio track from MP4 / MOV / M4V / WebM / MKV and export WAV or MP3 locally",
-    "ru": "Извлечение звуковой дорожки из MP4 / MOV / M4V / WebM / MKV и экспорт WAV или MP3 локально"
   },
   "从 MP4 / MOV / WebM 提取音轨，导出 WAV 或 MP3": {
     "en": "Extract audio from MP4 / MOV / WebM and export WAV or MP3",
@@ -4124,10 +4044,6 @@ window.LT_I18N_DICT = {
     "en": "Failed to read the file",
     "ru": "Не удалось прочитать файл"
   },
-  "文件由浏览器本地编码生成，不会上传到服务器；如录制较长，建议下载后尽快保存。": {
-    "en": "The file is encoded locally by the browser and never uploaded. For long recordings, download and save it promptly.",
-    "ru": "Файл кодируется локально в браузере и не загружается на сервер. Длинные записи лучше сразу скачать и сохранить."
-  },
   "无（直接切换）": {
     "en": "None (hard cut)",
     "ru": "Нет (резкая смена)"
@@ -4247,10 +4163,6 @@ window.LT_I18N_DICT = {
   "音轨时长": {
     "en": "Audio duration",
     "ru": "Длительность звука"
-  },
-  "音轨由浏览器解码，仅在本地处理；从视频中提取的音频为重新编码输出，不支持加密或浏览器无法解码的音轨格式。": {
-    "en": "The audio track is decoded by the browser and processed locally. Extracted audio is re-encoded; encrypted tracks or codecs the browser cannot decode are not supported.",
-    "ru": "Звуковая дорожка декодируется браузером и обрабатывается локально. Извлечённый звук перекодируется; зашифрованные дорожки и кодеки, которые браузер не может декодировать, не поддерживаются."
   },
   "音量处理": {
     "en": "Volume mode",
@@ -4436,18 +4348,6 @@ window.LT_I18N_DICT = {
     "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC; compress to MP3 by bitrate or target size",
     "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; сжатие в MP3 по битрейту или целевому размеру"
   },
-  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，本地调整音量、淡入淡出、倒放与变速": {
-    "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC; adjust volume, fades, reverse and speed locally",
-    "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; локальная настройка громкости, затухания, обратного воспроизведения и скорости"
-  },
-  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，本地抑制背景噪声（建议用于语音或环境录音）": {
-    "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC; suppress background noise locally (best for speech or ambient recordings)",
-    "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; локальное подавление фонового шума (лучше для речи или записей окружения)"
-  },
-  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，全程在本地转换": {
-    "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC; all conversion happens locally",
-    "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; вся конвертация выполняется локально"
-  },
   "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，用来替换视频原音轨": {
     "en": "Supports MP3 / WAV / FLAC / OGG / M4A / AAC, used to replace the video's original audio track",
     "ru": "Поддерживаются MP3 / WAV / FLAC / OGG / M4A / AAC; используется для замены исходной звуковой дорожки видео"
@@ -4539,10 +4439,6 @@ window.LT_I18N_DICT = {
   "WAV 结构异常，无法安全清除": {
     "en": "Abnormal WAV structure; cannot remove safely",
     "ru": "Нарушена структура WAV; безопасное удаление невозможно"
-  },
-  "WAV 输出为 16-bit PCM 无损格式，体积较大；MP3 体积小但会丢失部分细节。输出格式取决于选中的编码格式，不会上传文件。": {
-    "en": "WAV output is lossless 16-bit PCM and larger; MP3 is smaller but loses some detail. The output format follows the selected encoding format; files are never uploaded.",
-    "ru": "WAV — это 16-битный PCM без потерь, файлы крупнее; MP3 компактнее, но теряет часть деталей. Формат вывода зависит от выбранного кодирования; файлы никуда не загружаются."
   },
   "WAV（无损 PCM）": {
     "en": "WAV (lossless PCM)",
@@ -4784,10 +4680,6 @@ window.LT_I18N_DICT = {
     "en": "Batch ZIP packing and extraction, with password support",
     "ru": "Пакетная упаковка и распаковка ZIP с поддержкой пароля"
   },
-  "全程本地处理，不上传": {
-    "en": "Processed locally, never uploaded",
-    "ru": "Обработка локально, без загрузки"
-  },
   "解包": {
     "en": "Extract",
     "ru": "Распаковка"
@@ -4811,10 +4703,6 @@ window.LT_I18N_DICT = {
   "留空表示普通 ZIP": {
     "en": "Leave blank for an unencrypted ZIP",
     "ru": "Оставьте пустым для обычного ZIP"
-  },
-  "支持标准 ZIP、ZipCrypto 与 AES 加密包；文件名即便加密也仍可见。密码仅在本机内存中用于解密，不会上传或保存。": {
-    "en": "Supports standard ZIP, ZipCrypto and AES-encrypted archives; filenames remain visible even when the contents are encrypted. The password is used only in local memory, never uploaded or saved.",
-    "ru": "Поддерживаются обычные ZIP, архивы с ZipCrypto и AES; имена файлов видны даже при шифровании содержимого. Пароль используется только в локальной памяти, не передаётся и не сохраняется."
   },
   "压缩密码（可选，AES-256 加密）": {
     "en": "Archive password (optional, AES-256)",
@@ -5164,10 +5052,6 @@ window.LT_I18N_DICT = {
     "en": "Word count, dedupe & sort, and text encryption",
     "ru": "Статистика текста, удаление дублей и шифрование"
   },
-  "纯文本本地处理，不上传": {
-    "en": "Plain-text processing locally, nothing uploaded",
-    "ru": "Локальная обработка текста, без загрузки"
-  },
   "字数统计": {
     "en": "Word count",
     "ru": "Статистика текста"
@@ -5355,10 +5239,6 @@ window.LT_I18N_DICT = {
   "文本加密": {
     "en": "Text Encryption",
     "ru": "Шифрование текста"
-  },
-  "AES-256-GCM 加密解密文本，密码不出浏览器": {
-    "en": "Encrypt and decrypt text with AES-256-GCM; the password never leaves the browser",
-    "ru": "Шифрует и расшифровывает текст через AES-256-GCM; пароль не покидает браузер"
   },
   "🔒 加密": {
     "en": "🔒 Encrypt",
@@ -5836,10 +5716,6 @@ window.LT_I18N_DICT = {
     "en": "QR Code Scanner",
     "ru": "Распознавание QR-кодов"
   },
-  "批量上传图片，识别其中的二维码内容": {
-    "en": "Upload images in batch and decode the QR codes inside",
-    "ru": "Пакетная загрузка изображений и распознавание QR-кодов"
-  },
   "拖入二维码图片，或点击选择": {
     "en": "Drop QR code images here, or click to select",
     "ru": "Перетащите изображения с QR-кодом или нажмите для выбора"
@@ -5847,10 +5723,6 @@ window.LT_I18N_DICT = {
   "支持 PNG / JPG / WebP 等图片，可一次选择多张；请尽量使用清晰的二维码截图": {
     "en": "Supports PNG / JPG / WebP and more, multiple files at once; use a clear QR screenshot when possible",
     "ru": "Поддерживаются PNG / JPG / WebP и другие, можно выбрать несколько; используйте чёткий скриншот QR-кода"
-  },
-  "识别在浏览器本地完成（jsQR 纯 JS 解码），图片不会上传；暂不支持摄像头实时扫描。": {
-    "en": "Decoding runs locally in your browser (jsQR, pure JavaScript); images are never uploaded. Live camera scanning is not supported yet.",
-    "ru": "Распознавание идёт локально в браузере (jsQR, чистый JavaScript), изображения не загружаются. Сканирование с камеры пока не поддерживается."
   },
   "识别结果": {
     "en": "Results",
@@ -5887,5 +5759,97 @@ window.LT_I18N_DICT = {
   " 张": {
     "en": " images",
     "ru": " изобр."
+  },
+  "图片、PDF 与开发常用工具，即开即用、无水印、免注册。": {
+    "en": "Image, PDF and developer tools — instant, watermark-free, no sign-up.",
+    "ru": "Инструменты для изображений, PDF и разработки — мгновенный запуск, без водяных знаков и регистрации."
+  },
+  "支持批量识别图片中的二维码；暂不支持摄像头实时扫描。": {
+    "en": "Batch QR code recognition from images; live camera scanning is not supported.",
+    "ru": "Пакетное распознавание QR-кодов на изображениях; сканирование камерой не поддерживается."
+  },
+  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，可转 MP3 或 WAV": {
+    "en": "MP3 / WAV / FLAC / OGG / M4A / AAC — convert to MP3 or WAV",
+    "ru": "MP3 / WAV / FLAC / OGG / M4A / AAC — конвертация в MP3 или WAV"
+  },
+  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，调整音量、淡入淡出、倒放与变速": {
+    "en": "MP3 / WAV / FLAC / OGG / M4A / AAC — volume, fade, reverse and speed",
+    "ru": "MP3 / WAV / FLAC / OGG / M4A / AAC — громкость, затухание, реверс и скорость"
+  },
+  "支持 MP3 / WAV / FLAC / OGG / M4A / AAC，抑制背景噪声（建议用于语音或环境录音）": {
+    "en": "MP3 / WAV / FLAC / OGG / M4A / AAC — reduce background noise (best for voice or ambient recordings)",
+    "ru": "MP3 / WAV / FLAC / OGG / M4A / AAC — подавление фонового шума (для голоса и окружающих звуков)"
+  },
+  "支持 MP4 / MOV / WebM / MKV，按时间点或均匀抽帧": {
+    "en": "MP4 / MOV / WebM / MKV — extract frames at timestamps or evenly",
+    "ru": "MP4 / MOV / WebM / MKV — извлечение кадров по времени или равномерно"
+  },
+  "从 MP4 / MOV / M4V / WebM / MKV 中提取音轨，导出为 WAV 或 MP3": {
+    "en": "Extract audio from MP4 / MOV / M4V / WebM / MKV, export as WAV or MP3",
+    "ru": "Извлечение аудио из MP4 / MOV / M4V / WebM / MKV, экспорт в WAV или MP3"
+  },
+  "WAV 输出为 16-bit PCM 无损格式，体积较大；MP3 体积小但会丢失部分细节。输出格式取决于选中的编码格式。": {
+    "en": "WAV output is lossless 16-bit PCM and larger; MP3 is smaller but loses some detail. The output format depends on the selected encoder.",
+    "ru": "WAV — 16-битный PCM без потерь, файл больше; MP3 меньше, но теряет часть деталей. Формат зависит от выбранного кодировщика."
+  },
+  "文件由浏览器编码生成；如录制较长，建议下载后尽快保存。": {
+    "en": "The file is encoded by the browser; for long recordings, save it soon after download.",
+    "ru": "Файл кодируется браузером; при длинной записи сохраните его сразу после загрузки."
+  },
+  "采用频谱门限降噪：自动估计背景噪声谱并压制噪声频段。强度越高降噪越明显，但过高可能让语音发闷或产生轻微「水声」。": {
+    "en": "Spectral-gate denoising: estimates the noise spectrum and suppresses noisy bands. Higher strength removes more noise, but may muffle speech or add slight \"watery\" artifacts.",
+    "ru": "Спектральное шумоподавление: оценка спектра шума и подавление шумовых полос. Большая сила убирает больше шума, но может приглушить речь и добавить «водянистые» артефакты."
+  },
+  "只解码 Base64URL，不校验签名，请勿在此处理真实生产令牌。": {
+    "en": "Only decodes Base64URL, does not verify the signature. Do not use with real production tokens.",
+    "ru": "Только декодирует Base64URL, не проверяет подпись. Не используйте для реальных рабочих токенов."
+  },
+  "解码 Header/Payload 与过期时间，不校验签名": {
+    "en": "Decode Header/Payload and expiry, no signature verification",
+    "ru": "Декодирует Header/Payload и срок действия, без проверки подписи"
+  },
+  "AES-256-GCM 加密解密文本": {
+    "en": "Encrypt and decrypt text with AES-256-GCM",
+    "ru": "Шифрование и расшифровка текста через AES-256-GCM"
+  },
+  "批量识别图片中的二维码内容": {
+    "en": "Batch QR code recognition from images",
+    "ru": "Пакетное распознавание QR-кодов на изображениях"
+  },
+  "MD5 由本机 JS 计算，SHA 系列使用浏览器 Web Crypto；切换算法会自动重新计算。": {
+    "en": "MD5 is computed by local JS, SHA uses the browser Web Crypto API; changing algorithms recomputes automatically.",
+    "ru": "MD5 вычисляется локальным JS, SHA — через Web Crypto браузера; при смене алгоритмов пересчёт выполняется автоматически."
+  },
+  "输入密码，不会保存": {
+    "en": "Enter a password (not saved)",
+    "ru": "Введите пароль (не сохраняется)"
+  },
+  "加密算法为 AES-256-GCM，密钥由密码经 PBKDF2-HMAC-SHA256（250,000 次迭代）与本机随机盐派生，每次加密都会生成新的随机盐与 IV。密文以 LTENC1. 开头，只有密码才能还原；密码不会被保存，忘记密码将无法解密。": {
+    "en": "AES-256-GCM with a key derived via PBKDF2-HMAC-SHA256 (250,000 iterations) and a local random salt; each encryption uses a fresh salt and IV. Ciphertext starts with LTENC1. and only the password can restore it; the password is not saved, so a lost password cannot be recovered.",
+    "ru": "AES-256-GCM с ключом из PBKDF2-HMAC-SHA256 (250 000 итераций) и локальной случайной соли; при каждом шифровании создаются новая соль и IV. Шифртекст начинается с LTENC1., восстановить его можно только паролем; пароль не сохраняется, утерянный пароль восстановить нельзя."
+  },
+  "密码仅在本机内存中用于解密，不会保存。": {
+    "en": "The password is used only in local memory for decryption and is not saved.",
+    "ru": "Пароль используется только в локальной памяти для расшифровки и не сохраняется."
+  },
+  "WAOU TOOLBOX": {
+    "en": "WAOU TOOLBOX",
+    "ru": "WAOU ИНСТРУМЕНТАРИЙ"
+  },
+  "ALL TOOLS": {
+    "en": "ALL TOOLS",
+    "ru": "ВСЕ ИНСТРУМЕНТЫ"
+  },
+  "音轨由浏览器解码；从视频中提取的音频为重新编码输出，不支持加密或浏览器无法解码的音轨格式。": {
+    "en": "Audio is decoded by the browser; extracted audio is re-encoded, and encrypted or undecodable tracks are not supported.",
+    "ru": "Аудио декодируется браузером; извлечённая дорожка перекодируется, зашифрованные и нечитаемые браузером форматы не поддерживаются."
+  },
+  "支持标准 ZIP、ZipCrypto 与 AES 加密包；文件名即便加密也仍可见。密码仅在本机内存中用于解密，不会保存。": {
+    "en": "Standard ZIP, ZipCrypto and AES archives are supported; filenames remain visible even when encrypted. The password is used only in local memory for decryption and is not saved.",
+    "ru": "Поддерживаются обычные ZIP, ZipCrypto и AES-архивы; имена файлов видны даже при шифровании. Пароль используется только в локальной памяти для расшифровки и не сохраняется."
+  },
+  "图片压缩、PDF 与 Office 互转、程序员常用工具，即开即用、无水印、免注册。": {
+    "en": "Image compression, PDF and Office conversion, developer tools — instant, watermark-free, no sign-up.",
+    "ru": "Сжатие изображений, конвертация PDF и Office, инструменты разработчика — мгновенный запуск, без водяных знаков и регистрации."
   }
 };

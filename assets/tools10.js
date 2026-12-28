@@ -1,4 +1,4 @@
-/* LocalTools · 视频取帧 / 九宫格拼图 与 视频转 GIF（纯浏览器本地运行，零上传）
+/* LocalTools · 视频取帧 / 九宫格拼图 与 视频转 GIF
  * 取帧：video + Canvas；GIF：gif.js（按需加载 vendor/gif.js 与 gif.worker.js）
  */
 (function(){
@@ -127,7 +127,7 @@ L.register('video-frames',root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>选择视频</h2>
-      ${dropHTML('拖入视频，或点击选择','支持 MP4 / MOV / WebM / MKV，在本地按时间点或均匀抽帧',VIDEO_ACCEPT)}
+      ${dropHTML('拖入视频，或点击选择','支持 MP4 / MOV / WebM / MKV，按时间点或均匀抽帧',VIDEO_ACCEPT)}
       <div id="vinfo" class="vf-info" hidden></div>
       <div id="vwrap" class="vf-video" hidden></div>
     </div>

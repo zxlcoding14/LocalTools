@@ -1,4 +1,4 @@
-/* LocalTools · 视频工具箱（纯浏览器本地运行，零上传）
+/* LocalTools · 视频工具箱
  * 视频提取音频：WebAudio 解码 → WAV/MP3
  * 视频裁剪 / 视频压缩 / 静音与替换音轨：Canvas + MediaRecorder 实时重编码为 WebM
  * 图片合成视频：WebCodecs H.264 + mp4-muxer 生成 MP4；不支持时回退 MediaRecorder WebM
@@ -273,7 +273,7 @@ L.register('video-extract-audio',root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>选择视频</h2>
-      ${dropHTML('拖入视频，或点击选择','从 MP4 / MOV / M4V / WebM / MKV 中提取音轨，本地导出为 WAV 或 MP3',VIDEO_ACCEPT)}
+      ${dropHTML('拖入视频，或点击选择','从 MP4 / MOV / M4V / WebM / MKV 中提取音轨，导出为 WAV 或 MP3',VIDEO_ACCEPT)}
       <div id="info" class="vf-info" hidden></div>
     </div>
     <div class="panel" id="optPanel" hidden>
@@ -304,7 +304,7 @@ L.register('video-extract-audio',root=>{
           <input type="number" id="eNum" min="0" step="0.1" value="0">
         </div>
       </div>
-      <div class="hint">音轨由浏览器解码，仅在本地处理；从视频中提取的音频为重新编码输出，不支持加密或浏览器无法解码的音轨格式。</div>
+      <div class="hint">音轨由浏览器解码；从视频中提取的音频为重新编码输出，不支持加密或浏览器无法解码的音轨格式。</div>
       <div class="btn-row" style="margin-top:14px">
         <button class="btn primary" id="run">提取音频</button>
         <button class="btn" id="reset">清空</button>

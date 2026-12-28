@@ -132,7 +132,6 @@ html:not([lang="zh"]) .nowrap{white-space:normal}
 .group-title h2{display:flex;align-items:center;gap:8px;font-size:20px;margin:0;letter-spacing:-.4px}
 .group-title p{font-size:12.5px;color:var(--text-3);margin:2px 0 0}
 .count{display:inline-grid;place-items:center;min-width:24px;height:21px;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:750}
-.group-note{font-size:12px;color:var(--text-3);text-align:right}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .card{
   position:relative;display:flex;flex-direction:column;gap:13px;min-height:176px;padding:18px;background:var(--surface);
@@ -323,7 +322,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .group-note{display:none}
 }
 @media(max-width:760px){
   .wrap{padding:0 18px}

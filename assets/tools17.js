@@ -1,4 +1,4 @@
-/* LocalTools · 图片增强工具（Canvas，全程浏览器本地处理，零上传）
+/* LocalTools · 图片增强工具（Canvas）
  * - img-stitch  图片拼接：纵向长图 / 横向长图 / 网格，间距、背景色、统一宽度、PNG/JPG
  * - img-mosaic  图片打码：拖动框选区域加马赛克或模糊，可多次、撤销、重置、整图打码
  * - img-base64  图片 Base64：图片 → Data URL / 纯 Base64；Base64 / Data URL → 图片预览与下载

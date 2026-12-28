@@ -1,4 +1,4 @@
-/* LocalTools · 常用 PDF 工具扩展（浏览器本地运行，零上传） */
+/* LocalTools · 常用 PDF 工具扩展 */
 (function(){
 'use strict';
 const L = window.LT;

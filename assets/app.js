@@ -1,6 +1,4 @@
-/* LocalTools · 纯本地工具站 主逻辑
- * 所有文件处理均在浏览器内完成，零上传。
- */
+/* LocalTools · 主逻辑 */
 (function(){
 'use strict';
 
@@ -30,14 +28,14 @@ const TOOLS = [
   {id:'dev-url',      group:'dev',    icon:'🔗', name:'URL 编解码',   desc:'URL 编码解码，自动解析查询参数'},
   {id:'dev-regex',    group:'dev',    icon:'🧪', name:'正则测试器',   desc:'实时高亮匹配、捕获组与常用表达式预设'},
   {id:'dev-diff',     group:'dev',    icon:'↔️', name:'文本 Diff',    desc:'逐行对比两段文本，高亮新增与删除'},
-  {id:'dev-jwt',      group:'dev',    icon:'🔑', name:'JWT 解码',     desc:'本地解码 Header/Payload 与过期时间，不校验签名'},
+  {id:'dev-jwt',      group:'dev',    icon:'🔑', name:'JWT 解码',     desc:'解码 Header/Payload 与过期时间，不校验签名'},
   {id:'dev-color',    group:'dev',    icon:'🎨', name:'颜色转换',     desc:'HEX / RGB / HSL 互转与取色器预览'},
   {id:'dev-random',   group:'dev',    icon:'🔐', name:'安全随机生成', desc:'Web Crypto 生成密码与随机字符串，含熵评估'},
   {id:'dev-json-to-ts',group:'dev',   icon:'📜', name:'JSON 转 TS',   desc:'从 JSON 推断并生成 TypeScript 接口'},
   {id:'dev-html-escape',group:'dev',  icon:'🏷️', name:'HTML 转义',   desc:'HTML 实体转义与反转义'},
   {id:'dev-base',     group:'dev',    icon:'🔢', name:'进制转换',     desc:'二/八/十/十六进制与 Base36 互转'},
   {id:'json-convert', group:'dev',    icon:'🧮', name:'JSON·CSV·YAML 转换', desc:'三种数据格式互转，自动识别输入格式'},
-  {id:'qr-scan',      group:'dev',    icon:'📷', name:'二维码识别',   desc:'批量上传图片，识别其中的二维码内容'},
+  {id:'qr-scan',      group:'dev',    icon:'📷', name:'二维码识别',   desc:'批量识别图片中的二维码内容'},
   // PDF（置于最下方）
   {id:'pdf-merge',      group:'pdf', icon:'📎', name:'PDF 合并',     desc:'多个 PDF 按顺序合并为一个'},
   {id:'pdf-split',      group:'pdf', icon:'✂️', name:'PDF 拆分',     desc:'按页码拆分或提取指定页'},
@@ -75,19 +73,19 @@ const TOOLS = [
   // 文本工具
   {id:'text-wordcount', group:'text', icon:'📊', name:'字数统计',      desc:'统计字符、汉字、单词、行数、段落与阅读时长'},
   {id:'text-dedupe',    group:'text', icon:'🗃️', name:'文本去重排序',  desc:'按行去重、去空行、忽略大小写，支持多种排序'},
-  {id:'text-encrypt',   group:'text', icon:'🛡️', name:'文本加密',      desc:'AES-256-GCM 加密解密文本，密码不出浏览器'},
+  {id:'text-encrypt',   group:'text', icon:'🛡️', name:'文本加密',      desc:'AES-256-GCM 加密解密文本'},
   // 文件与压缩
   {id:'file-compress',   group:'file',  icon:'🗜️', name:'ZIP 打包',      desc:'把多个文件或文件夹打包成 ZIP，保留目录结构，可调压缩级别与 AES-256 加密'},
   {id:'file-extract',    group:'file',  icon:'📂', name:'ZIP 解包',      desc:'批量导入多个压缩包，勾选提取文件，支持 ZipCrypto 与 AES 密码'},
   {id:'file-hash',       group:'file',  icon:'🔏', name:'文件哈希校验',  desc:'批量计算文件 MD5 / SHA-1 / SHA-256 等哈希，可粘贴期望值比对'},
 ];
 const GROUPS = [
-  {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印', note:'全部在浏览器本地处理'},
-  {id:'media', icon:'🎬', name:'音频与视频', desc:'AI 元数据取证与音视频处理', note:'音视频全程在本地处理'},
-  {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转', note:'转换全程在本地完成'},
-  {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成', note:'零后端，数据不出浏览器'},
-  {id:'text',  icon:'✏️', name:'文本工具', desc:'字数统计、去重排序与文本加密', note:'纯文本本地处理，不上传'},
-  {id:'file',  icon:'📦', name:'文件打包', desc:'ZIP 批量打包与解包，支持密码', note:'全程本地处理，不上传'},
+  {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印'},
+  {id:'media', icon:'🎬', name:'音频与视频', desc:'AI 元数据取证与音视频处理'},
+  {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转'},
+  {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成'},
+  {id:'text',  icon:'✏️', name:'文本工具', desc:'字数统计、去重排序与文本加密'},
+  {id:'file',  icon:'📦', name:'文件打包', desc:'ZIP 批量打包与解包，支持密码'},
 ];
 const TOOL_META = {
   'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
@@ -96,7 +94,7 @@ const TOOL_META = {
   'dev-json':['JSON','校验'], 'dev-base64':['编码','UTF-8'], 'dev-hash':['SHA','加密'],
   'dev-qrcode':['PNG','SVG'], 'dev-uuid':['批量','随机'], 'dev-timestamp':['UTC','ISO'],
   'dev-url':['编码','参数'], 'dev-regex':['实时','高亮'], 'dev-diff':['对比','高亮'],
-  'dev-jwt':['解码','本地'], 'dev-color':['HEX','取色器'], 'dev-random':['安全','密码'],
+  'dev-jwt':['解码','JWT'], 'dev-color':['HEX','取色器'], 'dev-random':['安全','密码'],
   'dev-json-to-ts':['TypeScript','类型'], 'dev-html-escape':['HTML','实体'], 'dev-base':['二进制','十六进制'],
   'pdf-merge':['批量','合并'], 'pdf-split':['页码','提取'], 'img-to-pdf':['图片','合成'],
   'pdf-to-image':['PNG','ZIP'], 'pdf-compress':['压缩','体积'], 'pdf-rotate':['批量','旋转'],
@@ -372,7 +370,7 @@ function shell(){
   </div></header>
   <main id="main"></main>
   <footer class="foot"><div class="wrap">
-    <span>挖藕 本地工具站 · 文件永不离开你的设备</span>
+    <span>挖藕 本地工具站</span>
     <button type="button" class="foot-link" id="footFeedback">反馈与客服</button>
     <span class="foot-qq">客服 QQ：3493396469</span>
   </div></footer>
@@ -458,17 +456,15 @@ function renderHome(){
     return `<section class="group" data-group-section="${g.id}">
       <div class="group-head">
         <div class="group-title"><span class="group-icon">${g.icon}</span><div><h2>${g.name}<span class="count">${list.length}</span></h2><p>${g.desc}</p></div></div>
-        <span class="group-note">${g.note}</span>
       </div>
       <div class="grid">${list.map(toolCard).join('')}</div>
     </section>`;
   }).join('');
   $('#main').innerHTML = `<div class="wrap home">
     <section class="hero">
-      <div class="eyebrow">BROWSER-ONLY TOOLBOX</div>
+      <div class="eyebrow">WAOU TOOLBOX</div>
       <h1>文件不出浏览器，<em>工具即刻用</em></h1>
-      <p>图片、PDF 与开发常用工具，全部在本地浏览器完成。<span class="nowrap">不上传、不等待、无水印、免注册。</span></p>
-      <div class="trust"><span>✅ 文件零上传</span><span>⚡ 即开即用</span><span>🌐 离线可用</span></div>
+      <p>图片、PDF 与开发常用工具，即开即用、无水印、免注册。</p>
       <div class="search-box">
         <span class="search-ic" aria-hidden="true">⌕</span>
         <input id="toolSearch" type="search" placeholder="搜索工具，如压缩、PDF、JSON…" aria-label="搜索工具" autocomplete="off">
@@ -481,7 +477,7 @@ function renderHome(){
     </section>
     ${featuredHTML()}
     <section class="catalog" aria-labelledby="catalogTitle">
-      <div class="section-head"><div><h2 id="catalogTitle">全部工具</h2><p id="searchSummary">共 ${TOOLS.length} 个本地工具</p></div><span class="section-mark">LOCAL FIRST</span></div>
+      <div class="section-head"><div><h2 id="catalogTitle">全部工具</h2><p id="searchSummary">共 ${TOOLS.length} 个工具</p></div><span class="section-mark">ALL TOOLS</span></div>
       <div class="empty-state" id="noResults" hidden><div class="empty-ic">🔎</div><h3>没有找到匹配的工具</h3><p>换个关键词，或查看全部工具。</p><button class="btn" id="resetSearch" type="button">清空搜索与筛选</button></div>
       <div id="toolGroups">${groups}</div>
     </section>

@@ -1,5 +1,5 @@
 /* LocalTools · AI 音频 / 视频识别（元数据与容器取证，只读）
- * 纯浏览器本地运行，零上传；复用 tools7 渲染与 tools8 判定规则。
+ * 复用 tools7 渲染与 tools8 判定规则。
  */
 (function(){
 'use strict';

@@ -1,4 +1,4 @@
-/* LocalTools · 字幕转换 / 录音与录屏 / 音频降噪（纯浏览器本地运行，零上传）
+/* LocalTools · 字幕转换 / 录音与录屏 / 音频降噪
  * 字幕：纯文本解析；录制：MediaRecorder；降噪：自写 STFT 频谱门限（无额外依赖）
  */
 (function(){
@@ -385,7 +385,7 @@ L.register('media-recorder',root=>{
       <div class="btn-row" style="margin-top:12px">
         <button class="btn primary" id="dl">下载录制文件</button>
       </div>
-      <div class="hint">文件由浏览器本地编码生成，不会上传到服务器；如录制较长，建议下载后尽快保存。</div>
+      <div class="hint">文件由浏览器编码生成；如录制较长，建议下载后尽快保存。</div>
     </div>`;
     $('#dl',out).onclick=()=>download(blob,name);
     outPanel.hidden=false;
@@ -461,7 +461,7 @@ L.register('audio-denoise',root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>选择音频</h2>
-      ${dropHTML('拖入音频，或点击选择','支持 MP3 / WAV / FLAC / OGG / M4A / AAC，本地抑制背景噪声（建议用于语音或环境录音）','audio/*,.mp3,.wav,.flac,.ogg,.oga,.opus,.m4a,.aac')}
+      ${dropHTML('拖入音频，或点击选择','支持 MP3 / WAV / FLAC / OGG / M4A / AAC，抑制背景噪声（建议用于语音或环境录音）','audio/*,.mp3,.wav,.flac,.ogg,.oga,.opus,.m4a,.aac')}
       <div id="info" class="vf-info" hidden></div>
     </div>
     <div class="panel" id="optPanel" hidden>
@@ -480,7 +480,7 @@ L.register('audio-denoise',root=>{
           <select id="bitrate"><option value="320">320 kbps</option><option value="256">256 kbps</option><option value="192">192 kbps</option><option value="160">160 kbps</option><option value="128" selected>128 kbps</option><option value="96">96 kbps</option><option value="64">64 kbps</option></select>
         </div>
       </div>
-      <div class="hint">采用频谱门限降噪：自动估计背景噪声谱并压制噪声频段。强度越高降噪越明显，但过高可能让语音发闷或产生轻微「水声」；不会上传音频，全部在本地计算。</div>
+      <div class="hint">采用频谱门限降噪：自动估计背景噪声谱并压制噪声频段。强度越高降噪越明显，但过高可能让语音发闷或产生轻微「水声」。</div>
       <div class="vf-bar" id="bar" hidden><i id="barFill"></i></div>
       <div class="hint" id="progText" hidden></div>
       <div class="btn-row" style="margin-top:14px">

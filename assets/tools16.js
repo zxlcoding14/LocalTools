@@ -1,4 +1,4 @@
-/* LocalTools · 文本与哈希工具（全程浏览器本地处理，零上传）
+/* LocalTools · 文本与哈希工具
  * - file-hash     文件哈希校验：批量文件 MD5 / SHA-1 / SHA-256 / SHA-384 / SHA-512，期望值自动比对
  * - text-wordcount 字数统计：字符 / 汉字 / 单词 / 行 / 段落 / 句子 / 字节 / 阅读时长，实时更新
  * - text-dedupe    文本去重排序：按行去重、去空行、忽略大小写，多种排序
@@ -108,7 +108,7 @@ L.register('file-hash', root=>{
         <label class="field" for="expect">期望值（可选，自动比对）</label>
         <input type="text" id="expect" spellcheck="false" autocomplete="off" placeholder="粘贴官方公布的 MD5 / SHA-256 值，与计算结果自动比对">
       </div>
-      <div class="hint">MD5 由本机 JS 计算，SHA 系列使用浏览器 Web Crypto；切换算法会自动重新计算。所有文件只在本机读取，不上传。</div>
+      <div class="hint">MD5 由本机 JS 计算，SHA 系列使用浏览器 Web Crypto；切换算法会自动重新计算。</div>
     </div>
     <div class="panel" id="outPanel" style="display:none">
       <h2><span class="n">3</span>计算结果</h2>
@@ -448,7 +448,7 @@ L.register('text-encrypt', root=>{
       <textarea id="in" placeholder="输入要加密的文本，或粘贴 LTENC1. 开头的密文"></textarea>
       <div class="field-wrap" style="margin-top:14px">
         <label class="field" for="pwd">密码</label>
-        <input type="password" id="pwd" autocomplete="new-password" spellcheck="false" placeholder="输入密码，不会保存或上传">
+        <input type="password" id="pwd" autocomplete="new-password" spellcheck="false" placeholder="输入密码，不会保存">
       </div>
       <div class="btn-row">
         <button class="btn primary" id="run" type="button">加密</button>
@@ -464,7 +464,7 @@ L.register('text-encrypt', root=>{
         <button class="btn" id="copy" type="button">📋 复制结果</button>
         <button class="btn" id="dl" type="button">⬇️ 下载 .txt</button>
       </div>
-      <div class="hint">加密算法为 AES-256-GCM，密钥由密码经 PBKDF2-HMAC-SHA256（250,000 次迭代）与本机随机盐派生，每次加密都会生成新的随机盐与 IV。密文以 LTENC1. 开头，只有密码才能还原；密码不会被保存或上传，忘记密码将无法解密。</div>
+      <div class="hint">加密算法为 AES-256-GCM，密钥由密码经 PBKDF2-HMAC-SHA256（250,000 次迭代）与本机随机盐派生，每次加密都会生成新的随机盐与 IV。密文以 LTENC1. 开头，只有密码才能还原；密码不会被保存，忘记密码将无法解密。</div>
     </div>`;
   const inp=$('#in',root), pwd=$('#pwd',root), out=$('#out',root), stat=$('#stat',root), errBox=$('#err',root);
   const runBtn=$('#run',root), mEnc=$('#mEnc',root), mDec=$('#mDec',root);

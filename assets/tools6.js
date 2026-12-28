@@ -1,4 +1,4 @@
-/* LocalTools · 扩展程序员工具（全部浏览器本地运行，零上传） */
+/* LocalTools · 扩展程序员工具 */
 (function(){
 'use strict';
 const L=window.LT;
@@ -205,7 +205,7 @@ L.register('dev-jwt',root=>{
     <div class="panel"><h2><span class="n">1</span>粘贴 JWT</h2>
       <textarea id="in" placeholder="eyJhbGciOiJIUzI1NiIs..." style="min-height:80px;font-size:12px"></textarea>
       <div class="btn-row" style="margin-top:12px"><button class="btn primary" id="run">解码</button></div>
-      <div class="hint" style="margin-top:8px">仅在本地解码 Base64URL，不校验签名，请勿在此处理真实生产令牌。</div>
+      <div class="hint" style="margin-top:8px">只解码 Base64URL，不校验签名，请勿在此处理真实生产令牌。</div>
     </div>
     <div class="panel"><h2><span class="n">2</span>解码结果</h2><div id="res"><div class="empty">结果将显示在这里</div></div></div>`;
   $('#run',root).onclick=()=>{

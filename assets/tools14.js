@@ -1,7 +1,6 @@
-/* LocalTools · ZIP 打包压缩（纯 JS，复用 vendor/jszip.min.js，全程在浏览器本地完成）
+/* LocalTools · ZIP 打包压缩（纯 JS，复用 vendor/jszip.min.js）
  * - 批量：多选文件、选择/拖入整个文件夹（含子文件夹）、多次添加自动累加，保留目录结构
  * - 可调压缩级别（0 仅打包 / 1–9 DEFLATE），重名自动去重，进度显示与结果摘要
- * - 文件只在本机内存中处理，不上传
  */
 (function(){
 'use strict';

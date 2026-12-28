@@ -1,4 +1,4 @@
-/* LocalTools · 各工具实现（全部浏览器本地运行） */
+/* LocalTools · 各工具实现 */
 (function(){
 'use strict';
 const L = window.LT;

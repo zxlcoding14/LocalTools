@@ -1,4 +1,4 @@
-/* LocalTools · 数据转换与二维码识别（全程浏览器本地处理，零上传）
+/* LocalTools · 数据转换与二维码识别
  * - json-convert  JSON / CSV / YAML 互转（YAML 使用按需加载的本地 js-yaml，纯 JS）
  * - qr-scan       二维码识别（按需加载本地 jsQR，纯 JS；批量图片，解码内容原样展示）
  */
@@ -282,7 +282,7 @@ L.register('qr-scan', root=>{
         <span class="hint" id="sum" style="margin:0" hidden></span>
         <button class="btn sm" id="clearAll" type="button" style="display:none;margin-left:auto">清空列表</button>
       </div>
-      <div class="hint">识别在浏览器本地完成（jsQR 纯 JS 解码），图片不会上传；暂不支持摄像头实时扫描。</div>
+      <div class="hint">支持批量识别图片中的二维码；暂不支持摄像头实时扫描。</div>
     </div>
     <div class="panel" id="outPanel" style="display:none">
       <h2><span class="n">2</span>识别结果</h2>

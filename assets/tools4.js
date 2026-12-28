@@ -1,4 +1,4 @@
-/* LocalTools · 扩展图片工具（全部浏览器本地运行，文件零上传） */
+/* LocalTools · 扩展图片工具 */
 (function(){
 'use strict';
 const L = window.LT;

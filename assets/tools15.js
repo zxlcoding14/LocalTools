@@ -1,8 +1,8 @@
-/* LocalTools · ZIP 解包（纯 JS，复用 vendor/zip-core.min.js，全程在浏览器本地完成）
+/* LocalTools · ZIP 解包（纯 JS，复用 vendor/zip-core.min.js）
  * - 批量：一次加入多个 ZIP、多次累加、逐包列出内部清单，包内可勾选批量提取
  * - 密码：支持 ZipCrypto 与 WinZIP AES 加密包，错误密码给出明确提示
  * - 安全：路径规范化防目录穿越，声明体积上限防解压炸弹，可中途取消
- * - 无 WASM、无 Worker；文件只在本机内存中处理，不上传
+ * - 无 WASM、无 Worker
  */
 (function(){
 'use strict';
@@ -127,7 +127,7 @@ L.register('file-extract',root=>{
           <input type="password" id="arcPwd" autocomplete="new-password" spellcheck="false" placeholder="留空表示普通 ZIP">
         </div>
       </div>
-      <div class="hint">支持标准 ZIP、ZipCrypto 与 AES 加密包；文件名即便加密也仍可见。密码仅在本机内存中用于解密，不会上传或保存。</div>
+      <div class="hint">支持标准 ZIP、ZipCrypto 与 AES 加密包；文件名即便加密也仍可见。密码仅在本机内存中用于解密，不会保存。</div>
       <div class="btn-row" style="margin-top:14px;align-items:center">
         <button class="btn primary" id="read" type="button">读取文件列表</button>
         <span class="hint" id="sum" style="margin:0 0 0 auto" hidden></span>

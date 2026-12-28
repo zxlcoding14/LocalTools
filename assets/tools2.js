@@ -1,4 +1,4 @@
-/* LocalTools · PDF 工具 + 程序员工具（浏览器本地运行） */
+/* LocalTools · PDF 工具 + 程序员工具 */
 (function(){
 'use strict';
 const L = window.LT;

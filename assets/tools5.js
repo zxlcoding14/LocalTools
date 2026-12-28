@@ -1,4 +1,4 @@
-/* LocalTools · PDF 与 Office 互转（全部浏览器本地运行，零上传） */
+/* LocalTools · PDF 与 Office 互转 */
 (function(){
 'use strict';
 const L=window.LT;
