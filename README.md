@@ -6,7 +6,7 @@
 
 | 分类 | 工具 |
 |---|---|
-| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图、图片拼接、图片打码、图片 Base64 |
+| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图、图片拼接、图片打码、图片 Base64、HEIC 转换 |
 | PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理 |
 | 音频与视频 | AI 音频识别、AI 视频识别、视频取帧（九宫格拼图）、视频转 GIF、音频格式转换、音频裁剪拼接、音频压缩、音量调整、音频降噪、音频元数据清除、视频提取音频、视频裁剪、视频压缩与转码、视频静音与替换音轨、图片合成视频、录音与录屏、字幕转换 |
 | 文本 | 字数统计、文本去重排序、文本加密（AES-256-GCM） |
@@ -15,7 +15,7 @@
 
 ## 多语言
 
-默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、68 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский**；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、69 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
 ## 本地运行
 
@@ -61,7 +61,8 @@ LocalTools/
 │   ├── tools15.js          # ZIP 解包（批量压缩包、密码、勾选提取）
 │   ├── tools16.js          # 文件哈希校验、字数统计、文本去重排序、文本 AES 加密
 │   ├── tools17.js          # 图片拼接、图片打码（马赛克/模糊）、图片 Base64
-│   └── tools18.js          # JSON·CSV·YAML 转换、二维码识别（最后加载并启动应用）
+│   ├── tools18.js          # JSON·CSV·YAML 转换、二维码识别
+│   └── tools19.js          # HEIC 转换（按需加载纯 JS 版 libheif，最后加载并启动应用）
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
     ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
@@ -83,7 +84,9 @@ LocalTools/
     ├── js-yaml.min.js      # YAML 解析 / 生成（按需加载，MIT）
     ├── js-yaml-LICENSE.txt # js-yaml 许可证（MIT）
     ├── jsQR.min.js         # 二维码识别（按需加载，Apache-2.0）
-    └── jsQR-LICENSE.txt    # jsQR 许可证（Apache-2.0）
+    ├── jsQR-LICENSE.txt    # jsQR 许可证（Apache-2.0）
+    ├── libheif-asm.js      # HEIC/HEIF 解码（纯 JS asm.js 构建，按需加载，无 WASM）
+    └── libheif-LICENSE.txt # libheif-js 许可证（LGPL-3.0）
 ```
 
 ## Office 互转说明
@@ -150,13 +153,14 @@ LocalTools/
 - **文本去重排序**：按行去重，可选忽略空行、忽略首尾空白、忽略大小写；排序支持保持原顺序 / 升序 / 降序 / 按长度升序 / 降序；展示「原始 → 输出」行数与移除统计，可复制或下载 TXT。
 - **文本加密**：AES-256-GCM + PBKDF2-SHA256（25 万次迭代，16 字节随机盐 + 12 字节随机 IV），纯文本输出带 `LTENC1.` 前缀，可复制或下载；解密时密码错误或密文被改动会提示「密码错误或密文已损坏」。密钥只在本地内存派生，不保存；该格式为本站自定义，其他工具无法直接解密。
 
-## 图片扩展与转换工具说明（tools17 / tools18）
+## 图片扩展与转换工具说明（tools17 / tools18 / tools19）
 
 - **图片拼接**：批量添加多张图片，可调整顺序或移除；支持纵向 / 横向 / 网格（自定义列数）三种排布，可设间距、背景色、统一宽度（等比缩放）与输出 PNG / JPG（`stitch-<时间戳>.png|jpg`）。纵向按最大宽度居中、横向按最大高度居中；总尺寸超过 12000px 或 4000 万像素时提示缩小。仅一张图片时拒绝拼接。
 - **图片打码**：在预览图上按住鼠标或手指拖动框选区域，松开即生效；支持「马赛克（像素化）」与「模糊」两种方式，强度 4–120 像素可调，可连续多次框选、整图打码、逐步撤销（最多 8 步）与重置；导出 PNG / JPG（`<原名>-mosaic.png|jpg`）。只修改内存中的副本，原文件不动；超过 4096 像素的图片会等比缩小后编辑。浏览器不支持 Canvas 滤镜时，模糊自动回退为马赛克。
 - **图片 Base64**：选择图片即生成 Data URL 与纯 Base64，可选是否带 `data:image/...;base64,` 前缀，展示体积与字符数，支持复制与下载；反向可粘贴 Data URL 或 Base64 解析回图片预览并下载（自动识别 PNG / JPEG / WebP / GIF / BMP 等格式）。Base64 内容标为不翻译，切换语言不会改动数据。
 - **JSON·CSV·YAML 转换**：输入 JSON / CSV / YAML，自动识别格式（仅看首个非空行判断是否为 CSV，支持逗号、分号、制表符分隔），输出支持 JSON（美化）、JSON（压缩）、CSV、YAML；可一键把结果放回输入区继续转换。CSV 按 RFC 4180 解析（引号、逗号、单元格内换行），首行为表头，空表头补 `columnN`、重名表头加 `_2`；对象数组转 CSV 时合并全部键，单元格按需加引号转义，行尾 CRLF，下载文件带 UTF-8 BOM（`data.csv`）。YAML 支持多文档（输出为数组）；非法 JSON / YAML 给出明确报错且不破坏页面。`js-yaml` 仅在首次执行转换时按需加载。
 - **二维码识别**：批量拖入或选择含二维码的图片（PNG / JPG / WebP 等），逐张识别并展示内容，可单项复制；内容为 `http(s)://` 链接时提供「打开链接」。同时显示总数与识别成功数，未识别到二维码、读取失败分别标注。解码由 `jsQR`（纯 JS，按需加载）完成，识别前会把过大图片等比缩至最长边 ≤ 1600（必要时再以 ≤ 2600 重试）；暂不支持摄像头实时扫描，也不支持条形码。
+- **HEIC 转换**：批量加入 `.heic` / `.heif` / `.heix` / `.hevc` / `.hif` 文件（按扩展名与 MIME 识别，兼容 `File.type` 为空的情况），可选输出 JPG / PNG / WebP 与质量（10–100%，PNG 忽略），逐项预览、单项下载或打包 ZIP。HEIC 常附带缩略图，自动选尺寸最大的一张；单边超过 8000px 或超过 2500 万像素拒绝解码，单文件上限 100 MB。首次转换时按需加载 `vendor/libheif-asm.js`（`libheif-js` 1.23.7 的纯 JS asm.js 构建，3.07 MB / gzip 约 772 KB），**不引入 WASM、不改 CSP**；仅支持 HEIC/HEIF 输入，不支持输出 HEIC（需 HEVC 编码器）。
 
 ## 文件打包说明（tools14 / tools15）
 
@@ -193,4 +197,4 @@ LocalTools/
 
 ## 依赖许可
 
-pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)、lamejs (LGPL-3.0，MP3 编码)、gif.js (MIT，GIF 编码)、mp4-muxer (MIT，MP4 封装)、zip.js (BSD-3-Clause，ZIP 加密读写与解包，许可证见 `vendor/zip.js-LICENSE.txt`)、js-yaml 5.6.1 (MIT，YAML 解析与生成，许可证见 `vendor/js-yaml-LICENSE.txt`)、jsQR 1.4.0 (Apache-2.0，二维码识别，许可证见 `vendor/jsQR-LICENSE.txt`)。详见各库许可证。
+pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)、lamejs (LGPL-3.0，MP3 编码)、gif.js (MIT，GIF 编码)、mp4-muxer (MIT，MP4 封装)、zip.js (BSD-3-Clause，ZIP 加密读写与解包，许可证见 `vendor/zip.js-LICENSE.txt`)、js-yaml 5.6.1 (MIT，YAML 解析与生成，许可证见 `vendor/js-yaml-LICENSE.txt`)、jsQR 1.4.0 (Apache-2.0，二维码识别，许可证见 `vendor/jsQR-LICENSE.txt`)、libheif-js 1.23.7 (LGPL-3.0，HEIC/HEIF 解码的纯 JS asm.js 构建，许可证见 `vendor/libheif-LICENSE.txt`)。详见各库许可证。

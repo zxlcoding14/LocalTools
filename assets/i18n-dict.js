@@ -5851,5 +5851,49 @@ window.LT_I18N_DICT = {
   "图片压缩、PDF 与 Office 互转、程序员常用工具，即开即用、无水印、免注册。": {
     "en": "Image compression, PDF and Office conversion, developer tools — instant, watermark-free, no sign-up.",
     "ru": "Сжатие изображений, конвертация PDF и Office, инструменты разработчика — мгновенный запуск, без водяных знаков и регистрации."
+  },
+  "拖入 HEIC / HEIF 图片，或点击选择": {
+    "en": "Drop HEIC / HEIF images, or click to select",
+    "ru": "Перетащите изображения HEIC / HEIF или нажмите для выбора"
+  },
+  "支持批量转换，单文件不超过 100 MB": {
+    "en": "Batch conversion supported, up to 100 MB per file",
+    "ru": "Пакетное преобразование, до 100 МБ на файл"
+  },
+  "输出质量": {
+    "en": "Quality",
+    "ru": "Качество"
+  },
+  "首次转换需加载 HEIC 解码库（约 3 MB）": {
+    "en": "First conversion loads the HEIC decoder (~3 MB)",
+    "ru": "При первом преобразовании загрузится декодер HEIC (~3 МБ)"
+  },
+  "已跳过非 HEIC 或超过 100 MB 的文件": {
+    "en": "Skipped non-HEIC files or files over 100 MB",
+    "ru": "Пропущены файлы не HEIC или больше 100 МБ"
+  },
+  "无法解析 HEIC 文件": {
+    "en": "Cannot parse HEIC file",
+    "ru": "Не удалось разобрать файл HEIC"
+  },
+  "图片尺寸超过上限": {
+    "en": "Image dimensions exceed the limit",
+    "ru": "Размер изображения превышает допустимый предел"
+  },
+  "HEIC 像素解码失败": {
+    "en": "HEIC pixel decoding failed",
+    "ru": "Ошибка декодирования пикселей HEIC"
+  },
+  "HEIC 解码库加载失败": {
+    "en": "Failed to load HEIC decoder",
+    "ru": "Не удалось загрузить декодер HEIC"
+  },
+  "HEIC 转换": {
+    "en": "HEIC Converter",
+    "ru": "Конвертер HEIC"
+  },
+  "HEIC / HEIF 转 JPG / PNG / WebP": {
+    "en": "Convert HEIC / HEIF to JPG / PNG / WebP",
+    "ru": "HEIC / HEIF в JPG / PNG / WebP"
   }
 };

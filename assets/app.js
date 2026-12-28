@@ -18,6 +18,7 @@ const TOOLS = [
   {id:'img-stitch',   group:'image',  icon:'🧵', name:'图片拼接',     desc:'多张图片纵向、横向或网格拼接为一张长图'},
   {id:'img-mosaic',   group:'image',  icon:'🪟', name:'图片打码',     desc:'框选区域加马赛克或模糊，保护隐私信息'},
   {id:'img-base64',   group:'image',  icon:'🖇️', name:'图片 Base64',  desc:'图片转 Data URL / Base64，或把 Base64 还原为图片'},
+  {id:'img-heic',     group:'image',  icon:'📱', name:'HEIC 转换',    desc:'HEIC / HEIF 转 JPG / PNG / WebP'},
   // 程序员工具
   {id:'dev-json',     group:'dev',    icon:'🧩', name:'JSON 格式化',  desc:'格式化、压缩、校验 JSON'},
   {id:'dev-base64',   group:'dev',    icon:'🔤', name:'Base64 编解码',desc:'文本与 Base64 相互转换，支持 UTF-8'},
@@ -90,7 +91,7 @@ const GROUPS = [
 const TOOL_META = {
   'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
   'img-exif':['隐私','批量'], 'img-ai-detect':['AI 检测','取证','特殊参数'], 'img-ai-metadata':['C2PA','无损'], 'img-crop':['比例','证件照'], 'img-rotate':['批量','旋转'],
-  'img-watermark':['中文','批量'], 'img-grid':['切图','ZIP'],
+  'img-watermark':['中文','批量'], 'img-grid':['切图','ZIP'], 'img-heic':['HEIC','批量'],
   'dev-json':['JSON','校验'], 'dev-base64':['编码','UTF-8'], 'dev-hash':['SHA','加密'],
   'dev-qrcode':['PNG','SVG'], 'dev-uuid':['批量','随机'], 'dev-timestamp':['UTC','ISO'],
   'dev-url':['编码','参数'], 'dev-regex':['实时','高亮'], 'dev-diff':['对比','高亮'],

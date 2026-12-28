@@ -389,6 +389,3 @@ L.register('qr-scan', root=>{
   clearBtn.onclick=()=>{ entries.length=0; renderList(); };
 });
 })();
-
-/* 全部工具注册完成后启动（本文件为最后加载的脚本） */
-window.LT.boot();
