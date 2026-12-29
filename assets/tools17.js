@@ -196,12 +196,12 @@ L.register('img-stitch', root=>{
       resetOut();
       lastURL=L.makeThumbURL(blob);
       const ext=mime==='image/jpeg'?'jpg':'png';
-      const outName='stitch-'+Date.now()+'.'+ext;
+      const outFile=L.outName('stitch.'+ext,'img-stitch');
       vis(outPanel,true);
       out.innerHTML=`<div class="note privacy" style="margin-bottom:12px;flex-wrap:wrap"><span>✅ 拼接完成：</span><b data-no-i18n>${n}</b><span> 张图片 → </span><b data-no-i18n>${W} × ${H}</b><span> · </span><b data-no-i18n>${fmtSize(blob.size)}</b></div>
         <div class="stitch-preview"><img src="${lastURL}" data-no-i18n alt="拼接结果预览"></div>
         <div class="btn-row" style="margin-top:12px"><button class="btn primary" id="dl" type="button">⬇️ 下载图片</button></div>`;
-      $('#dl',out).onclick=()=>download(blob,outName);
+      $('#dl',out).onclick=()=>download(blob,outFile);
     }catch(err){
       toast(T('拼接失败')+'：'+((err&&err.message)||String(err)));
     }finally{
@@ -539,7 +539,7 @@ L.register('img-base64', root=>{
     const blob=new Blob([bytes],{type:mime});
     parsedURL=URL.createObjectURL(blob);
     const ext=MIME_EXT[mime]||'bin';
-    const name='image-'+Date.now()+'.'+ext;
+    const name=L.outName('decoded.'+ext,'img-base64');
     imgOut.innerHTML=`<div class="note privacy" style="margin:14px 0 10px;flex-wrap:wrap"><span>✅ 解析完成：</span><b data-no-i18n>${esc(mime)}</b><span> · </span><b data-no-i18n>${fmtSize(bytes.length)}</b></div>
       <div class="b64-preview"><img src="${parsedURL}" data-no-i18n alt="解析结果预览" id="b64img"></div>
       <div class="hint" id="b64dim"></div>

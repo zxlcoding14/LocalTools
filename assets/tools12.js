@@ -369,9 +369,7 @@ L.register('media-recorder',root=>{
     const ext=/mp4/.test(type)?'mp4':/ogg/.test(type)?'ogg':'webm';
     const isVideo=mode!=='mic';
     const url=makeThumbURL(blob);
-    const d=new Date();
-    const stamp=d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())+'-'+pad2(d.getHours())+pad2(d.getMinutes())+pad2(d.getSeconds());
-    const name=(isVideo?'screen-recording-':'recording-')+stamp+'.'+ext;
+    const name=L.outName((isVideo?'screen-recording':'recording')+'.'+ext,'media-rec');
     out.innerHTML=`<div class="result">
       <div class="vf-info au-chips">${chips([
         ['录制类型',isVideo?'视频':'音频',false],

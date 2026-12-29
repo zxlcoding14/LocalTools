@@ -228,13 +228,44 @@ function loadImageFile(f){
   const url=URL.createObjectURL(f);
   return loadImage(url).then(img=>{URL.revokeObjectURL(url);return img;},err=>{URL.revokeObjectURL(url);throw err;});
 }
+/* 结果文件统一命名：<工具ID>-<YYYYMMDD-HHMMSS>-<原主名>.<扩展名>
+ * 同任务按前缀聚合、同任务内按时间排序，并保留来源文件名；已带时间戳的名称保持不变（幂等） */
+const STAMP_RE=/-\d{8}-\d{6}(?:[-.]|$)|-\d{10,13}$/;
+function fileStamp(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+}
+function currentToolId(){
+  const m=/^#\/tool\/([a-z0-9-]+)/.exec(location.hash||'');
+  return m?m[1]:'localtools';
+}
+function outName(name,task){
+  const s=String(name||'output');
+  const dot=s.lastIndexOf('.');
+  const base=dot>0?s.slice(0,dot):s, ext=dot>0?s.slice(dot):'';
+  if(STAMP_RE.test(base)) return s;
+  const t=task||currentToolId();
+  const clean=base.replace(/[\\/:*?"<>|]+/g,'-').slice(0,80);
+  const lead=(clean===t||clean.startsWith(t+'-'))?clean:`${t}-${fileStamp()}-${clean}`;
+  return lead+ext;
+}
 function download(blob,name){
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=outName(name);
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function normRows(rows){
+  const seen=new Map();
+  return rows.map(r=>{
+    let n=outName(r.name);
+    const c=seen.get(n)||0; seen.set(n,c+1);
+    if(c){ const d=n.lastIndexOf('.'); n=(d>0?n.slice(0,d):n)+'-'+(c+1)+(d>0?n.slice(d):''); }
+    return {...r,name:n};
+  });
 }
 function zipDownload(rows,filename){
   toast('正在打包…');
-  const zip=new JSZip(); rows.forEach(r=>zip.file(r.name,r.blob));
+  const zip=new JSZip();
+  normRows(rows).forEach(r=>zip.file(r.name,r.blob));
   return zip.generateAsync({type:'blob'}).then(b=>download(b,filename));
 }
 /* 缩略图 URL 统一管理，切换工具或重跑时释放，避免内存泄漏 */
@@ -256,6 +287,7 @@ function pausePlayback(){
 /* 批量任务统一结果渲染：缩略图预览 + 逐个下载 + ZIP，失败项列出原因，不让界面卡在「处理中」 */
 function batchResult(res,rows,failed,zipName,note){
   clearPreviewURLs(); closeCompare();
+  rows=normRows(rows);
   const urls=rows.map(r=>makeThumbURL(r.blob));
   const failHTML=failed.length?`<div class="note" style="margin-bottom:12px;color:var(--danger)">⚠️ ${failed.length} 张处理失败：<br>${failed.map(esc).join('<br>')}</div>`:'';
   const okHTML=rows.length?`${note?`<div class="note privacy" style="margin-bottom:12px">${note}</div>`:''}
@@ -602,7 +634,7 @@ const TOOL_RENDERERS = {};
 /* 暴露给 tools.js 注册 */
 window.LT = {
   TOOLS, GROUPS, byId, $, $$, esc, fmtSize, toast,
-  readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, zipDownload, batchResult, canvasToBlob,
+  readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, zipDownload, batchResult, canvasToBlob, outName, fileStamp,
   bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL, loadVendor, onLeave, openFeedback,
   register(id, fn){ TOOL_RENDERERS[id]=fn; },
   boot(){
