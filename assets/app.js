@@ -135,11 +135,12 @@ function toggleTheme(){
 }
 
 /* ---------- 语言选择器（自定义下拉，原生 select 仅作值同步与测试兼容） ---------- */
-const LANG_CODES = {en:'EN', zh:'ZH', ru:'RU'};
+const LANG_CODES = {en:'EN', zh:'ZH', ru:'RU', ja:'JA', ko:'KO', es:'ES', fr:'FR', de:'DE', pt:'PT'};
 function initLangPicker(){
   const picker=$('#langPicker'), btn=$('#langBtn'), menu=$('#langMenu'), cur=$('#langCurrent'), sel=$('#langSelect');
   if(!picker||!btn||!menu||!sel) return;
   const list = (window.LT_I18N&&window.LT_I18N.LANGS) || [{id:'en',label:'English'},{id:'zh',label:'中文'},{id:'ru',label:'Русский'}];
+  sel.innerHTML = list.map(l=>`<option value="${esc(l.id)}">${esc(l.label||l.native||l.id)}</option>`).join('');
   menu.innerHTML = list.map(l=>`<button type="button" class="lang-opt" id="langOpt-${esc(l.id)}" role="option" data-lang="${esc(l.id)}" aria-selected="false">
       <span class="lang-code">${esc(LANG_CODES[l.id]||String(l.id).toUpperCase())}</span>
       <span class="lang-name">${esc(l.label||l.native||l.id)}</span>

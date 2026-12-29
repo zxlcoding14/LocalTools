@@ -1,12 +1,18 @@
-/* LocalTools · 多语言运行时（默认英语，可切换中文 / English / Русский）
+/* LocalTools · 多语言运行时（默认英语，支持 9 种语言）
  * 源文案保持中文；界面渲染后按词典转换为目标语言，切换时恢复原文。
  */
 (function(){
 'use strict';
 const LANGS = [
-  {id:'en', label:'English',  native:'English'},
-  {id:'zh', label:'中文',     native:'中文'},
-  {id:'ru', label:'Русский', native:'Русский'}
+  {id:'en', label:'English',   native:'English'},
+  {id:'zh', label:'中文',      native:'中文'},
+  {id:'ru', label:'Русский',  native:'Русский'},
+  {id:'ja', label:'日本語',    native:'日本語'},
+  {id:'ko', label:'한국어',    native:'한국어'},
+  {id:'es', label:'Español',  native:'Español'},
+  {id:'fr', label:'Français', native:'Français'},
+  {id:'de', label:'Deutsch',  native:'Deutsch'},
+  {id:'pt', label:'Português',native:'Português'}
 ];
 const DICT = window.LT_I18N_DICT || {};
 const ATTRS = ['placeholder','title','aria-label','alt'];
@@ -20,7 +26,7 @@ const textOrig = new WeakMap();
 const attrOrig = new WeakMap();
 
 const PARTIAL_KEYS = Object.keys(DICT)
-  .filter(k => k.length >= 2 && CJK.test(k) && DICT[k] && DICT[k].en && DICT[k].ru)
+  .filter(k => k.length >= 2 && CJK.test(k) && DICT[k] && LANGS.some(l => DICT[k][l.id]))
   .sort((a,b) => b.length - a.length);
 
 function t(s){
