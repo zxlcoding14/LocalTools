@@ -5841,8 +5841,8 @@ window.LT_I18N_DICT = {
     "pt": "dias"
   },
   "秒": {
-    "en": "Detik",
-    "ru": "второй",
+    "en": "second",
+    "ru": "сек",
     "ja": "秒",
     "ko": "초",
     "es": "s",
@@ -14739,5 +14739,2055 @@ window.LT_I18N_DICT = {
     "fr": "HEIC/HEIF vers JPG/PNG/WebP",
     "de": "HEIC / HEIF zu JPG / PNG / WebP",
     "pt": "HEIC/HEIF para JPG/PNG/WebP"
+  },
+  "安全渲染 Markdown 并导出 HTML 文档": {
+    "en": "Safely render Markdown and export HTML documents",
+    "ru": "Безопасная визуализация Markdown и экспорт HTML-документов.",
+    "ja": "Markdown を安全にレンダリングして HTML ドキュメントをエクスポートする",
+    "ko": "Markdown을 안전하게 렌더링하고 HTML 문서 내보내기",
+    "es": "Represente Markdown y exporte documentos HTML de forma segura",
+    "fr": "Rendre Markdown et exporter des documents HTML en toute sécurité",
+    "de": "Rendern Sie Markdown sicher und exportieren Sie HTML-Dokumente",
+    "pt": "Renderize Markdown com segurança e exporte documentos HTML"
+  },
+  "按大小切片打包，或按顺序拼接还原": {
+    "en": "Split by size and package, or join parts in order to restore",
+    "ru": "Разделить по размеру и упаковать либо объединить части по порядку",
+    "ja": "サイズごとに分割してパッケージ化、または順番に結合して復元",
+    "ko": "크기별로 분할해 패키징하거나 순서대로 결합해 복원",
+    "es": "Dividir por tamaño y empaquetar, o unir las partes en orden para restaurar",
+    "fr": "Découper par taille et empaqueter, ou assembler les parties dans l’ordre pour restaurer",
+    "de": "Nach Größe aufteilen und verpacken oder Teile der Reihe nach wieder zusammenfügen",
+    "pt": "Dividir por tamanho e empacotar, ou unir as partes em ordem para restaurar"
+  },
+  "按前缀、后缀、查找替换与序号规则批量改名": {
+    "en": "Batch rename according to prefix, suffix, search and replace and serial number rules",
+    "ru": "Пакетное переименование в соответствии с правилами префикса, суффикса, поиска и замены и серийного номера.",
+    "ja": "プレフィックス、サフィックス、検索と置換、シリアル番号のルールに従って名前を一括変更",
+    "ko": "접두사, 접미사, 검색 및 바꾸기, 일련번호 규칙에 따라 일괄 이름 바꾸기",
+    "es": "Cambiar el nombre del lote según las reglas de prefijo, sufijo, búsqueda y reemplazo y número de serie",
+    "fr": "Renommer le lot selon les règles de préfixe, suffixe, recherche et remplacement et numéro de série",
+    "de": "Batch-Umbenennung nach Präfix-, Suffix-, Such- und Ersetzungs- und Seriennummernregeln",
+    "pt": "Renomeação em lote de acordo com regras de prefixo, sufixo, pesquisa e substituição e número de série"
+  },
+  "按顺序加入分片文件，或点击选择": {
+    "en": "Add split parts in order, or click to select",
+    "ru": "Добавьте части файла по порядку или нажмите, чтобы выбрать",
+    "ja": "分割ファイルを順番に追加するか、クリックして選択します",
+    "ko": "분할 파일을 순서대로 추가하거나 클릭하여 선택하세요",
+    "es": "Agregue las partes en orden o haga clic para seleccionar",
+    "fr": "Ajoutez les parties dans l’ordre ou cliquez pour sélectionner",
+    "de": "Teildateien der Reihe nach hinzufügen oder zum Auswählen klicken",
+    "pt": "Adicione as partes em ordem ou clique para selecionar"
+  },
+  "按文件名排序后依次拼接为原文件": {
+    "en": "Sort by filename and join the parts in order to restore the original file",
+    "ru": "Отсортируйте по имени файла и последовательно объедините части в исходный файл",
+    "ja": "ファイル名で並べ替えて順番に結合し、元のファイルを復元します",
+    "ko": "파일 이름순으로 정렬한 뒤 순서대로 결합해 원본 파일로 복원합니다",
+    "es": "Ordene por nombre y una las partes en orden para restaurar el archivo original",
+    "fr": "Triez par nom de fichier et assemblez les parties dans l’ordre pour restaurer le fichier original",
+    "de": "Nach Dateinamen sortieren und die Teile der Reihe nach zum Originalfile zusammenfügen",
+    "pt": "Ordene por nome e una as partes em ordem para restaurar o arquivo original"
+  },
+  "按指定大小切片，打包为 ZIP 下载": {
+    "en": "Split by the specified size and download as a ZIP package",
+    "ru": "Разделить по указанному размеру и скачать в виде ZIP",
+    "ja": "指定サイズで分割し、ZIP としてダウンロードします",
+    "ko": "지정된 크기로 분할하여 ZIP으로 다운로드합니다",
+    "es": "Dividir según el tamaño indicado y descargar como ZIP",
+    "fr": "Découper selon la taille indiquée et télécharger au format ZIP",
+    "de": "Mit der angegebenen Größe aufteilen und als ZIP herunterladen",
+    "pt": "Dividir pelo tamanho especificado e baixar como ZIP"
+  },
+  "保持不变": {
+    "en": "Keep unchanged",
+    "ru": "Без изменений",
+    "ja": "変更しない",
+    "ko": "변경 없음",
+    "es": "Mantener sin cambios",
+    "fr": "Conserver inchangé",
+    "de": "Unverändert lassen",
+    "pt": "Manter inalterado"
+  },
+  "本地时区": {
+    "en": "local time zone",
+    "ru": "местный часовой пояс",
+    "ja": "ローカルタイムゾーン",
+    "ko": "현지 시간대",
+    "es": "zona horaria local",
+    "fr": "fuseau horaire local",
+    "de": "lokale Zeitzone",
+    "pt": "fuso horário local"
+  },
+  "边距（pt）": {
+    "en": "Margin (pt)",
+    "ru": "Отступ (пт)",
+    "ja": "余白（pt）",
+    "ko": "여백(pt)",
+    "es": "Margen (pt)",
+    "fr": "Marge (pt)",
+    "de": "Randabstand (pt)",
+    "pt": "Margem (pt)"
+  },
+  "编码修复、统计、加密与 Markdown": {
+    "en": "Encoding repair, statistics, encryption and Markdown",
+    "ru": "Исправление кодировки, статистика, шифрование и Markdown",
+    "ja": "エンコード修復、統計、暗号化、Markdown",
+    "ko": "인코딩 복구, 통계, 암호화 및 Markdown",
+    "es": "Reparación de codificación, estadísticas, cifrado y Markdown",
+    "fr": "Réparation d’encodage, statistiques, chiffrement et Markdown",
+    "de": "Kodierungsreparatur, Statistiken, Verschlüsselung und Markdown",
+    "pt": "Correção de codificação, estatísticas, criptografia e Markdown"
+  },
+  "表达式": {
+    "en": "Expression",
+    "ru": "Выражение",
+    "ja": "式",
+    "ko": "표현식",
+    "es": "Expresión",
+    "fr": "Expression",
+    "de": "Ausdruck",
+    "pt": "Expressão"
+  },
+  "表达式（5 或 6 字段）": {
+    "en": "Expression (5 or 6 fields)",
+    "ru": "Выражение (5 или 6 полей)",
+    "ja": "式 (5 または 6 フィールド)",
+    "ko": "표현식(5개 또는 6개 필드)",
+    "es": "Expresión (5 o 6 campos)",
+    "fr": "Expression (5 ou 6 champs)",
+    "de": "Ausdruck (5 oder 6 Felder)",
+    "pt": "Expressão (5 ou 6 campos)"
+  },
+  "表达式无效": {
+    "en": "Invalid expression",
+    "ru": "Недопустимое выражение",
+    "ja": "無効な式です",
+    "ko": "잘못된 표현",
+    "es": "Expresión no válida",
+    "fr": "Expression invalide",
+    "de": "Ungültiger Ausdruck",
+    "pt": "Expressão inválida"
+  },
+  "表格转换结果": {
+    "en": "Table conversion results",
+    "ru": "Результаты преобразования таблицы",
+    "ja": "テーブル変換結果",
+    "ko": "테이블 변환 결과",
+    "es": "Resultados de conversión de tablas",
+    "fr": "Résultats de la conversion des tableaux",
+    "de": "Ergebnisse der Tabellenkonvertierung",
+    "pt": "Resultados de conversão de tabela"
+  },
+  "不带 BOM": {
+    "en": "Without BOM",
+    "ru": "Без BOM",
+    "ja": "BOM なし",
+    "ko": "BOM 없음",
+    "es": "Sin BOM",
+    "fr": "Sans BOM",
+    "de": "Ohne BOM",
+    "pt": "Sem BOM"
+  },
+  "不添加": {
+    "en": "None",
+    "ru": "Нет",
+    "ja": "追加しない",
+    "ko": "추가 안 함",
+    "es": "Ninguno",
+    "fr": "Aucun",
+    "de": "Keine",
+    "pt": "Nenhum"
+  },
+  "不添加页码": {
+    "en": "Do not add page numbers",
+    "ru": "Не добавляйте номера страниц",
+    "ja": "ページ番号を追加しないでください",
+    "ko": "페이지 번호를 추가하지 마세요.",
+    "es": "No agregue números de página",
+    "fr": "Ne pas ajouter de numéros de page",
+    "de": "Fügen Sie keine Seitenzahlen hinzu",
+    "pt": "Não adicione números de página"
+  },
+  "步长无效": {
+    "en": "Invalid step size",
+    "ru": "Неверный размер шага",
+    "ja": "無効なステップサイズです",
+    "ko": "잘못된 단계 크기",
+    "es": "Tamaño de paso no válido",
+    "fr": "Taille de pas invalide",
+    "de": "Ungültige Schrittgröße",
+    "pt": "Tamanho de passo inválido"
+  },
+  "查找": {
+    "en": "Find",
+    "ru": "Находить",
+    "ja": "探す",
+    "ko": "찾다",
+    "es": "Encontrar",
+    "fr": "Trouver",
+    "de": "Finden",
+    "pt": "Encontrar"
+  },
+  "查找使用正则": {
+    "en": "Use regex for search",
+    "ru": "Использовать регулярное выражение",
+    "ja": "正規表現で検索",
+    "ko": "정규식으로 검색",
+    "es": "Usar expresión regular",
+    "fr": "Utiliser une expression régulière",
+    "de": "Regulären Ausdruck verwenden",
+    "pt": "Usar expressão regular"
+  },
+  "查找正则表达式无效": {
+    "en": "Invalid search regex",
+    "ru": "Недопустимое регулярное выражение для поиска",
+    "ja": "検索用の正規表現が無効です",
+    "ko": "검색 정규식이 유효하지 않습니다",
+    "es": "Expresión regular de búsqueda no válida",
+    "fr": "Expression régulière de recherche invalide",
+    "de": "Ungültiger regulärer Suchausdruck",
+    "pt": "Expressão regular de pesquisa inválida"
+  },
+  "大文件": {
+    "en": "large files",
+    "ru": "большие файлы",
+    "ja": "大きなファイル",
+    "ko": "대용량 파일",
+    "es": "archivos grandes",
+    "fr": "gros fichiers",
+    "de": "große Dateien",
+    "pt": "arquivos grandes"
+  },
+  "大小写": {
+    "en": "Letter case",
+    "ru": "Регистр",
+    "ja": "大文字・小文字",
+    "ko": "대소문자",
+    "es": "Mayúsculas y minúsculas",
+    "fr": "Casse des lettres",
+    "de": "Groß-/Kleinschreibung",
+    "pt": "Maiúsculas e minúsculas"
+  },
+  "带 BOM（Excel 友好）": {
+    "en": "With BOM (Excel-friendly)",
+    "ru": "С BOM (для Excel)",
+    "ja": "BOM あり（Excel 向け）",
+    "ko": "BOM 포함(Excel 호환)",
+    "es": "Con BOM (compatible con Excel)",
+    "fr": "Avec BOM (compatible Excel)",
+    "de": "Mit BOM (Excel-freundlich)",
+    "pt": "Com BOM (compatível com Excel)"
+  },
+  "单换行转为换行标签": {
+    "en": "Convert single newline to newline tag",
+    "ru": "Преобразование одной новой строки в тег новой строки",
+    "ja": "単一の改行を改行タグに変換する",
+    "ko": "단일 줄 바꿈을 줄 바꿈 태그로 변환",
+    "es": "Convertir una nueva línea única en una etiqueta de nueva línea",
+    "fr": "Convertir une seule nouvelle ligne en balise de nouvelle ligne",
+    "de": "Konvertieren Sie eine einzelne Newline in ein Newline-Tag",
+    "pt": "Converter nova linha única em tag de nova linha"
+  },
+  "单位": {
+    "en": "unit",
+    "ru": "единица",
+    "ja": "ユニット",
+    "ko": "단위",
+    "es": "unidad",
+    "fr": "unité",
+    "de": "Einheit",
+    "pt": "unidade"
+  },
+  "单文件超过 500 MB，请减小体积": {
+    "en": "Single file exceeds 500 MB, please reduce the size",
+    "ru": "Размер одного файла превышает 500 МБ, уменьшите размер.",
+    "ja": "1 つのファイルが 500 MB を超えています。サイズを減らしてください。",
+    "ko": "단일 파일이 500MB를 초과합니다. 크기를 줄여주세요.",
+    "es": "Un solo archivo supera los 500 MB; reduzca el tamaño",
+    "fr": "Un fichier unique dépasse 500 Mo, veuillez réduire la taille",
+    "de": "Eine einzelne Datei ist größer als 500 MB. Bitte reduzieren Sie die Größe",
+    "pt": "O arquivo único excede 500 MB, reduza o tamanho"
+  },
+  "导出 PNG 或 Windows ICO 图标，支持批量": {
+    "en": "Export PNG or Windows ICO icons, batch support",
+    "ru": "Экспорт значков PNG или Windows ICO, пакетная поддержка",
+    "ja": "PNG または Windows ICO アイコンのエクスポート、バッチ サポート",
+    "ko": "PNG 또는 Windows ICO 아이콘 내보내기, 일괄 지원",
+    "es": "Exporte iconos PNG o ICO de Windows, soporte por lotes",
+    "fr": "Exporter des icônes PNG ou Windows ICO, prise en charge par lots",
+    "de": "Exportieren Sie PNG- oder Windows-ICO-Symbole, Batch-Unterstützung",
+    "pt": "Exporte ícones PNG ou Windows ICO, suporte em lote"
+  },
+  "底部居中": {
+    "en": "center bottom",
+    "ru": "центр внизу",
+    "ja": "中央下",
+    "ko": "중앙 하단",
+    "es": "centro inferior",
+    "fr": "centre en bas",
+    "de": "Mitte unten",
+    "pt": "centro inferior"
+  },
+  "顶部居中": {
+    "en": "top center",
+    "ru": "вверху по центру",
+    "ja": "上部中央",
+    "ko": "상단 중앙",
+    "es": "centro superior",
+    "fr": "en haut au centre",
+    "de": "oben in der Mitte",
+    "pt": "centro superior"
+  },
+  "定时": {
+    "en": "timing",
+    "ru": "время",
+    "ja": "タイミング",
+    "ko": "타이밍",
+    "es": "momento",
+    "fr": "timing",
+    "de": "Timing",
+    "pt": "tempo"
+  },
+  "逗号": {
+    "en": "comma",
+    "ru": "запятая",
+    "ja": "コンマ",
+    "ko": "콤마",
+    "es": "coma",
+    "fr": "virgule",
+    "de": "Komma",
+    "pt": "vírgula"
+  },
+  "范围起点大于终点": {
+    "en": "The start point of the range is greater than the end point",
+    "ru": "Начальная точка диапазона больше конечной точки",
+    "ja": "範囲の開始点が終了点より大きいです",
+    "ko": "범위의 시작점이 끝점보다 큽니다.",
+    "es": "El punto inicial del rango es mayor que el punto final.",
+    "fr": "Le point de départ de la plage est supérieur au point final",
+    "de": "Der Startpunkt des Bereichs ist größer als der Endpunkt",
+    "pt": "O ponto inicial do intervalo é maior que o ponto final"
+  },
+  "范围无效": {
+    "en": "Invalid range",
+    "ru": "Неверный диапазон",
+    "ja": "無効な範囲",
+    "ko": "잘못된 범위",
+    "es": "Rango no válido",
+    "fr": "Plage invalide",
+    "de": "Ungültiger Bereich",
+    "pt": "Intervalo inválido"
+  },
+  "分": {
+    "en": "minute",
+    "ru": "мин",
+    "ja": "分",
+    "ko": "분",
+    "es": "min",
+    "fr": "min",
+    "de": "Minute",
+    "pt": "min"
+  },
+  "分号": {
+    "en": "semicolon",
+    "ru": "точка с запятой",
+    "ja": "セミコロン",
+    "ko": "세미콜론",
+    "es": "punto y coma",
+    "fr": "point-virgule",
+    "de": "Semikolon",
+    "pt": "ponto e vírgula"
+  },
+  "分片大小过小": {
+    "en": "Part size is too small",
+    "ru": "Размер части слишком мал",
+    "ja": "分割片のサイズが小さすぎます",
+    "ko": "분할 크기가 너무 작습니다",
+    "es": "El tamaño de cada parte es demasiado pequeño",
+    "fr": "La taille de chaque partie est trop petite",
+    "de": "Die Größe jedes Teils ist zu klein",
+    "pt": "O tamanho de cada parte é muito pequeno"
+  },
+  "分片结果": {
+    "en": "Split parts",
+    "ru": "Результаты разделения",
+    "ja": "分割結果",
+    "ko": "분할 결과",
+    "es": "Partes divididas",
+    "fr": "Parties découpées",
+    "de": "Aufgeteilte Teile",
+    "pt": "Partes divididas"
+  },
+  "复制 HTML": {
+    "en": "Copy HTML",
+    "ru": "Копировать HTML",
+    "ja": "HTMLをコピー",
+    "ko": "HTML 복사",
+    "es": "Copiar HTML",
+    "fr": "Copier le HTML",
+    "de": "HTML kopieren",
+    "pt": "Copiar HTML"
+  },
+  "复制结果": {
+    "en": "Copy results",
+    "ru": "Копировать результаты",
+    "ja": "結果をコピーする",
+    "ko": "결과 복사",
+    "es": "Copiar resultados",
+    "fr": "Copier les résultats",
+    "de": "Ergebnisse kopieren",
+    "pt": "Copiar resultados"
+  },
+  "个部件": {
+    "en": "items",
+    "ru": "элементов",
+    "ja": "件",
+    "ko": "개",
+    "es": "elementos",
+    "fr": "éléments",
+    "de": "Elemente",
+    "pt": "itens"
+  },
+  "个分片": {
+    "en": "parts",
+    "ru": "частей",
+    "ja": "分割片",
+    "ko": "분할 파일",
+    "es": "partes",
+    "fr": "parties",
+    "de": "Teildateien",
+    "pt": "partes"
+  },
+  "个元数据部件": {
+    "en": "metadata parts",
+    "ru": "частей метаданных",
+    "ja": "件のメタデータ",
+    "ko": "개의 메타데이터",
+    "es": "partes de metadatos",
+    "fr": "parties de métadonnées",
+    "de": "Metadatenteile",
+    "pt": "partes de metadados"
+  },
+  "工作表名称": {
+    "en": "Worksheet name",
+    "ru": "Имя листа",
+    "ja": "ワークシート名",
+    "ko": "워크시트 이름",
+    "es": "Nombre de la hoja de trabajo",
+    "fr": "Nom de la feuille de calcul",
+    "de": "Arbeitsblattname",
+    "pt": "Nome da planilha"
+  },
+  "关键字": {
+    "en": "Keywords",
+    "ru": "Ключевые слова",
+    "ja": "キーワード",
+    "ko": "키워드",
+    "es": "Palabras clave",
+    "fr": "Mots-clés",
+    "de": "Schlüsselwörter",
+    "pt": "Palavras-chave"
+  },
+  "关键字大小写": {
+    "en": "Keyword case",
+    "ru": "Регистр ключевых слов",
+    "ja": "キーワードの大文字・小文字",
+    "ko": "키워드 대소문자",
+    "es": "Mayúsculas y minúsculas de palabras clave",
+    "fr": "Casse des mots-clés",
+    "de": "Groß-/Kleinschreibung von Schlüsselwörtern",
+    "pt": "Maiúsculas e minúsculas de palavras-chave"
+  },
+  "关键字规范化、子句换行与括号缩进": {
+    "en": "Keyword normalization, clause wrapping, and bracket indentation",
+    "ru": "Нормализация ключевых слов, перенос предложений и отступы в скобках",
+    "ja": "キーワードの正規化、句の折り返し、括弧のインデント",
+    "ko": "키워드 정규화, 절 래핑 및 대괄호 들여쓰기",
+    "es": "Normalización de palabras clave, ajuste de cláusulas y sangría de corchetes",
+    "fr": "Normalisation des mots clés, renvoi à la ligne des clauses et indentation des crochets",
+    "de": "Schlüsselwortnormalisierung, Klauselumbruch und Klammereinzug",
+    "pt": "Normalização de palavras-chave, quebra automática de cláusulas e recuo de colchetes"
+  },
+  "规则": {
+    "en": "rule",
+    "ru": "правило",
+    "ja": "ルール",
+    "ko": "규칙",
+    "es": "regla",
+    "fr": "règle",
+    "de": "Regel",
+    "pt": "regra"
+  },
+  "含义": {
+    "en": "meaning",
+    "ru": "значение",
+    "ja": "意味",
+    "ko": "의미",
+    "es": "significado",
+    "fr": "signification",
+    "de": "Bedeutung",
+    "pt": "significado"
+  },
+  "合并后超过 500 MB，请减小总量": {
+    "en": "The combined size exceeds 500 MB, please reduce the total size.",
+    "ru": "Общий размер превышает 500 МБ. Уменьшите общий размер.",
+    "ja": "合計サイズが 500 MB を超えているため、合計サイズを減らしてください。",
+    "ko": "합쳐진 크기가 500MB를 초과합니다. 전체 크기를 줄여주세요.",
+    "es": "El tamaño combinado supera los 500 MB; reduzca el tamaño total.",
+    "fr": "La taille combinée dépasse 500 Mo, veuillez réduire la taille totale.",
+    "de": "Die Gesamtgröße überschreitet 500 MB. Bitte reduzieren Sie die Gesamtgröße.",
+    "pt": "O tamanho combinado excede 500 MB, reduza o tamanho total."
+  },
+  "合并结果": {
+    "en": "Merge results",
+    "ru": "Объединить результаты",
+    "ja": "結果をマージする",
+    "ko": "결과 병합",
+    "es": "Fusionar resultados",
+    "fr": "Fusionner les résultats",
+    "de": "Ergebnisse zusammenführen",
+    "pt": "Mesclar resultados"
+  },
+  "后缀": {
+    "en": "suffix",
+    "ru": "суффикс",
+    "ja": "サフィックス",
+    "ko": "접미사",
+    "es": "sufijo",
+    "fr": "suffixe",
+    "de": "Suffix",
+    "pt": "sufixo"
+  },
+  "互转": {
+    "en": "Mutual conversion",
+    "ru": "Взаимное преобразование",
+    "ja": "相互変換",
+    "ko": "상호 변환",
+    "es": "Conversión bidireccional",
+    "fr": "Conversion bidirectionnelle",
+    "de": "Gegenseitige Konvertierung",
+    "pt": "Conversão bidirecional"
+  },
+  "或直接粘贴文本": {
+    "en": "Or paste the text directly",
+    "ru": "Или вставьте текст напрямую",
+    "ja": "またはテキストを直接貼り付けます",
+    "ko": "아니면 텍스트를 직접 붙여넣으세요.",
+    "es": "O pega el texto directamente",
+    "fr": "Ou collez le texte directement",
+    "de": "Oder fügen Sie den Text direkt ein",
+    "pt": "Ou cole o texto diretamente"
+  },
+  "检测结果": {
+    "en": "Detection results",
+    "ru": "Результаты обнаружения",
+    "ja": "検出結果",
+    "ko": "검사 결과",
+    "es": "Resultados de la detección",
+    "fr": "Résultats de la détection",
+    "de": "Erkennungsergebnisse",
+    "pt": "Resultados da detecção"
+  },
+  "检测清单": {
+    "en": "Detection list",
+    "ru": "Список обнаруженных элементов",
+    "ja": "検出リスト",
+    "ko": "검사 목록",
+    "es": "Lista de elementos detectados",
+    "fr": "Liste des éléments détectés",
+    "de": "Liste der erkannten Elemente",
+    "pt": "Lista de itens detectados"
+  },
+  "建议按 .part001、.part002 顺序命名；单文件总量不超过 500 MB": {
+    "en": "Name parts .part001, .part002 in order; total size per file must not exceed 500 MB",
+    "ru": "Называйте части по порядку: .part001, .part002; общий размер одного файла не должен превышать 500 МБ",
+    "ja": "分割片は .part001、.part002 の順に命名してください。元ファイルは 500 MB 以内にしてください",
+    "ko": "분할 파일은 .part001, .part002 순서로 이름을 지정하세요. 원본 파일은 500MB 이하로 유지하세요",
+    "es": "Nombre las partes .part001, .part002 en orden; el archivo original no debe superar los 500 MB",
+    "fr": "Nommez les parties .part001, .part002 dans l’ordre ; le fichier original ne doit pas dépasser 500 Mo",
+    "de": "Teile der Reihe nach .part001, .part002 benennen; die Originaldatei darf 500 MB nicht überschreiten",
+    "pt": "Nomeie as partes .part001, .part002 em ordem; o arquivo original não deve exceder 500 MB"
+  },
+  "解码失败，请尝试其他源编码": {
+    "en": "Decoding failed, please try another source encoding",
+    "ru": "Не удалось декодировать, попробуйте другую исходную кодировку.",
+    "ja": "デコードに失敗しました。別のソース エンコードを試してください",
+    "ko": "디코딩에 실패했습니다. 다른 소스 인코딩을 시도해 보세요.",
+    "es": "Error al decodificar, intente con otra codificación fuente",
+    "fr": "Échec du décodage, veuillez essayer un autre encodage source",
+    "de": "Die Dekodierung ist fehlgeschlagen. Bitte versuchen Sie es mit einer anderen Quellkodierung",
+    "pt": "Falha na decodificação. Tente outra codificação de origem"
+  },
+  "解析并预测": {
+    "en": "Parse and predict",
+    "ru": "Разбирать и прогнозировать",
+    "ja": "解析して予測する",
+    "ko": "구문 분석 및 예측",
+    "es": "Analizar y predecir",
+    "fr": "Analyser et prédire",
+    "de": "Analysieren und vorhersagen",
+    "pt": "Analisar e prever"
+  },
+  "解析字段含义并预测未来执行时间": {
+    "en": "Parse field meanings and predict future execution times",
+    "ru": "Анализ значений полей и прогнозирование будущего времени выполнения",
+    "ja": "フィールドの意味を解析し、将来の実行時間を予測する",
+    "ko": "필드 의미를 구문 분석하고 향후 실행 시간을 예측합니다.",
+    "es": "Analizar significados de campos y predecir tiempos de ejecución futuros",
+    "fr": "Analyser la signification des champs et prédire les temps d'exécution futurs",
+    "de": "Analysieren Sie Feldbedeutungen und prognostizieren Sie zukünftige Ausführungszeiten",
+    "pt": "Analise os significados dos campos e preveja tempos de execução futuros"
+  },
+  "仅偶数页": {
+    "en": "Even-numbered pages only",
+    "ru": "Только четные страницы",
+    "ja": "偶数ページのみ",
+    "ko": "짝수 페이지만",
+    "es": "Sólo páginas pares",
+    "fr": "Pages paires uniquement",
+    "de": "Nur Seiten mit gerader Seitennummer",
+    "pt": "Somente páginas pares"
+  },
+  "仅奇数页": {
+    "en": "Odd pages only",
+    "ru": "Только нечетные страницы",
+    "ja": "奇数ページのみ",
+    "ko": "홀수 페이지만",
+    "es": "Sólo páginas impares",
+    "fr": "Pages impaires uniquement",
+    "de": "Nur ungerade Seiten",
+    "pt": "Apenas páginas ímpares"
+  },
+  "开始分割": {
+    "en": "Start splitting",
+    "ru": "Начать разделение",
+    "ja": "分割を開始する",
+    "ko": "분할 시작",
+    "es": "empezar a dividir",
+    "fr": "Commencer à diviser",
+    "de": "Beginnen Sie mit dem Teilen",
+    "pt": "Comece a dividir"
+  },
+  "开始合并": {
+    "en": "Start merging",
+    "ru": "Начать объединение",
+    "ja": "マージの開始",
+    "ko": "병합 시작",
+    "es": "Empezar a fusionar",
+    "fr": "Commencer à fusionner",
+    "de": "Beginnen Sie mit dem Zusammenführen",
+    "pt": "Comece a mesclar"
+  },
+  "开头": {
+    "en": "beginning",
+    "ru": "начало",
+    "ja": "始まり",
+    "ko": "시작",
+    "es": "comienzo",
+    "fr": "début",
+    "de": "Anfang",
+    "pt": "começo"
+  },
+  "可留空表示删除": {
+    "en": "Can be left blank to indicate deletion",
+    "ru": "Можно оставить пустым, чтобы указать на удаление",
+    "ja": "削除を示す場合は空白のままにすることができます",
+    "ko": "삭제를 나타내기 위해 비워 둘 수 있습니다.",
+    "es": "Se puede dejar en blanco para indicar eliminación",
+    "fr": "Peut être laissé vide pour indiquer la suppression",
+    "de": "Kann leer gelassen werden, um den Löschvorgang anzuzeigen",
+    "pt": "Pode ser deixado em branco para indicar exclusão"
+  },
+  "浏览器仅支持将旧编码解码为 UTF-8，不支持反向编码为 GBK；带 BOM 便于 Excel 正确识别中文": {
+    "en": "The browser only supports decoding the old encoding to UTF-8 and does not support reverse encoding to GBK; with BOM, Excel can correctly identify Chinese",
+    "ru": "Браузер поддерживает только декодирование старой кодировки в UTF-8 и не поддерживает обратное кодирование в GBK; с помощью спецификации Excel может правильно идентифицировать китайский язык.",
+    "ja": "ブラウザは、古いエンコードの UTF-8 へのデコードのみをサポートし、GBK への逆エンコードはサポートしません。 BOM を使用すると、Excel は中国語を正しく識別できます",
+    "ko": "브라우저는 UTF-8로의 이전 인코딩 디코딩만 지원하고 GBK로의 역방향 인코딩은 지원하지 않습니다. BOM을 사용하면 Excel에서 중국어를 올바르게 식별할 수 있습니다.",
+    "es": "El navegador solo admite la decodificación de la codificación anterior a UTF-8 y no admite la codificación inversa a GBK; con BOM, Excel puede identificar correctamente el chino",
+    "fr": "Le navigateur prend uniquement en charge le décodage de l'ancien codage en UTF-8 et ne prend pas en charge le codage inversé en GBK ; avec BOM, Excel peut identifier correctement le chinois",
+    "de": "Der Browser unterstützt nur die Dekodierung der alten Kodierung in UTF-8 und keine umgekehrte Kodierung in GBK; Mit BOM kann Excel Chinesisch korrekt identifizieren",
+    "pt": "O navegador suporta apenas a decodificação da codificação antiga para UTF-8 e não suporta codificação reversa para GBK; com BOM, o Excel pode identificar corretamente o chinês"
+  },
+  "浏览器无法直接改写磁盘上的文件名，请下载改名后的副本": {
+    "en": "The browser cannot directly rewrite the file name on the disk. Please download the renamed copy.",
+    "ru": "Браузер не может напрямую перезаписать имя файла на диске. Пожалуйста, загрузите переименованную копию.",
+    "ja": "ブラウザはディスク上のファイル名を直接書き換えることはできません。名前を変更したコピーをダウンロードしてください。",
+    "ko": "브라우저는 디스크의 파일 이름을 직접 다시 쓸 수 없습니다. 이름이 변경된 사본을 다운로드하십시오.",
+    "es": "El navegador no puede reescribir directamente el nombre del archivo en el disco. Descargue la copia renombrada.",
+    "fr": "Le navigateur ne peut pas réécrire directement le nom du fichier sur le disque. Veuillez télécharger la copie renommée.",
+    "de": "Der Browser kann den Dateinamen auf der Festplatte nicht direkt umschreiben. Bitte laden Sie die umbenannte Kopie herunter.",
+    "pt": "O navegador não pode reescrever diretamente o nome do arquivo no disco. Faça download da cópia renomeada."
+  },
+  "乱码": {
+    "en": "Garbled text",
+    "ru": "Искажённый текст",
+    "ja": "文字化け",
+    "ko": "깨진 글자",
+    "es": "Texto ilegible",
+    "fr": "Texte illisible",
+    "de": "Zeichensalat",
+    "pt": "Texto corrompido"
+  },
+  "每片大小": {
+    "en": "Size of each piece",
+    "ru": "Размер каждой детали",
+    "ja": "各ピースのサイズ",
+    "ko": "각 조각의 크기",
+    "es": "Tamaño de cada pieza",
+    "fr": "Taille de chaque pièce",
+    "de": "Größe jedes Stücks",
+    "pt": "Tamanho de cada peça"
+  },
+  "每天": {
+    "en": "every day",
+    "ru": "каждый день",
+    "ja": "毎日",
+    "ko": "매일",
+    "es": "cada día",
+    "fr": "tous les jours",
+    "de": "täglich",
+    "pt": "diariamente"
+  },
+  "每小时": {
+    "en": "Every hour",
+    "ru": "Каждый час",
+    "ja": "毎時",
+    "ko": "매시간",
+    "es": "Cada hora",
+    "fr": "Toutes les heures",
+    "de": "Jede Stunde",
+    "pt": "A cada hora"
+  },
+  "每月": {
+    "en": "Every month",
+    "ru": "Каждый месяц",
+    "ja": "毎月",
+    "ko": "매월",
+    "es": "Cada mes",
+    "fr": "Chaque mois",
+    "de": "Jeden Monat",
+    "pt": "Todo mês"
+  },
+  "每周": {
+    "en": "Every week",
+    "ru": "Каждую неделю",
+    "ja": "毎週",
+    "ko": "매주",
+    "es": "Cada semana",
+    "fr": "Chaque semaine",
+    "de": "Jede Woche",
+    "pt": "Toda semana"
+  },
+  "命名": {
+    "en": "name",
+    "ru": "имя",
+    "ja": "名前",
+    "ko": "이름",
+    "es": "nombre",
+    "fr": "nom",
+    "de": "Name",
+    "pt": "nome"
+  },
+  "命名风格转换": {
+    "en": "Naming style conversion",
+    "ru": "Преобразование стиля именования",
+    "ja": "命名スタイルの変換",
+    "ko": "명명 스타일 변환",
+    "es": "Conversión de estilos de nombres",
+    "fr": "Conversion du style de dénomination",
+    "de": "Konvertierung des Namensstils",
+    "pt": "Conversão de estilo de nomenclatura"
+  },
+  "命名规则": {
+    "en": "Naming rules",
+    "ru": "Правила именования",
+    "ja": "命名規則",
+    "ko": "명명 규칙",
+    "es": "reglas de nomenclatura",
+    "fr": "Règles de dénomination",
+    "de": "Benennungsregeln",
+    "pt": "Regras de nomenclatura"
+  },
+  "末尾": {
+    "en": "end",
+    "ru": "конец",
+    "ja": "終わり",
+    "ko": "끝",
+    "es": "fin",
+    "fr": "fin",
+    "de": "Ende",
+    "pt": "fim"
+  },
+  "目标风格": {
+    "en": "target style",
+    "ru": "целевой стиль",
+    "ja": "ターゲットスタイル",
+    "ko": "대상 스타일",
+    "es": "estilo objetivo",
+    "fr": "style cible",
+    "de": "Zielstil",
+    "pt": "estilo de destino"
+  },
+  "内置字体不含中文字形，页眉与页脚仅支持英文字母、数字与常用符号；页码为纯数字不受影响": {
+    "en": "The built-in font does not contain Chinese glyphs. The header and footer only support English letters, numbers and common symbols; the page number is purely numeric and will not be affected.",
+    "ru": "Встроенный шрифт не содержит китайских глифов. Верхний и нижний колонтитулы поддерживают только английские буквы, цифры и общие символы; номер страницы является чисто числовым и не будет затронут.",
+    "ja": "内蔵フォントには中国語のグリフは含まれません。ヘッダーとフッターは英語の文字、数字、一般的な記号のみをサポートします。ページ番号は純粋に数値であり、影響を受けません。",
+    "ko": "내장 글꼴에는 중국어 문자가 포함되어 있지 않습니다. 머리글과 바닥글은 영문, 숫자, 일반 기호만 지원합니다. 페이지 번호는 순전히 숫자이므로 영향을 받지 않습니다.",
+    "es": "La fuente incorporada no contiene glifos chinos. El encabezado y el pie de página solo admiten letras, números y símbolos comunes en inglés; el número de página es puramente numérico y no se verá afectado.",
+    "fr": "La police intégrée ne contient pas de glyphes chinois. L'en-tête et le pied de page ne prennent en charge que les lettres, chiffres et symboles courants en anglais ; le numéro de page est purement numérique et ne sera pas affecté.",
+    "de": "Die integrierte Schriftart enthält keine chinesischen Glyphen. Die Kopf- und Fußzeile unterstützen nur englische Buchstaben, Zahlen und gängige Symbole; Die Seitenzahl ist rein numerisch und wird nicht beeinflusst.",
+    "pt": "A fonte interna não contém glifos chineses. O cabeçalho e o rodapé suportam apenas letras, números e símbolos comuns em inglês; o número da página é puramente numérico e não será afetado."
+  },
+  "批量按规则重命名，下载改名后的副本": {
+    "en": "Rename in batches according to rules and download the renamed copy",
+    "ru": "Переименуйте пакетно в соответствии с правилами и загрузите переименованную копию.",
+    "ja": "ルールに従って名前をバッチで変更し、名前を変更したコピーをダウンロードします",
+    "ko": "규칙에 따라 일괄적으로 이름을 변경하고 이름이 변경된 사본을 다운로드하세요.",
+    "es": "Cambie el nombre en lotes según las reglas y descargue la copia renombrada",
+    "fr": "Renommez par lots selon les règles et téléchargez la copie renommée",
+    "de": "Benennen Sie stapelweise gemäß den Regeln um und laden Sie die umbenannte Kopie herunter",
+    "pt": "Renomeie em lotes de acordo com as regras e baixe a cópia renomeada"
+  },
+  "批量添加页码、页眉或页脚，支持奇偶页范围": {
+    "en": "Add page numbers, headers or footers in batches, supporting odd and even page ranges",
+    "ru": "Добавляйте номера страниц, верхние и нижние колонтитулы пакетно, поддерживая нечетные и четные диапазоны страниц.",
+    "ja": "ページ番号、ヘッダーまたはフッターをバッチで追加し、奇数および偶数のページ範囲をサポートします",
+    "ko": "홀수 및 짝수 페이지 범위를 지원하여 페이지 번호, 머리글 또는 바닥글을 일괄 추가합니다.",
+    "es": "Agregue números de página, encabezados o pies de página en lotes, admitiendo rangos de páginas pares e impares",
+    "fr": "Ajoutez des numéros de page, des en-têtes ou des pieds de page par lots, en prenant en charge les plages de pages paires et impaires.",
+    "de": "Fügen Sie Seitenzahlen, Kopf- und Fußzeilen stapelweise hinzu und unterstützen Sie dabei ungerade und gerade Seitenbereiche",
+    "pt": "Adicione números de páginas, cabeçalhos ou rodapés em lotes, suportando intervalos de páginas pares e ímpares"
+  },
+  "匹配值": {
+    "en": "match value",
+    "ru": "значение соответствия",
+    "ja": "値の一致",
+    "ko": "일치 값",
+    "es": "valor de coincidencia",
+    "fr": "valeur de correspondance",
+    "de": "Übereinstimmungswert",
+    "pt": "valor de correspondência"
+  },
+  "起始序号": {
+    "en": "Start number",
+    "ru": "Начальный номер",
+    "ja": "開始番号",
+    "ko": "시작 번호",
+    "es": "Número inicial",
+    "fr": "Numéro de départ",
+    "de": "Startnummer",
+    "pt": "Número inicial"
+  },
+  "起始页码": {
+    "en": "Starting page number",
+    "ru": "Номер стартовой страницы",
+    "ja": "開始ページ番号",
+    "ko": "시작 페이지 번호",
+    "es": "Número de página inicial",
+    "fr": "Numéro de la page de démarrage",
+    "de": "Anfangsseitenzahl",
+    "pt": "Número da página inicial"
+  },
+  "前缀": {
+    "en": "prefix",
+    "ru": "префикс",
+    "ja": "接頭語",
+    "ko": "접두사",
+    "es": "prefijo",
+    "fr": "préfixe",
+    "de": "Präfix",
+    "pt": "prefixo"
+  },
+  "切片": {
+    "en": "Split",
+    "ru": "Нарезка",
+    "ja": "分割",
+    "ko": "분할",
+    "es": "Dividir",
+    "fr": "Découpage",
+    "de": "Aufteilen",
+    "pt": "Dividir"
+  },
+  "清除元数据": {
+    "en": "Clear metadata",
+    "ru": "Очистить метаданные",
+    "ja": "メタデータのクリア",
+    "ko": "메타데이터 지우기",
+    "es": "Borrar metadatos",
+    "fr": "Effacer les métadonnées",
+    "de": "Metadaten löschen",
+    "pt": "Limpar metadados"
+  },
+  "请先格式化": {
+    "en": "Please format first",
+    "ru": "Пожалуйста, сначала отформатируйте",
+    "ja": "最初にフォーマットしてください",
+    "ko": "먼저 포맷해주세요",
+    "es": "Por favor formatee primero",
+    "fr": "Veuillez d'abord formater",
+    "de": "Bitte formatieren Sie es zuerst",
+    "pt": "Formate primeiro"
+  },
+  "请先解析": {
+    "en": "Please parse first",
+    "ru": "Пожалуйста, сначала разберите",
+    "ja": "最初に解析してください",
+    "ko": "먼저 분석해 보세요.",
+    "es": "Por favor analice primero",
+    "fr": "Veuillez d'abord analyser",
+    "de": "Bitte zuerst analysieren",
+    "pt": "Por favor, analise primeiro"
+  },
+  "请先添加分片文件": {
+    "en": "Please add the split parts first",
+    "ru": "Сначала добавьте части файла",
+    "ja": "先に分割ファイルを追加してください",
+    "ko": "먼저 분할 파일을 추가하세요",
+    "es": "Agregue primero las partes divididas",
+    "fr": "Ajoutez d’abord les parties découpées",
+    "de": "Bitte fügen Sie zuerst die Teildateien hinzu",
+    "pt": "Adicione primeiro as partes divididas"
+  },
+  "请先选择文件": {
+    "en": "Please select a file first",
+    "ru": "Пожалуйста, сначала выберите файл",
+    "ja": "最初にファイルを選択してください",
+    "ko": "먼저 파일을 선택해주세요",
+    "es": "Por favor seleccione un archivo primero",
+    "fr": "Veuillez d'abord sélectionner un fichier",
+    "de": "Bitte wählen Sie zunächst eine Datei aus",
+    "pt": "Selecione um arquivo primeiro"
+  },
+  "请先转换": {
+    "en": "Please convert first",
+    "ru": "Пожалуйста, сначала конвертируйте",
+    "ja": "まず変換してください",
+    "ko": "먼저 변환해주세요",
+    "es": "Por favor convierta primero",
+    "fr": "Veuillez d'abord convertir",
+    "de": "Bitte zuerst konvertieren",
+    "pt": "Por favor converta primeiro"
+  },
+  "全部大写": {
+    "en": "all caps",
+    "ru": "все заглавные буквы",
+    "ja": "すべて大文字",
+    "ko": "모두 대문자",
+    "es": "todas las mayúsculas",
+    "fr": "toutes en majuscules",
+    "de": "alles in Großbuchstaben",
+    "pt": "todas em maiúsculas"
+  },
+  "全部小写": {
+    "en": "all lowercase",
+    "ru": "все строчные буквы",
+    "ja": "すべて小文字",
+    "ko": "모두 소문자",
+    "es": "todo en minúsculas",
+    "fr": "tout en minuscules",
+    "de": "alles kleingeschrieben",
+    "pt": "tudo em minúsculas"
+  },
+  "日": {
+    "en": "Day",
+    "ru": "День",
+    "ja": "日",
+    "ko": "일",
+    "es": "Día",
+    "fr": "Jour",
+    "de": "Tag",
+    "pt": "Dia"
+  },
+  "如 _final": {
+    "en": "e.g. _final",
+    "ru": "например, _final",
+    "ja": "例: _final",
+    "ko": "예: _final",
+    "es": "p. ej. _final",
+    "fr": "ex. _final",
+    "de": "z. B. _final",
+    "pt": "ex.: _final"
+  },
+  "如 IMG_": {
+    "en": "Such as IMG_",
+    "ru": "Такие как IMG_",
+    "ja": "IMG_ など",
+    "ko": "IMG_와 같은",
+    "es": "Como IMG_",
+    "fr": "Tel que IMG_",
+    "de": "Wie IMG_",
+    "pt": "Como IMG_"
+  },
+  "生成完整 HTML 文档": {
+    "en": "Generate full HTML document",
+    "ru": "Создать полный HTML-документ",
+    "ja": "完全な HTML ドキュメントを生成する",
+    "ko": "전체 HTML 문서 생성",
+    "es": "Generar documento HTML completo",
+    "fr": "Générer un document HTML complet",
+    "de": "Generieren Sie ein vollständiges HTML-Dokument",
+    "pt": "Gere documento HTML completo"
+  },
+  "时": {
+    "en": "hour",
+    "ru": "час",
+    "ja": "時間",
+    "ko": "시간",
+    "es": "hora",
+    "fr": "heure",
+    "de": "Stunde",
+    "pt": "hora"
+  },
+  "首字母大写": {
+    "en": "Capitalize first letter",
+    "ru": "Сделать первую букву заглавной",
+    "ja": "最初の文字を大文字にする",
+    "ko": "첫 글자를 대문자로 하세요",
+    "es": "Poner en mayúscula la primera letra",
+    "fr": "Mettre la première lettre en majuscule",
+    "de": "Den ersten Buchstaben groß schreiben",
+    "pt": "Capitalizar a primeira letra"
+  },
+  "输出": {
+    "en": "Output",
+    "ru": "Вывод",
+    "ja": "出力",
+    "ko": "출력",
+    "es": "Salida",
+    "fr": "Sortie",
+    "de": "Ausgabe",
+    "pt": "Saída"
+  },
+  "输入 Markdown": {
+    "en": "Enter Markdown",
+    "ru": "Введите Markdown",
+    "ja": "Markdown を入力",
+    "ko": "Markdown 입력",
+    "es": "Introduzca Markdown",
+    "fr": "Saisissez le Markdown",
+    "de": "Markdown eingeben",
+    "pt": "Insira Markdown"
+  },
+  "输入 SQL": {
+    "en": "Enter SQL",
+    "ru": "Введите SQL",
+    "ja": "SQLを入力してください",
+    "ko": "SQL을 입력하세요",
+    "es": "Introduzca SQL",
+    "fr": "Entrez SQL",
+    "de": "Geben Sie SQL ein",
+    "pt": "Digite SQL"
+  },
+  "输入标识符（每行一个）": {
+    "en": "Enter identifiers (one per line)",
+    "ru": "Введите идентификаторы (по одному в строке)",
+    "ja": "識別子を入力します (1 行に 1 つ)",
+    "ko": "식별자를 입력하세요(한 줄에 하나씩).",
+    "es": "Introduzca identificadores (uno por línea)",
+    "fr": "Saisissez les identifiants (un par ligne)",
+    "de": "Geben Sie Bezeichner ein (einen pro Zeile)",
+    "pt": "Insira identificadores (um por linha)"
+  },
+  "数值超出允许范围": {
+    "en": "Value is outside the allowed range",
+    "ru": "Значение находится за пределами допустимого диапазона",
+    "ja": "値が許容範囲外です",
+    "ko": "값이 허용 범위를 벗어났습니다.",
+    "es": "El valor está fuera del rango permitido",
+    "fr": "La valeur est en dehors de la plage autorisée",
+    "de": "Der Wert liegt außerhalb des zulässigen Bereichs",
+    "pt": "O valor está fora do intervalo permitido"
+  },
+  "缩进空格": {
+    "en": "indent spaces",
+    "ru": "отступы",
+    "ja": "インデントスペース",
+    "ko": "들여쓰기 공백",
+    "es": "espacios de sangría",
+    "fr": "espaces de retrait",
+    "de": "Leerzeichen einrücken",
+    "pt": "recuar espaços"
+  },
+  "替换为": {
+    "en": "Replace with",
+    "ru": "Заменить на",
+    "ja": "と置き換えます",
+    "ko": "다음으로 교체",
+    "es": "Reemplazar con",
+    "fr": "Remplacer par",
+    "de": "Ersetzen durch",
+    "pt": "Substitua por"
+  },
+  "添加修改日期前缀": {
+    "en": "Add modified date prefix",
+    "ru": "Добавить измененный префикс даты",
+    "ja": "変更された日付のプレフィックスを追加する",
+    "ko": "수정된 날짜 접두어 추가",
+    "es": "Agregar prefijo de fecha de modificación",
+    "fr": "Ajouter un préfixe de date modifié",
+    "de": "Präfix für geändertes Datum hinzufügen",
+    "pt": "Adicionar prefixo de data modificado"
+  },
+  "添加页码、页眉或页脚，支持批量": {
+    "en": "Add page numbers, headers or footers, support batches",
+    "ru": "Добавляйте номера страниц, верхние и нижние колонтитулы, поддерживайте пакеты",
+    "ja": "ページ番号、ヘッダーまたはフッターを追加し、バッチをサポートします",
+    "ko": "페이지 번호, 머리글 또는 바닥글 추가, 배치 지원",
+    "es": "Agregue números de página, encabezados o pies de página, admita lotes",
+    "fr": "Ajoutez des numéros de page, des en-têtes ou des pieds de page, prenez en charge les lots",
+    "de": "Fügen Sie Seitenzahlen, Kopf- oder Fußzeilen hinzu und unterstützen Sie Stapel",
+    "pt": "Adicione números de página, cabeçalhos ou rodapés, suporte a lotes"
+  },
+  "图标转换结果": {
+    "en": "Icon conversion results",
+    "ru": "Результаты преобразования значков",
+    "ja": "アイコン変換結果",
+    "ko": "아이콘 변환 결과",
+    "es": "Resultados de conversión de iconos",
+    "fr": "Résultats de la conversion des icônes",
+    "de": "Ergebnisse der Symbolkonvertierung",
+    "pt": "Resultados de conversão de ícone"
+  },
+  "拖入 CSV / XLSX / XLS 文件，或点击选择": {
+    "en": "Drag in a CSV/XLSX/XLS file or click to select",
+    "ru": "Перетащите файл CSV/XLSX/XLS или щелкните, чтобы выбрать.",
+    "ja": "CSV/XLSX/XLS ファイルをドラッグするか、クリックして選択します",
+    "ko": "CSV/XLSX/XLS 파일을 드래그하거나 클릭하여 선택하세요.",
+    "es": "Arrastre un archivo CSV/XLSX/XLS o haga clic para seleccionar",
+    "fr": "Faites glisser un fichier CSV/XLSX/XLS ou cliquez pour sélectionner",
+    "de": "Ziehen Sie eine CSV/XLSX/XLS-Datei hinein oder klicken Sie, um sie auszuwählen",
+    "pt": "Arraste um arquivo CSV/XLSX/XLS ou clique para selecionar"
+  },
+  "拖入 DOCX / XLSX / PPTX 文件，或点击选择": {
+    "en": "Drag in DOCX / XLSX / PPTX file or click to select",
+    "ru": "Перетащите файл DOCX/XLSX/PPTX или щелкните, чтобы выбрать.",
+    "ja": "DOCX / XLSX / PPTX ファイルをドラッグするか、クリックして選択します",
+    "ko": "DOCX / XLSX / PPTX 파일을 드래그하거나 클릭하여 선택하세요.",
+    "es": "Arrastre el archivo DOCX / XLSX / PPTX o haga clic para seleccionar",
+    "fr": "Faites glisser le fichier DOCX / XLSX / PPTX ou cliquez pour sélectionner",
+    "de": "Ziehen Sie die DOCX-/XLSX-/PPTX-Datei hinein oder klicken Sie, um sie auszuwählen",
+    "pt": "Arraste o arquivo DOCX / XLSX / PPTX ou clique para selecionar"
+  },
+  "拖入 PDF 文件，或点击选择": {
+    "en": "Drag in a PDF file, or click to select",
+    "ru": "Перетащите PDF-файл или нажмите, чтобы выбрать",
+    "ja": "PDF ファイルをドラッグするか、クリックして選択します",
+    "ko": "PDF 파일을 드래그하거나 클릭하여 선택하세요",
+    "es": "Arrastre un archivo PDF o haga clic para seleccionar",
+    "fr": "Faites glisser un fichier PDF ou cliquez pour sélectionner",
+    "de": "PDF-Datei hineinziehen oder zum Auswählen klicken",
+    "pt": "Arraste um arquivo PDF ou clique para selecionar"
+  },
+  "拖入 SVG 文件，或点击选择": {
+    "en": "Drag in an SVG file, or click to select",
+    "ru": "Перетащите файл SVG или щелкните, чтобы выбрать",
+    "ja": "SVG ファイルをドラッグするか、クリックして選択します",
+    "ko": "SVG 파일을 드래그하거나 클릭하여 선택하세요.",
+    "es": "Arrastre un archivo SVG o haga clic para seleccionar",
+    "fr": "Faites glisser un fichier SVG ou cliquez pour sélectionner",
+    "de": "Ziehen Sie eine SVG-Datei hinein oder klicken Sie, um sie auszuwählen",
+    "pt": "Arraste um arquivo SVG ou clique para selecionar"
+  },
+  "拖入文本文件，或点击选择": {
+    "en": "Drag in a text file, or click to select",
+    "ru": "Перетащите текстовый файл или нажмите, чтобы выбрать",
+    "ja": "テキスト ファイルをドラッグするか、クリックして選択します",
+    "ko": "텍스트 파일을 드래그하거나 클릭하여 선택하세요",
+    "es": "Arrastre un archivo de texto o haga clic para seleccionar",
+    "fr": "Faites glisser un fichier texte ou cliquez pour sélectionner",
+    "de": "Textdatei hineinziehen oder zum Auswählen klicken",
+    "pt": "Arraste um arquivo de texto ou clique para selecionar"
+  },
+  "拖入要分割的文件，或点击选择": {
+    "en": "Drag in the files you want to split, or click to select",
+    "ru": "Перетащите файлы, которые хотите разделить, или щелкните, чтобы выбрать",
+    "ja": "分割したいファイルをドラッグするか、クリックして選択します",
+    "ko": "분할하려는 파일을 드래그하거나 클릭하여 선택하세요.",
+    "es": "Arrastre los archivos que desea dividir o haga clic para seleccionar",
+    "fr": "Faites glisser les fichiers que vous souhaitez diviser ou cliquez pour sélectionner",
+    "de": "Ziehen Sie die Dateien hinein, die Sie teilen möchten, oder klicken Sie, um sie auszuwählen",
+    "pt": "Arraste os arquivos que deseja dividir ou clique para selecionar"
+  },
+  "驼峰": {
+    "en": "camelCase",
+    "ru": "camelCase",
+    "ja": "キャメルケース",
+    "ko": "카멜 케이스",
+    "es": "camelCase",
+    "fr": "camelCase",
+    "de": "camelCase",
+    "pt": "camelCase"
+  },
+  "驼峰、下划线、短横线等标识符风格互转": {
+    "en": "Convert between camelCase, snake_case, kebab-case and other identifier styles",
+    "ru": "Преобразование между camelCase, snake_case, kebab-case и другими стилями идентификаторов",
+    "ja": "camelCase・snake_case・kebab-case などの識別子スタイルを相互変換",
+    "ko": "camelCase, snake_case, kebab-case 등 식별자 스타일 상호 변환",
+    "es": "Conversión entre camelCase, snake_case, kebab-case y otros estilos de identificadores",
+    "fr": "Conversion entre camelCase, snake_case, kebab-case et autres styles d’identifiants",
+    "de": "Umwandlung zwischen camelCase, snake_case, kebab-case und weiteren Bezeichnerstilen",
+    "pt": "Conversão entre camelCase, snake_case, kebab-case e outros estilos de identificadores"
+  },
+  "未发现元数据部件": {
+    "en": "No metadata parts found",
+    "ru": "Части метаданных не обнаружены",
+    "ja": "メタデータは検出されませんでした",
+    "ko": "메타데이터를 찾을 수 없습니다",
+    "es": "No se encontraron partes de metadatos",
+    "fr": "Aucune partie de métadonnées détectée",
+    "de": "Keine Metadatenteile gefunden",
+    "pt": "Nenhuma parte de metadados encontrada"
+  },
+  "未来执行时间": {
+    "en": "future execution time",
+    "ru": "будущее время выполнения",
+    "ja": "将来の実行時間",
+    "ko": "미래 실행 시간",
+    "es": "tiempo de ejecución futuro",
+    "fr": "temps d'exécution futur",
+    "de": "zukünftiger Ausführungszeitpunkt",
+    "pt": "tempo de execução futuro"
+  },
+  "文本编码转换": {
+    "en": "Text encoding conversion",
+    "ru": "Преобразование кодировки текста",
+    "ja": "テキストエンコーディングの変換",
+    "ko": "텍스트 인코딩 변환",
+    "es": "Conversión de codificación de texto",
+    "fr": "Conversion d'encodage de texte",
+    "de": "Konvertierung der Textkodierung",
+    "pt": "Conversão de codificação de texto"
+  },
+  "文件超过 50 MB": {
+    "en": "File exceeds 50 MB",
+    "ru": "Размер файла превышает 50 МБ",
+    "ja": "ファイルが50MBを超えています",
+    "ko": "파일이 50MB를 초과합니다.",
+    "es": "El archivo supera los 50 MB",
+    "fr": "Le fichier dépasse 50 Mo",
+    "de": "Die Datei ist größer als 50 MB",
+    "pt": "O arquivo excede 50 MB"
+  },
+  "文件分割": {
+    "en": "file splitting",
+    "ru": "разделение файлов",
+    "ja": "ファイルの分割",
+    "ko": "파일 분할",
+    "es": "división de archivos",
+    "fr": "fractionnement de fichiers",
+    "de": "Dateiaufteilung",
+    "pt": "divisão de arquivo"
+  },
+  "文件分割与合并": {
+    "en": "File splitting and merging",
+    "ru": "Разделение и объединение файлов",
+    "ja": "ファイルの分割と結合",
+    "ko": "파일 분할 및 병합",
+    "es": "División y fusión de archivos",
+    "fr": "Fractionnement et fusion de fichiers",
+    "de": "Aufteilen und Zusammenführen von Dateien",
+    "pt": "Divisão e mesclagem de arquivos"
+  },
+  "文件合并": {
+    "en": "File merge",
+    "ru": "Объединение файлов",
+    "ja": "ファイルのマージ",
+    "ko": "파일 병합",
+    "es": "Fusión de archivos",
+    "fr": "Fusion de fichiers",
+    "de": "Dateizusammenführung",
+    "pt": "Mesclagem de arquivos"
+  },
+  "文件批量重命名": {
+    "en": "Batch rename files",
+    "ru": "Пакетное переименование файлов",
+    "ja": "ファイルの一括リネーム",
+    "ko": "파일 일괄 이름 바꾸기",
+    "es": "Renombrar archivos por lotes",
+    "fr": "Renommer des fichiers par lots",
+    "de": "Dateien stapelweise umbenennen",
+    "pt": "Renomear arquivos em lote"
+  },
+  "无": {
+    "en": "None",
+    "ru": "Нет",
+    "ja": "なし",
+    "ko": "없음",
+    "es": "Ninguno",
+    "fr": "Aucun",
+    "de": "Keine",
+    "pt": "Nenhum"
+  },
+  "无法解析数值": {
+    "en": "Unable to parse numeric value",
+    "ru": "Невозможно проанализировать числовое значение",
+    "ja": "数値を解析できません",
+    "ko": "숫자 값을 구문 분석할 수 없습니다.",
+    "es": "No se puede analizar el valor numérico",
+    "fr": "Impossible d'analyser la valeur numérique",
+    "de": "Numerischer Wert kann nicht analysiert werden",
+    "pt": "Não foi possível analisar o valor numérico"
+  },
+  "无损剥离核心属性、公司信息、自定义属性与缩略图": {
+    "en": "Losslessly strip core attributes, company information, custom attributes and thumbnails",
+    "ru": "Удаление основных атрибутов, информации о компании, пользовательских атрибутов и миниатюр без потерь.",
+    "ja": "コア属性、企業情報、カスタム属性、サムネイルをロスなく削除します",
+    "ko": "핵심 속성, 회사 정보, 사용자 정의 속성 및 썸네일을 무손실 제거",
+    "es": "Elimina sin pérdidas los atributos principales, la información de la empresa, los atributos personalizados y las miniaturas",
+    "fr": "Supprimez sans perte les attributs principaux, les informations sur l'entreprise, les attributs personnalisés et les vignettes",
+    "de": "Entfernen Sie verlustfrei Kernattribute, Unternehmensinformationen, benutzerdefinierte Attribute und Miniaturansichten",
+    "pt": "Remova sem perdas atributos principais, informações da empresa, atributos personalizados e miniaturas"
+  },
+  "无损移除 DOCX / XLSX / PPTX 的作者、公司与自定义属性": {
+    "en": "Losslessly remove author, company and custom attributes from DOCX / XLSX / PPTX",
+    "ru": "Без потерь удалите автор, компанию и пользовательские атрибуты из DOCX / XLSX / PPTX.",
+    "ja": "DOCX / XLSX / PPTX から作成者、会社、およびカスタム属性をロスレスに削除します",
+    "ko": "DOCX/XLSX/PPTX에서 작성자, 회사 및 사용자 정의 속성을 손실 없이 제거합니다.",
+    "es": "Elimine sin pérdidas los atributos personalizados, de autor y de empresa de DOCX/XLSX/PPTX",
+    "fr": "Supprimez sans perte les attributs d'auteur, d'entreprise et personnalisés de DOCX / XLSX / PPTX",
+    "de": "Entfernen Sie verlustfrei Autoren-, Firmen- und benutzerdefinierte Attribute aus DOCX/XLSX/PPTX",
+    "pt": "Remova sem perdas atributos de autor, empresa e personalizados de DOCX / XLSX / PPTX"
+  },
+  "下划线": {
+    "en": "snake_case",
+    "ru": "snake_case",
+    "ja": "スネークケース",
+    "ko": "스네이크 케이스",
+    "es": "snake_case",
+    "fr": "snake_case",
+    "de": "snake_case",
+    "pt": "snake_case"
+  },
+  "下载 HTML": {
+    "en": "Download HTML",
+    "ru": "Скачать HTML",
+    "ja": "HTMLをダウンロード",
+    "ko": "HTML 다운로드",
+    "es": "Descargar HTML",
+    "fr": "Télécharger HTML",
+    "de": "Laden Sie HTML herunter",
+    "pt": "Baixar HTML"
+  },
+  "项处理失败": {
+    "en": "items failed",
+    "ru": "элементов не обработано",
+    "ja": "件の処理に失敗",
+    "ko": "개 처리 실패",
+    "es": "elementos fallidos",
+    "fr": "éléments échoués",
+    "de": "Elemente fehlgeschlagen",
+    "pt": "itens falharam"
+  },
+  "星期": {
+    "en": "Day of week",
+    "ru": "День недели",
+    "ja": "曜日",
+    "ko": "요일",
+    "es": "Día de la semana",
+    "fr": "Jour de la semaine",
+    "de": "Wochentag",
+    "pt": "Dia da semana"
+  },
+  "需要 5 或 6 个字段": {
+    "en": "Requires 5 or 6 fields",
+    "ru": "Требуется 5 или 6 полей",
+    "ja": "5 つまたは 6 つのフィールドが必要です",
+    "ko": "5개 또는 6개의 필드가 필요합니다.",
+    "es": "Requiere 5 o 6 campos",
+    "fr": "Nécessite 5 ou 6 champs",
+    "de": "Erfordert 5 oder 6 Felder",
+    "pt": "Requer 5 ou 6 campos"
+  },
+  "序号": {
+    "en": "Sequence number",
+    "ru": "Порядковый номер",
+    "ja": "連番",
+    "ko": "일련번호",
+    "es": "Número secuencial",
+    "fr": "Numéro séquentiel",
+    "de": "Laufnummer",
+    "pt": "Número sequencial"
+  },
+  "序号位数": {
+    "en": "Number of digits",
+    "ru": "Количество цифр",
+    "ja": "桁数",
+    "ko": "자릿수",
+    "es": "Número de dígitos",
+    "fr": "Nombre de chiffres",
+    "de": "Anzahl der Ziffern",
+    "pt": "Número de dígitos"
+  },
+  "序号位置": {
+    "en": "Number position",
+    "ru": "Позиция номера",
+    "ja": "番号の位置",
+    "ko": "번호 위치",
+    "es": "Posición del número",
+    "fr": "Position du numéro",
+    "de": "Position der Nummer",
+    "pt": "Posição do número"
+  },
+  "选择文件或粘贴文本": {
+    "en": "Select file or paste text",
+    "ru": "Выбрать файл или вставить текст",
+    "ja": "ファイルを選択するかテキストを貼り付けます",
+    "ko": "파일 선택 또는 텍스트 붙여넣기",
+    "es": "Seleccionar archivo o pegar texto",
+    "fr": "Sélectionnez un fichier ou collez du texte",
+    "de": "Datei auswählen oder Text einfügen",
+    "pt": "Selecione o arquivo ou cole o texto"
+  },
+  "压缩、转换、裁剪与图标生成": {
+    "en": "Compression, conversion, cropping and icon generation",
+    "ru": "Сжатие, преобразование, обрезка и создание значков",
+    "ja": "圧縮、変換、トリミング、アイコン生成",
+    "ko": "압축, 변환, 자르기 및 아이콘 생성",
+    "es": "Compresión, conversión, recorte y generación de iconos",
+    "fr": "Compression, conversion, recadrage et génération d’icônes",
+    "de": "Komprimierung, Konvertierung, Zuschneiden und Symbolgenerierung",
+    "pt": "Compressão, conversão, corte e geração de ícones"
+  },
+  "要替换的文本": {
+    "en": "text to replace",
+    "ru": "текст для замены",
+    "ja": "置き換えるテキスト",
+    "ko": "바꿀 텍스트",
+    "es": "texto para reemplazar",
+    "fr": "texte à remplacer",
+    "de": "Text zum Ersetzen",
+    "pt": "texto para substituir"
+  },
+  "页脚": {
+    "en": "Footer",
+    "ru": "Нижний колонтитул",
+    "ja": "フッター",
+    "ko": "바닥글",
+    "es": "Pie de página",
+    "fr": "Pied de page",
+    "de": "Fußzeile",
+    "pt": "Rodapé"
+  },
+  "页脚文字（仅 ASCII）": {
+    "en": "Footer text (ASCII only)",
+    "ru": "Текст нижнего колонтитула (только ASCII)",
+    "ja": "フッターテキスト (ASCII のみ)",
+    "ko": "바닥글 텍스트(ASCII만 해당)",
+    "es": "Texto de pie de página (solo ASCII)",
+    "fr": "Texte de pied de page (ASCII uniquement)",
+    "de": "Fußzeilentext (nur ASCII)",
+    "pt": "Texto do rodapé (somente ASCII)"
+  },
+  "页码格式": {
+    "en": "Page number format",
+    "ru": "Формат номера страницы",
+    "ja": "ページ番号の形式",
+    "ko": "페이지 번호 형식",
+    "es": "Formato de número de página",
+    "fr": "Format du numéro de page",
+    "de": "Seitenzahlenformat",
+    "pt": "Formato do número da página"
+  },
+  "页码结果": {
+    "en": "Page number results",
+    "ru": "Результаты номеров страниц",
+    "ja": "ページ番号の結果",
+    "ko": "페이지 번호 결과",
+    "es": "Resultados del número de página",
+    "fr": "Résultats du numéro de page",
+    "de": "Seitenzahl-Ergebnisse",
+    "pt": "Resultados de número de página"
+  },
+  "页码位置": {
+    "en": "Page number position",
+    "ru": "Позиция номера страницы",
+    "ja": "ページ番号の位置",
+    "ko": "페이지 번호 위치",
+    "es": "Posición del número de página",
+    "fr": "Position du numéro de page",
+    "de": "Position der Seitenzahl",
+    "pt": "Posição do número da página"
+  },
+  "页码与文字设置": {
+    "en": "Page number and text settings",
+    "ru": "Номер страницы и настройки текста",
+    "ja": "ページ番号とテキストの設定",
+    "ko": "페이지 번호 및 텍스트 설정",
+    "es": "Número de página y configuración de texto",
+    "fr": "Numéro de page et paramètres de texte",
+    "de": "Seitenzahl- und Texteinstellungen",
+    "pt": "Número de página e configurações de texto"
+  },
+  "页眉": {
+    "en": "Header",
+    "ru": "Верхний колонтитул",
+    "ja": "ヘッダー",
+    "ko": "머리글",
+    "es": "Encabezado",
+    "fr": "En-tête",
+    "de": "Kopfzeile",
+    "pt": "Cabeçalho"
+  },
+  "页眉文字（仅 ASCII）": {
+    "en": "Header text (ASCII only)",
+    "ru": "Текст заголовка (только ASCII)",
+    "ja": "ヘッダーテキスト (ASCII のみ)",
+    "ko": "헤더 텍스트(ASCII에만 해당)",
+    "es": "Texto del encabezado (solo ASCII)",
+    "fr": "Texte d'en-tête (ASCII uniquement)",
+    "de": "Kopfzeilentext (nur ASCII)",
+    "pt": "Texto do cabeçalho (somente ASCII)"
+  },
+  "页眉与页脚仅支持 ASCII 字符": {
+    "en": "Headers and footers only support ASCII characters",
+    "ru": "Верхние и нижние колонтитулы поддерживают только символы ASCII.",
+    "ja": "ヘッダーとフッターは ASCII 文字のみをサポートします",
+    "ko": "머리글과 바닥글은 ASCII 문자만 지원합니다.",
+    "es": "Los encabezados y pies de página solo admiten caracteres ASCII",
+    "fr": "Les en-têtes et pieds de page ne prennent en charge que les caractères ASCII",
+    "de": "Kopf- und Fußzeilen unterstützen nur ASCII-Zeichen",
+    "pt": "Cabeçalhos e rodapés suportam apenas caracteres ASCII"
+  },
+  "已按规则生成改名副本": {
+    "en": "A renamed copy has been generated according to the rules",
+    "ru": "Переименованная копия создана в соответствии с правилами.",
+    "ja": "ルールに従って名前変更されたコピーが生成されました",
+    "ko": "규칙에 따라 이름이 변경된 사본이 생성되었습니다.",
+    "es": "Se ha generado una copia renombrada según las reglas.",
+    "fr": "Une copie renommée a été générée selon les règles",
+    "de": "Gemäß den Regeln wurde eine umbenannte Kopie erstellt",
+    "pt": "Uma cópia renomeada foi gerada de acordo com as regras"
+  },
+  "已按顺序合并": {
+    "en": "Merged in order",
+    "ru": "Объединено по порядку",
+    "ja": "順番に統合しました",
+    "ko": "순서대로 병합됨",
+    "es": "Fusionado en orden",
+    "fr": "Fusionné dans l'ordre",
+    "de": "Der Reihe nach zusammengeführt",
+    "pt": "Mesclado em ordem"
+  },
+  "已分割为": {
+    "en": "Split into",
+    "ru": "Разделено на",
+    "ja": "分割しました",
+    "ko": "분할했습니다",
+    "es": "Dividido en",
+    "fr": "Découpé en",
+    "de": "Aufgeteilt in",
+    "pt": "Dividido em"
+  },
+  "已添加页码或页眉页脚": {
+    "en": "Page numbers or headers and footers have been added",
+    "ru": "Добавлены номера страниц или верхние и нижние колонтитулы.",
+    "ja": "ページ番号またはヘッダーとフッターが追加されました",
+    "ko": "페이지 번호 또는 머리글과 바닥글이 추가되었습니다.",
+    "es": "Se han agregado números de página o encabezados y pies de página.",
+    "fr": "Des numéros de page ou des en-têtes et pieds de page ont été ajoutés",
+    "de": "Seitenzahlen bzw. Kopf- und Fußzeilen wurden hinzugefügt",
+    "pt": "Números de página ou cabeçalhos e rodapés foram adicionados"
+  },
+  "已跳过非 Office 文件": {
+    "en": "Non-Office files skipped",
+    "ru": "Файлы, не относящиеся к Office, пропускаются.",
+    "ja": "Office 以外のファイルはスキップされました",
+    "ko": "Office가 아닌 파일은 건너뛰었습니다.",
+    "es": "Archivos que no son de Office omitidos",
+    "fr": "Fichiers non Office ignorés",
+    "de": "Nicht-Office-Dateien wurden übersprungen",
+    "pt": "Arquivos que não são do Office foram ignorados"
+  },
+  "已跳过非 SVG 文件": {
+    "en": "Non-SVG files skipped",
+    "ru": "Файлы, отличные от SVG, пропускаются.",
+    "ja": "非SVGファイルはスキップされる",
+    "ko": "SVG가 아닌 파일은 건너뛰었습니다.",
+    "es": "Se omitieron archivos que no son SVG",
+    "fr": "Fichiers non SVG ignorés",
+    "de": "Nicht-SVG-Dateien wurden übersprungen",
+    "pt": "Arquivos não SVG ignorados"
+  },
+  "已完成 CSV 与 Excel 互转": {
+    "en": "CSV and Excel conversion completed",
+    "ru": "Преобразование CSV и Excel завершено",
+    "ja": "CSV と Excel の相互変換が完了しました",
+    "ko": "CSV와 Excel 상호 변환 완료",
+    "es": "Conversión bidireccional CSV ↔ Excel completada",
+    "fr": "Conversion bidirectionnelle CSV ↔ Excel terminée",
+    "de": "CSV↔Excel-Konvertierung abgeschlossen",
+    "pt": "Conversão bidirecional CSV ↔ Excel concluída"
+  },
+  "已完成 SVG 转换": {
+    "en": "SVG conversion completed",
+    "ru": "Преобразование SVG завершено",
+    "ja": "SVG変換が完了しました",
+    "ko": "SVG 변환 완료",
+    "es": "Conversión SVG completada",
+    "fr": "Conversion SVG terminée",
+    "de": "SVG-Konvertierung abgeschlossen",
+    "pt": "Conversão SVG concluída"
+  },
+  "应用并下载": {
+    "en": "Apply and download",
+    "ru": "Применить и скачать",
+    "ja": "適用してダウンロード",
+    "ko": "적용 및 다운로드",
+    "es": "Aplicar y descargar",
+    "fr": "Appliquer et télécharger",
+    "de": "Anwenden und herunterladen",
+    "pt": "Aplicar e baixar"
+  },
+  "预测": {
+    "en": "predict",
+    "ru": "предсказывать",
+    "ja": "予測する",
+    "ko": "예측하다",
+    "es": "predecir",
+    "fr": "prédire",
+    "de": "vorhersagen",
+    "pt": "prever"
+  },
+  "预测次数": {
+    "en": "Number of upcoming runs",
+    "ru": "Количество предстоящих запусков",
+    "ja": "今後の実行回数",
+    "ko": "향후 실행 횟수",
+    "es": "Número de próximas ejecuciones",
+    "fr": "Nombre de prochaines exécutions",
+    "de": "Anzahl der nächsten Ausführungen",
+    "pt": "Número de próximas execuções"
+  },
+  "预览仅显示前 20000 字符，下载包含全部内容": {
+    "en": "Preview only shows first 20,000 characters, download includes full content",
+    "ru": "В предварительном просмотре отображаются только первые 20 000 символов, загрузка включает полный контент.",
+    "ja": "プレビューには最初の 20,000 文字のみが表示され、ダウンロードには完全なコンテンツが含まれます",
+    "ko": "미리보기에는 처음 20,000자만 표시되며 다운로드에는 전체 콘텐츠가 포함됩니다.",
+    "es": "La vista previa solo muestra los primeros 20.000 caracteres, la descarga incluye el contenido completo",
+    "fr": "L'aperçu n'affiche que les 20 000 premiers caractères, le téléchargement inclut le contenu complet",
+    "de": "In der Vorschau werden nur die ersten 20.000 Zeichen angezeigt. Der Download umfasst den gesamten Inhalt",
+    "pt": "A visualização mostra apenas os primeiros 20.000 caracteres, o download inclui o conteúdo completo"
+  },
+  "预览与下载": {
+    "en": "Preview and download",
+    "ru": "Предварительный просмотр и загрузка",
+    "ja": "プレビューとダウンロード",
+    "ko": "미리보기 및 다운로드",
+    "es": "Vista previa y descarga",
+    "fr": "Aperçu et téléchargement",
+    "de": "Vorschau und Download",
+    "pt": "Visualizar e baixar"
+  },
+  "元数据清除结果": {
+    "en": "Metadata cleanup results",
+    "ru": "Результаты очистки метаданных",
+    "ja": "メタデータのクリーンアップ結果",
+    "ko": "메타데이터 정리 결과",
+    "es": "Resultados de la limpieza de metadatos",
+    "fr": "Résultats du nettoyage des métadonnées",
+    "de": "Ergebnisse der Metadatenbereinigung",
+    "pt": "Resultados da limpeza de metadados"
+  },
+  "源编码": {
+    "en": "Source encoding",
+    "ru": "Исходная кодировка",
+    "ja": "ソースエンコーディング",
+    "ko": "소스 인코딩",
+    "es": "Codificación fuente",
+    "fr": "Encodage source",
+    "de": "Quellkodierung",
+    "pt": "Codificação de origem"
+  },
+  "月": {
+    "en": "Month",
+    "ru": "Месяц",
+    "ja": "月",
+    "ko": "월",
+    "es": "Mes",
+    "fr": "Mois",
+    "de": "Monat",
+    "pt": "Mês"
+  },
+  "月份": {
+    "en": "month",
+    "ru": "месяц",
+    "ja": "月",
+    "ko": "월",
+    "es": "mes",
+    "fr": "mois",
+    "de": "Monat",
+    "pt": "mês"
+  },
+  "在此粘贴 Markdown 文本": {
+    "en": "Paste Markdown text here",
+    "ru": "Вставьте сюда текст Markdown",
+    "ja": "ここにマークダウン テキストを貼り付けます",
+    "ko": "여기에 마크다운 텍스트를 붙여넣으세요.",
+    "es": "Pegue el texto de Markdown aquí",
+    "fr": "Collez le texte Markdown ici",
+    "de": "Markdown-Text hier einfügen",
+    "pt": "Cole o texto do Markdown aqui"
+  },
+  "在此粘贴需要修复编码的文本": {
+    "en": "Paste text whose encoding needs repair here",
+    "ru": "Вставьте сюда текст с повреждённой кодировкой",
+    "ja": "エンコードを修復したいテキストをここに貼り付けます",
+    "ko": "인코딩을 복구할 텍스트를 여기에 붙여넣으세요",
+    "es": "Pegue aquí el texto cuya codificación necesita reparación",
+    "fr": "Collez ici le texte dont l’encodage doit être réparé",
+    "de": "Fügen Sie hier Text ein, dessen Kodierung repariert werden muss",
+    "pt": "Cole aqui o texto cuja codificação precisa ser corrigida"
+  },
+  "整点": {
+    "en": "On the hour",
+    "ru": "В час",
+    "ja": "正時に",
+    "ko": "정시에",
+    "es": "a la hora",
+    "fr": "À l'heure",
+    "de": "Zur vollen Stunde",
+    "pt": "Na hora"
+  },
+  "正在加载表格引擎…": {
+    "en": "Loading spreadsheet engine…",
+    "ru": "Загрузка движка таблиц…",
+    "ja": "表計算エンジンを読み込み中…",
+    "ko": "스프레드시트 엔진 로드 중…",
+    "es": "Cargando motor de hojas de cálculo…",
+    "fr": "Chargement du moteur de tableurs…",
+    "de": "Tabellen-Engine wird geladen…",
+    "pt": "Carregando motor de planilhas…"
+  },
+  "正在检测…": {
+    "en": "Detecting…",
+    "ru": "Обнаружение…",
+    "ja": "検出中…",
+    "ko": "검사 중…",
+    "es": "Detectando…",
+    "fr": "Détection…",
+    "de": "Erkennung…",
+    "pt": "Detectando…"
+  },
+  "支持 * , - / ? 与月份/星期缩写；支持 @daily 等别名；日与周同时指定时按 OR 匹配；按本地时区计算": {
+    "en": "Supports * , - / ? and month/day-of-week abbreviations; aliases like @daily; when both day-of-month and day-of-week are set, either match triggers (OR); times are calculated in the local time zone",
+    "ru": "Поддерживаются * , - / ?, сокращения месяцев и дней недели; псевдонимы вроде @daily; если указаны и день месяца, и день недели, срабатывает любое совпадение (ИЛИ); время рассчитывается по местному часовому поясу",
+    "ja": "* , - / ? および月・曜日の省略形に対応；@daily などの別名に対応；日と曜日の両方を指定した場合はいずれかに一致すれば実行（OR）；ローカルタイムゾーンで計算します",
+    "ko": "* , - / ? 및 월·요일 약어 지원; @daily 같은 별칭 지원; 일과 요일을 모두 지정하면 둘 중 하나라도 일치할 때 실행(OR); 현지 시간대 기준으로 계산합니다",
+    "es": "Admite * , - / ? y abreviaturas de mes y día de la semana; alias como @daily; si se indican día del mes y día de la semana, se ejecuta cuando coincide cualquiera (OR); se calcula en la zona horaria local",
+    "fr": "Prend en charge * , - / ? et les abréviations de mois et de jour de la semaine ; alias comme @daily ; si le jour du mois et le jour de la semaine sont définis, l’une ou l’autre correspondance déclenche l’exécution (OU) ; calculé dans le fuseau horaire local",
+    "de": "Unterstützt * , - / ? sowie Monats- und Wochentagsabkürzungen; Aliase wie @daily; wenn Tag des Monats und Wochentag beide gesetzt sind, genügt eine Übereinstimmung (ODER); Berechnung in der lokalen Zeitzone",
+    "pt": "Suporta * , - / ? e abreviações de mês e dia da semana; aliases como @daily; quando dia do mês e dia da semana são definidos, qualquer correspondência executa (OR); cálculo no fuso horário local"
+  },
+  "支持 GBK / GB18030 / Big5 / Shift_JIS / EUC-KR 转 UTF-8": {
+    "en": "Support GBK / GB18030 / Big5 / Shift_JIS / EUC-KR to UTF-8",
+    "ru": "Поддержка GBK/GB18030/Big5/Shift_JIS/EUC-KR в UTF-8",
+    "ja": "GBK / GB18030 / Big5 / Shift_JIS / EUC-KRからUTF-8をサポート",
+    "ko": "GBK / GB18030 / Big5 / Shift_JIS / EUC-KR에서 UTF-8까지 지원",
+    "es": "Compatible con GBK / GB18030 / Big5 / Shift_JIS / EUC-KR a UTF-8",
+    "fr": "Prise en charge de GBK/GB18030/Big5/Shift_JIS/EUC-KR vers UTF-8",
+    "de": "Unterstützt GBK / GB18030 / Big5 / Shift_JIS / EUC-KR bis UTF-8",
+    "pt": "Suporte GBK/GB18030/Big5/Shift_JIS/EUC-KR para UTF-8"
+  },
+  "制表符": {
+    "en": "tab character",
+    "ru": "символ табуляции",
+    "ja": "タブ文字",
+    "ko": "탭 문자",
+    "es": "carácter de tabulación",
+    "fr": "caractère de tabulation",
+    "de": "Tabulatorzeichen",
+    "pt": "caractere de tabulação"
+  },
+  "重命名、分割合并与 ZIP 打包解包": {
+    "en": "Rename, split, merge, and ZIP pack/unpack",
+    "ru": "Переименование, разделение, объединение и ZIP-архивация",
+    "ja": "リネーム、分割・結合、ZIP 圧縮・解凍",
+    "ko": "이름 바꾸기, 분할·병합, ZIP 압축·해제",
+    "es": "Renombrar, dividir, fusionar y empaquetar/desempaquetar ZIP",
+    "fr": "Renommer, diviser, fusionner et empaqueter/décompresser ZIP",
+    "de": "Umbenennen, Aufteilen, Zusammenführen und ZIP packen/entpacken",
+    "pt": "Renomear, dividir, mesclar e compactar/descompactar ZIP"
+  },
+  "重命名结果": {
+    "en": "Renamed files",
+    "ru": "Переименованные файлы",
+    "ja": "リネーム結果",
+    "ko": "이름 변경 결과",
+    "es": "Archivos renombrados",
+    "fr": "Fichiers renommés",
+    "de": "Umbenannte Dateien",
+    "pt": "Arquivos renomeados"
+  },
+  "周": {
+    "en": "Day of week",
+    "ru": "День недели",
+    "ja": "曜日",
+    "ko": "요일",
+    "es": "Día de la semana",
+    "fr": "Jour de la semaine",
+    "de": "Wochentag",
+    "pt": "Dia da semana"
+  },
+  "转换并预览": {
+    "en": "Convert and preview",
+    "ru": "Преобразование и предварительный просмотр",
+    "ja": "変換してプレビューする",
+    "ko": "변환 및 미리보기",
+    "es": "Convertir y obtener vista previa",
+    "fr": "Convertir et prévisualiser",
+    "de": "Konvertieren und Vorschau anzeigen",
+    "pt": "Converter e visualizar"
+  },
+  "字段": {
+    "en": "Field",
+    "ru": "Поле",
+    "ja": "フィールド",
+    "ko": "필드",
+    "es": "Campo",
+    "fr": "Champ",
+    "de": "Feld",
+    "pt": "Campo"
+  },
+  "字段包含空项": {
+    "en": "Field contains empty entries",
+    "ru": "Поле содержит пустые записи",
+    "ja": "フィールドに空のエントリが含まれています",
+    "ko": "필드에 빈 항목이 있습니다.",
+    "es": "El campo contiene entradas vacías",
+    "fr": "Le champ contient des entrées vides",
+    "de": "Das Feld enthält leere Einträge",
+    "pt": "O campo contém entradas vazias"
+  },
+  "字段无有效值": {
+    "en": "Field has no valid value",
+    "ru": "Поле не имеет допустимого значения",
+    "ja": "フィールドに有効な値がありません",
+    "ko": "필드에 유효한 값이 없습니다.",
+    "es": "El campo no tiene valor válido",
+    "fr": "Le champ n'a pas de valeur valide",
+    "de": "Das Feld hat keinen gültigen Wert",
+    "pt": "O campo não tem valor válido"
+  },
+  "自动检测编码": {
+    "en": "Automatically detect encoding",
+    "ru": "Автоматически определять кодировку",
+    "ja": "エンコーディングを自動的に検出する",
+    "ko": "인코딩 자동 감지",
+    "es": "Detectar codificación automáticamente",
+    "fr": "Détecter automatiquement l'encodage",
+    "de": "Codierung automatisch erkennen",
+    "pt": "Detectar codificação automaticamente"
+  },
+  "Cron 表达式": {
+    "en": "Cron expression",
+    "ru": "Выражение Cron",
+    "ja": "Cron 式",
+    "ko": "Cron 표현식",
+    "es": "Expresión cron",
+    "fr": "Expression Cron",
+    "de": "Cron-Ausdruck",
+    "pt": "Expressão Cron"
+  },
+  "Cron 表达式解析": {
+    "en": "Cron expression parsing",
+    "ru": "Разбор выражений Cron",
+    "ja": "Cron 式の解析",
+    "ko": "크론 표현 구문 분석",
+    "es": "Análisis de expresiones cron",
+    "fr": "Analyse d'expression Cron",
+    "de": "Parsen von Cron-Ausdrücken",
+    "pt": "Análise de expressão Cron"
+  },
+  "CSV ↔ Excel 互转": {
+    "en": "CSV ↔ Excel conversion",
+    "ru": "Преобразование CSV ↔ Excel",
+    "ja": "CSV ↔ Excel 変換",
+    "ko": "CSV ⇔ 엑셀 변환",
+    "es": "Conversión CSV ↔ Excel",
+    "fr": "Conversion CSV ↔ Excel",
+    "de": "CSV ↔ Excel-Konvertierung",
+    "pt": "Conversão CSV ↔ Excel"
+  },
+  "CSV 分隔符": {
+    "en": "CSV delimiter",
+    "ru": "CSV-разделитель",
+    "ja": "CSV区切り文字",
+    "ko": "CSV 구분 기호",
+    "es": "Delimitador CSV",
+    "fr": "Délimiteur CSV",
+    "de": "CSV-Trennzeichen",
+    "pt": "Delimitador CSV"
+  },
+  "CSV 输出 BOM": {
+    "en": "CSV output BOM",
+    "ru": "BOM в CSV",
+    "ja": "CSV 出力 BOM",
+    "ko": "CSV 출력 BOM",
+    "es": "BOM de salida CSV",
+    "fr": "BOM de sortie CSV",
+    "de": "CSV-Ausgabe-BOM",
+    "pt": "BOM de saída CSV"
+  },
+  "CSV 与 Excel 双向互转，支持批量与多工作表": {
+    "en": "Two-way conversion between CSV and Excel, supporting batches and multiple worksheets",
+    "ru": "Двустороннее преобразование между CSV и Excel, поддержка пакетов и нескольких листов.",
+    "ja": "CSV と Excel 間の双方向変換、バッチと複数のワークシートをサポート",
+    "ko": "CSV와 Excel 간의 양방향 변환, 배치 및 다중 워크시트 지원",
+    "es": "Conversión bidireccional entre CSV y Excel, compatible con lotes y múltiples hojas de trabajo",
+    "fr": "Conversion bidirectionnelle entre CSV et Excel, prenant en charge les lots et plusieurs feuilles de calcul",
+    "de": "Bidirektionale Konvertierung zwischen CSV und Excel, unterstützt Stapel und mehrere Arbeitsblätter",
+    "pt": "Conversão bidirecional entre CSV e Excel, suportando lotes e múltiplas planilhas"
+  },
+  "CSV 与 XLSX 双向批量转换，支持多工作表": {
+    "en": "Bidirectional batch conversion of CSV and XLSX, supporting multiple worksheets",
+    "ru": "Двунаправленное пакетное преобразование CSV и XLSX с поддержкой нескольких листов.",
+    "ja": "CSV と XLSX の双方向バッチ変換、複数のワークシートをサポート",
+    "ko": "여러 워크시트를 지원하는 CSV 및 XLSX의 양방향 일괄 변환",
+    "es": "Conversión por lotes bidireccional de CSV y XLSX, compatible con múltiples hojas de trabajo",
+    "fr": "Conversion par lots bidirectionnelle de CSV et XLSX, prenant en charge plusieurs feuilles de calcul",
+    "de": "Bidirektionale Stapelkonvertierung von CSV und XLSX mit Unterstützung mehrerer Arbeitsblätter",
+    "pt": "Conversão em lote bidirecional de CSV e XLSX, suportando múltiplas planilhas"
+  },
+  "GBK / Big5 / Shift_JIS 等旧编码修复为 UTF-8": {
+    "en": "Repair legacy GBK / Big5 / Shift_JIS text to UTF-8",
+    "ru": "Исправление старых кодировок GBK / Big5 / Shift_JIS в UTF-8",
+    "ja": "GBK / Big5 / Shift_JIS などの旧エンコーディングを UTF-8 に修復",
+    "ko": "GBK / Big5 / Shift_JIS 등 이전 인코딩을 UTF-8로 복구",
+    "es": "Reparar textos en codificaciones antiguas GBK / Big5 / Shift_JIS a UTF-8",
+    "fr": "Réparer les anciens encodages GBK / Big5 / Shift_JIS vers UTF-8",
+    "de": "Alte Kodierungen wie GBK / Big5 / Shift_JIS nach UTF-8 reparieren",
+    "pt": "Corrigir codificações antigas GBK / Big5 / Shift_JIS para UTF-8"
+  },
+  "HTML 预览": {
+    "en": "HTML preview",
+    "ru": "Предварительный просмотр HTML",
+    "ja": "HTMLプレビュー",
+    "ko": "HTML 미리보기",
+    "es": "Vista previa HTML",
+    "fr": "Aperçu HTML",
+    "de": "HTML-Vorschau",
+    "pt": "Visualização HTML"
+  },
+  "ICO 内置 16/32/48/64/128/256 像素 PNG 图标；SVG 引用的外部图片或字体受安全策略限制不会加载": {
+    "en": "ICO built-in 16/32/48/64/128/256 pixel PNG icon; external images or fonts referenced by SVG will not be loaded due to security policy restrictions",
+    "ru": "Встроенный в ICO значок PNG размером 16/32/48/64/128/256 пикселей; внешние изображения или шрифты, на которые ссылается SVG, не будут загружены из-за ограничений политики безопасности.",
+    "ja": "ICO 内蔵 16/32/48/64/128/256 ピクセル PNG アイコン; SVG によって参照される外部画像またはフォントは、セキュリティ ポリシーの制限によりロードされません",
+    "ko": "ICO 내장 16/32/48/64/128/256 픽셀 PNG 아이콘; SVG에서 참조하는 외부 이미지나 글꼴은 보안 정책 제한으로 인해 로드되지 않습니다.",
+    "es": "ICO incorporado icono PNG de 16/32/48/64/128/256 píxeles; Las imágenes o fuentes externas a las que hace referencia SVG no se cargarán debido a restricciones de la política de seguridad.",
+    "fr": "Icône PNG 16/32/48/64/128/256 pixels intégrée à l'ICO ; les images ou polices externes référencées par SVG ne seront pas chargées en raison de restrictions de politique de sécurité",
+    "de": "ICO integriertes 16/32/48/64/128/256 Pixel PNG-Symbol; Externe Bilder oder Schriftarten, auf die SVG verweist, werden aufgrund von Sicherheitsrichtlinienbeschränkungen nicht geladen",
+    "pt": "Ícone PNG integrado de 16/32/48/64/128/256 pixels do ICO; imagens externas ou fontes referenciadas por SVG não serão carregadas devido a restrições de política de segurança"
+  },
+  "Markdown 转 HTML": {
+    "en": "Markdown to HTML",
+    "ru": "Markdown в HTML",
+    "ja": "Markdown から HTML へ",
+    "ko": "Markdown을 HTML로",
+    "es": "Markdown a HTML",
+    "fr": "Markdown vers HTML",
+    "de": "Markdown zu HTML",
+    "pt": "Markdown para HTML"
+  },
+  "Office 元数据清除": {
+    "en": "Office metadata cleanup",
+    "ru": "Очистка метаданных Office",
+    "ja": "Office メタデータのクリーンアップ",
+    "ko": "Office 메타데이터 정리",
+    "es": "Limpieza de metadatos de Office",
+    "fr": "Nettoyage des métadonnées Office",
+    "de": "Bereinigung von Office-Metadaten",
+    "pt": "Limpeza de metadados do Office"
+  },
+  "PDF 添加页码": {
+    "en": "Add page numbers to PDF",
+    "ru": "Добавить номера страниц в PDF",
+    "ja": "PDF にページ番号を追加する",
+    "ko": "PDF에 페이지 번호 추가",
+    "es": "Agregar números de página a PDF",
+    "fr": "Ajouter des numéros de page au PDF",
+    "de": "Fügen Sie Seitenzahlen zu PDF hinzu",
+    "pt": "Adicione números de página ao PDF"
+  },
+  "PNG 尺寸（px）": {
+    "en": "PNG size (px)",
+    "ru": "Размер PNG (px)",
+    "ja": "PNG サイズ (px)",
+    "ko": "PNG 크기(px)",
+    "es": "Tamaño PNG (px)",
+    "fr": "Taille PNG (px)",
+    "de": "PNG-Größe (px)",
+    "pt": "Tamanho PNG (px)"
+  },
+  "SQL 格式化": {
+    "en": "SQL formatting",
+    "ru": "Форматирование SQL",
+    "ja": "SQL フォーマット",
+    "ko": "SQL 포맷팅",
+    "es": "Formatear SQL",
+    "fr": "Formatage SQL",
+    "de": "SQL formatieren",
+    "pt": "Formatar SQL"
+  },
+  "SVG 转 PNG 或 Windows 多尺寸 ICO 图标": {
+    "en": "SVG to PNG or Windows multi-size ICO icons",
+    "ru": "SVG в PNG или значки ICO разных размеров для Windows",
+    "ja": "SVG から PNG または Windows のマルチサイズ ICO アイコン",
+    "ko": "SVG에서 PNG 또는 Windows 다중 크기 ICO 아이콘",
+    "es": "SVG a PNG o iconos ICO de varios tamaños de Windows",
+    "fr": "Icônes ICO multi-tailles SVG en PNG ou Windows",
+    "de": "SVG-zu-PNG- oder Windows-ICO-Symbole in mehreren Größen",
+    "pt": "SVG para PNG ou ícones ICO de vários tamanhos do Windows"
+  },
+  "SVG 转 PNG/ICO": {
+    "en": "SVG to PNG/ICO",
+    "ru": "SVG в PNG/ICO",
+    "ja": "SVGからPNG/ICOへ",
+    "ko": "SVG에서 PNG/ICO로",
+    "es": "SVG a PNG/ICO",
+    "fr": "SVG en PNG/ICO",
+    "de": "SVG zu PNG/ICO",
+    "pt": "SVG para PNG/ICO"
+  },
+  "UTF-8（带 BOM）": {
+    "en": "UTF-8 (with BOM)",
+    "ru": "UTF-8 (с BOM)",
+    "ja": "UTF-8（BOM あり）",
+    "ko": "UTF-8(BOM 포함)",
+    "es": "UTF-8 (con BOM)",
+    "fr": "UTF-8 (avec BOM)",
+    "de": "UTF-8 (mit BOM)",
+    "pt": "UTF-8 (com BOM)"
+  },
+  "UTF-8（无 BOM）": {
+    "en": "UTF-8 (without BOM)",
+    "ru": "UTF-8 (без BOM)",
+    "ja": "UTF-8（BOM なし）",
+    "ko": "UTF-8(BOM 없음)",
+    "es": "UTF-8 (sin BOM)",
+    "fr": "UTF-8 (sans BOM)",
+    "de": "UTF-8 (ohne BOM)",
+    "pt": "UTF-8 (sem BOM)"
+  },
+  "或": {
+    "en": "or",
+    "ru": "или",
+    "ja": "または",
+    "ko": "또는",
+    "es": "o",
+    "fr": "ou",
+    "de": "oder",
+    "pt": "ou"
+  },
+  "ICO（多尺寸）": {
+    "en": "ICO (multi-size)",
+    "ru": "ICO (несколько размеров)",
+    "ja": "ICO（複数サイズ）",
+    "ko": "ICO(다중 크기)",
+    "es": "ICO (varios tamaños)",
+    "fr": "ICO (multi-tailles)",
+    "de": "ICO (mehrere Größen)",
+    "pt": "ICO (vários tamanhos)"
   }
 };

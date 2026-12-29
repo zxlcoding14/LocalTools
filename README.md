@@ -6,16 +6,16 @@
 
 | 分类 | 工具 |
 |---|---|
-| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图、图片拼接、图片打码、图片 Base64、HEIC 转换 |
-| PDF | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理 |
+| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图、图片拼接、图片打码、图片 Base64、HEIC 转换、SVG 转 PNG/ICO |
+| PDF 与 Office | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理、PDF 添加页码、Office 元数据清除、CSV ↔ Excel 互转 |
 | 音频与视频 | AI 音频识别、AI 视频识别、视频取帧（九宫格拼图）、视频转 GIF、音频格式转换、音频裁剪拼接、音频压缩、音量调整、音频降噪、音频元数据清除、视频提取音频、视频裁剪、视频压缩与转码、视频静音与替换音轨、图片合成视频、录音与录屏、字幕转换 |
-| 文本 | 字数统计、文本去重排序、文本加密（AES-256-GCM） |
-| 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换、JSON·CSV·YAML 转换、二维码识别 |
-| 文件打包 | ZIP 打包（多文件 / 文件夹批量打包，保留目录结构，可调压缩级别与 AES-256 加密）、ZIP 解包（批量导入多个压缩包，勾选提取，支持 ZipCrypto / AES 密码）、文件哈希校验（MD5 / SHA-1 / SHA-256 / SHA-384 / SHA-512 批量） |
+| 文本 | 字数统计、文本去重排序、文本加密（AES-256-GCM）、文本编码转换、Markdown 转 HTML |
+| 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换、JSON·CSV·YAML 转换、二维码识别、命名风格转换、SQL 格式化、Cron 表达式解析 |
+| 文件打包 | ZIP 打包（多文件 / 文件夹批量打包，保留目录结构，可调压缩级别与 AES-256 加密）、ZIP 解包（批量导入多个压缩包，勾选提取，支持 ZipCrypto / AES 密码）、文件哈希校验（MD5 / SHA-1 / SHA-256 / SHA-384 / SHA-512 批量）、文件批量重命名、文件分割与合并 |
 
 ## 多语言
 
-默认语言为**英语**，顶栏可切换 **English / 中文 / Русский / 日本語 / 한국어 / Español / Français / Deutsch / Português**（共 9 种语言）；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、69 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский / 日本語 / 한국어 / Español / Français / Deutsch / Português**（共 9 种语言）；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、80 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
 ## 本地运行
 
@@ -41,7 +41,7 @@ LocalTools/
 ├── _headers                # Cloudflare 安全响应头
 ├── assets/
 │   ├── style.css           # 设计系统
-│   ├── i18n-dict.js        # 中 / 英 / 俄 词典
+│   ├── i18n-dict.js        # 9 语词典（源文案中文，8 个目标语）
 │   ├── i18n.js             # 多语言运行时（默认英语）
 │   ├── app.js              # 框架：路由、主题、通用能力
 │   ├── tools.js            # 图片工具实现
@@ -62,7 +62,10 @@ LocalTools/
 │   ├── tools16.js          # 文件哈希校验、字数统计、文本去重排序、文本 AES 加密
 │   ├── tools17.js          # 图片拼接、图片打码（马赛克/模糊）、图片 Base64
 │   ├── tools18.js          # JSON·CSV·YAML 转换、二维码识别
-│   └── tools19.js          # HEIC 转换（按需加载纯 JS 版 libheif，最后加载并启动应用）
+│   ├── tools19.js          # HEIC 转换（按需加载纯 JS 版 libheif）
+│   ├── tools20.js          # 文件批量重命名、文件分割与合并、文本编码转换、Markdown 转 HTML
+│   ├── tools21.js          # Office 元数据清除、CSV↔Excel 互转、PDF 添加页码
+│   └── tools22.js          # SVG 转 PNG/ICO、命名风格转换、SQL 格式化、Cron 解析（最后加载并启动应用）
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
     ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
@@ -86,7 +89,11 @@ LocalTools/
     ├── jsQR.min.js         # 二维码识别（按需加载，Apache-2.0）
     ├── jsQR-LICENSE.txt    # jsQR 许可证（Apache-2.0）
     ├── libheif-asm.js      # HEIC/HEIF 解码（纯 JS asm.js 构建，按需加载，无 WASM）
-    └── libheif-LICENSE.txt # libheif-js 许可证（LGPL-3.0）
+    ├── libheif-LICENSE.txt # libheif-js 许可证（LGPL-3.0）
+    ├── marked.min.js       # Markdown 解析（按需加载，MIT）
+    ├── marked-LICENSE.txt  # marked 许可证（MIT）
+    ├── purify.min.js       # HTML 安全净化（按需加载，Apache-2.0 / MPL-2.0）
+    └── dompurify-LICENSE.txt # DOMPurify 许可证（Apache-2.0 / MPL-2.0）
 ```
 
 ## Office 互转说明
@@ -187,6 +194,20 @@ LocalTools/
 - **7z / RAR 生成**：不提供。7z 需引入 WASM 引擎（如 7z-wasm，约 1.7 MB），RAR 为专有格式，浏览器内只能解压、无法生成。
 - 浏览器无法直接「解压到指定文件夹」，提取结果通过逐个下载或打包成 ZIP 下载。
 
+## 文件、编码、Office 与开发扩展工具说明（tools20 / tools21 / tools22）
+
+- **文件批量重命名**：按前缀、后缀、查找替换（支持正则 / 忽略大小写）、大小写转换、修改日期前缀与起始序号（可设位数与位置）批量生成新名称，实时预览「原名 → 新名」并标记重名；浏览器不能原地改写磁盘文件名，结果以改名副本下载（单文件直接下载，多文件 ZIP 打包）。
+- **文件分割与合并**：按指定大小（KB / MB）用 `Blob.slice` 切片并打包下载；合并区按文件名自然顺序（`numeric` 排序）拼接还原，单文件与合并总量上限均为 500 MB。分片结果受统一命名规则约束，ZIP 内条目名带工具前缀与时间戳。
+- **文本编码转换**：把 GBK / GB18030 / Big5 / Shift_JIS / EUC-KR / Windows-1252 等旧编码的文本文件解码为 UTF-8，支持一键自动检测编码（先 UTF-8 严格解码，再按候选编码逐一尝试），可输出无 BOM 或带 BOM 的 UTF-8（便于 Excel 识别中文）；也可粘贴文本直接转换。受浏览器原生 API 限制，**不支持反向编码为 GBK**。
+- **Markdown 转 HTML**：按需加载 `marked.min.js` 与 `purify.min.js`，经 DOMPurify 净化后安全预览，可为所有链接补 `target="_blank" rel="noopener noreferrer"`；支持单换行转 `<br>`、导出片段或带内联样式的完整 HTML 文档。
+- **Office 元数据清除**：直接解析 DOCX / XLSX / PPTX 的 OOXML ZIP 结构，列出并移除 `docProps/core.xml`、`app.xml`、`custom.xml`、缩略图与 `customXml/` 部件，同步清理 `_rels/.rels` 中的对应引用；其余条目字节原样保留，正文零改动，展示移除明细与前后 SHA-256。
+- **CSV ↔ Excel 互转**：按需加载本地 SheetJS，CSV 按 RFC 4180 解析（可选逗号 / 分号 / 制表符），转 XLSX 时可指定工作表名；XLSX / XLS 转 CSV 时按工作表逐个导出（多表打包 ZIP），可选 UTF-8 BOM。
+- **PDF 添加页码**：基于 `pdf-lib` 批量添加纯数字页码（支持 `1`、`1 / N`、`- 1 -` 与起始页码、6 种位置、奇偶页范围）及可选页眉页脚；内置标准字体不含中文字形，页眉页脚仅支持 ASCII 字符，页码不受影响。
+- **SVG 转 PNG / ICO**：浏览器原生 SVG 解码后绘制到 Canvas，导出指定尺寸 PNG，或封装 16/32/48/64/128/256 六尺寸 PNG 图标为 Windows ICO；SVG 中引用的外部图片与字体受页面 CSP 限制不会加载。
+- **命名风格转换**：自动拆分 camelCase / PascalCase / snake_case / kebab-case / 空格等标识符，互转为 camelCase、PascalCase、snake_case、SCREAMING_SNAKE_CASE、kebab-case、Title Case、dot.case。
+- **SQL 格式化**：自写词法分析器保护字符串字面量与注释，统一关键字大小写、按主子句换行并依括号层级缩进，支持 2 / 4 空格缩进。
+- **Cron 表达式解析**：支持 5 字段（分 时 日 月 周）与 6 字段（含秒）、`* , - / ?`、月份 / 星期英文缩写及 `@daily` 等别名；逐字段列出匹配值、给出中文含义并预测未来多次执行时间（本地时区）。日与周同时指定时按 OR 匹配（满足其一即执行）。
+
 ## 结果文件命名
 
 所有工具下载的结果文件（含批量结果中的单个文件与打包 ZIP）统一采用 `<工具ID>-<YYYYMMDD-HHMMSS>-<原主名>.<扩展名>` 格式，例如 `img-heic-20261229-094812-example.jpg`、`text-dedupe-20261229-094812-dedupe.txt`、`file-compress-20261229-094812-pack-zip.zip`。工具 ID 作为前缀让同类任务按名称聚合，秒级时间戳区分不同时间的运行，来源文件名便于核对；已带时间戳的名称不会重复添加，同一批次内的重名自动追加 `-2`、`-3` 序号，非法文件名字符会被清理，超长来源名截断至 80 字符。
@@ -201,4 +222,4 @@ LocalTools/
 
 ## 依赖许可
 
-pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)、lamejs (LGPL-3.0，MP3 编码)、gif.js (MIT，GIF 编码)、mp4-muxer (MIT，MP4 封装)、zip.js (BSD-3-Clause，ZIP 加密读写与解包，许可证见 `vendor/zip.js-LICENSE.txt`)、js-yaml 5.6.1 (MIT，YAML 解析与生成，许可证见 `vendor/js-yaml-LICENSE.txt`)、jsQR 1.4.0 (Apache-2.0，二维码识别，许可证见 `vendor/jsQR-LICENSE.txt`)、libheif-js 1.23.7 (LGPL-3.0，HEIC/HEIF 解码的纯 JS asm.js 构建，许可证见 `vendor/libheif-LICENSE.txt`)。详见各库许可证。
+pdf-lib (MIT)、pdf.js (Apache-2.0)、JSZip (MIT)、qrcode-generator (MIT)、docx (MIT)、SheetJS xlsx (Apache-2.0)、mammoth (BSD-2-Clause)、html2canvas (MIT)、PptxGenJS (MIT)、lamejs (LGPL-3.0，MP3 编码)、gif.js (MIT，GIF 编码)、mp4-muxer (MIT，MP4 封装)、zip.js (BSD-3-Clause，ZIP 加密读写与解包，许可证见 `vendor/zip.js-LICENSE.txt`)、js-yaml 5.6.1 (MIT，YAML 解析与生成，许可证见 `vendor/js-yaml-LICENSE.txt`)、jsQR 1.4.0 (Apache-2.0，二维码识别，许可证见 `vendor/jsQR-LICENSE.txt`)、libheif-js 1.23.7 (LGPL-3.0，HEIC/HEIF 解码的纯 JS asm.js 构建，许可证见 `vendor/libheif-LICENSE.txt`)、marked 12.0.2 (MIT，Markdown 解析)、DOMPurify 3.1.6 (Apache-2.0 / MPL-2.0，HTML 净化)。详见各库许可证。

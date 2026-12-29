@@ -19,6 +19,7 @@ const TOOLS = [
   {id:'img-mosaic',   group:'image',  icon:'🪟', name:'图片打码',     desc:'框选区域加马赛克或模糊，保护隐私信息'},
   {id:'img-base64',   group:'image',  icon:'🖇️', name:'图片 Base64',  desc:'图片转 Data URL / Base64，或把 Base64 还原为图片'},
   {id:'img-heic',     group:'image',  icon:'📱', name:'HEIC 转换',    desc:'HEIC / HEIF 转 JPG / PNG / WebP'},
+  {id:'img-svg-ico',  group:'image',  icon:'🎨', name:'SVG 转 PNG/ICO', desc:'SVG 转 PNG 或 Windows 多尺寸 ICO 图标'},
   // 程序员工具
   {id:'dev-json',     group:'dev',    icon:'🧩', name:'JSON 格式化',  desc:'格式化、压缩、校验 JSON'},
   {id:'dev-base64',   group:'dev',    icon:'🔤', name:'Base64 编解码',desc:'文本与 Base64 相互转换，支持 UTF-8'},
@@ -37,6 +38,9 @@ const TOOLS = [
   {id:'dev-base',     group:'dev',    icon:'🔢', name:'进制转换',     desc:'二/八/十/十六进制与 Base36 互转'},
   {id:'json-convert', group:'dev',    icon:'🧮', name:'JSON·CSV·YAML 转换', desc:'三种数据格式互转，自动识别输入格式'},
   {id:'qr-scan',      group:'dev',    icon:'📷', name:'二维码识别',   desc:'批量识别图片中的二维码内容'},
+  {id:'dev-case',     group:'dev',    icon:'🔤', name:'命名风格转换', desc:'驼峰、下划线、短横线等标识符风格互转'},
+  {id:'dev-sql',      group:'dev',    icon:'🗃️', name:'SQL 格式化',   desc:'关键字规范化、子句换行与括号缩进'},
+  {id:'dev-cron',     group:'dev',    icon:'⏰', name:'Cron 表达式解析', desc:'解析字段含义并预测未来执行时间'},
   // PDF（置于最下方）
   {id:'pdf-merge',      group:'pdf', icon:'📎', name:'PDF 合并',     desc:'多个 PDF 按顺序合并为一个'},
   {id:'pdf-split',      group:'pdf', icon:'✂️', name:'PDF 拆分',     desc:'按页码拆分或提取指定页'},
@@ -53,6 +57,9 @@ const TOOLS = [
   {id:'word-to-pdf',    group:'pdf', icon:'➡️', name:'Word 转 PDF',  desc:'DOCX 内容转 PDF，自动按 A4 分页'},
   {id:'excel-to-pdf',   group:'pdf', icon:'📑', name:'Excel 转 PDF', desc:'XLS/XLSX/CSV 表格转 PDF，自动适配页宽'},
   {id:'pdf-metadata',   group:'pdf', icon:'🧹', name:'PDF 元数据清理', desc:'查看并清除作者、日期、XMP 与 C2PA 凭证'},
+  {id:'pdf-number',     group:'pdf', icon:'🔢', name:'PDF 添加页码', desc:'批量添加页码、页眉或页脚，支持奇偶页范围'},
+  {id:'office-metadata',group:'pdf', icon:'🧼', name:'Office 元数据清除', desc:'无损移除 DOCX / XLSX / PPTX 的作者、公司与自定义属性'},
+  {id:'csv-xlsx',       group:'pdf', icon:'📊', name:'CSV ↔ Excel 互转', desc:'CSV 与 XLSX 双向批量转换，支持多工作表'},
   // 音频与视频
   {id:'audio-ai-detect', group:'media', icon:'🎧', name:'AI 音频识别', desc:'解析 ID3/Vorbis/C2PA/XMP，识别 Suno 等 AI 生成依据'},
   {id:'video-ai-detect', group:'media', icon:'🎬', name:'AI 视频识别', desc:'解析 MP4/MOV/WebM 元数据与 C2PA，识别 AI 视频生成依据'},
@@ -75,18 +82,22 @@ const TOOLS = [
   {id:'text-wordcount', group:'text', icon:'📊', name:'字数统计',      desc:'统计字符、汉字、单词、行数、段落与阅读时长'},
   {id:'text-dedupe',    group:'text', icon:'🗃️', name:'文本去重排序',  desc:'按行去重、去空行、忽略大小写，支持多种排序'},
   {id:'text-encrypt',   group:'text', icon:'🛡️', name:'文本加密',      desc:'AES-256-GCM 加密解密文本'},
+  {id:'text-encoding',  group:'text', icon:'🈶', name:'文本编码转换',  desc:'GBK / Big5 / Shift_JIS 等旧编码修复为 UTF-8'},
+  {id:'text-markdown',  group:'text', icon:'📝', name:'Markdown 转 HTML', desc:'安全渲染 Markdown 并导出 HTML 文档'},
   // 文件与压缩
   {id:'file-compress',   group:'file',  icon:'🗜️', name:'ZIP 打包',      desc:'把多个文件或文件夹打包成 ZIP，保留目录结构，可调压缩级别与 AES-256 加密'},
   {id:'file-extract',    group:'file',  icon:'📂', name:'ZIP 解包',      desc:'批量导入多个压缩包，勾选提取文件，支持 ZipCrypto 与 AES 密码'},
   {id:'file-hash',       group:'file',  icon:'🔏', name:'文件哈希校验',  desc:'批量计算文件 MD5 / SHA-1 / SHA-256 等哈希，可粘贴期望值比对'},
+  {id:'file-rename',     group:'file',  icon:'🏷️', name:'文件批量重命名', desc:'按前缀、后缀、查找替换与序号规则批量改名'},
+  {id:'file-split',      group:'file',  icon:'✂️', name:'文件分割与合并', desc:'按大小切片打包，或按顺序拼接还原'},
 ];
 const GROUPS = [
-  {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与水印'},
+  {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与图标生成'},
   {id:'media', icon:'🎬', name:'音频与视频', desc:'AI 元数据取证与音视频处理'},
   {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转'},
   {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成'},
-  {id:'text',  icon:'✏️', name:'文本工具', desc:'字数统计、去重排序与文本加密'},
-  {id:'file',  icon:'📦', name:'文件打包', desc:'ZIP 批量打包与解包，支持密码'},
+  {id:'text',  icon:'✏️', name:'文本工具', desc:'编码修复、统计、加密与 Markdown'},
+  {id:'file',  icon:'📦', name:'文件打包', desc:'重命名、分割合并与 ZIP 打包解包'},
 ];
 const TOOL_META = {
   'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
@@ -110,9 +121,13 @@ const TOOL_META = {
   'video-audio':['静音','替换音轨'], 'images-to-video':['MP4','转场'], 'media-recorder':['录音','录屏'], 'subtitle-convert':['SRT','VTT','时间轴'],
   'file-compress':['ZIP','批量','文件夹'], 'file-extract':['解包','密码','批量'],
   'img-stitch':['长图','网格','批量'], 'img-mosaic':['隐私','框选','马赛克'], 'img-base64':['Data URL','编码'],
+  'img-svg-ico':['SVG','PNG','ICO'],
   'json-convert':['YAML','CSV','JSON'], 'qr-scan':['解码','图片','批量'],
+  'dev-case':['驼峰','下划线','命名'], 'dev-sql':['SQL','格式化','关键字'], 'dev-cron':['Cron','定时','预测'],
+  'pdf-number':['页码','页眉','页脚'], 'office-metadata':['DOCX','XLSX','PPTX','隐私'], 'csv-xlsx':['CSV','XLSX','互转'],
   'text-wordcount':['字数','阅读时长'], 'text-dedupe':['去重','排序'], 'text-encrypt':['AES','GCM','隐私'],
-  'file-hash':['MD5','SHA-256','校验']
+  'text-encoding':['GBK','UTF-8','乱码'], 'text-markdown':['Markdown','HTML','预览'],
+  'file-hash':['MD5','SHA-256','校验'], 'file-rename':['批量','规则','序号'], 'file-split':['切片','合并','大文件']
 };
 TOOLS.forEach(t=>{t.tags=TOOL_META[t.id]||[];});
 const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-split','dev-json','dev-base64'];
