@@ -17879,5 +17879,25 @@ window.LT_I18N_DICT = {
     "fr": "Word → Markdown",
     "de": "Word → Markdown",
     "pt": "Word → Markdown"
+  },
+  "官网": {
+    "en": "Official site",
+    "ru": "Официальный сайт",
+    "ja": "公式サイト",
+    "ko": "공식 사이트",
+    "es": "Sitio oficial",
+    "fr": "Site officiel",
+    "de": "Offizielle Website",
+    "pt": "Site oficial"
+  },
+  "访问官网 waoutools.com": {
+    "en": "Visit official site waoutools.com",
+    "ru": "Перейти на официальный сайт waoutools.com",
+    "ja": "公式サイト waoutools.com を開く",
+    "ko": "공식 사이트 waoutools.com 열기",
+    "es": "Visitar el sitio oficial waoutools.com",
+    "fr": "Visiter le site officiel waoutools.com",
+    "de": "Offizielle Website waoutools.com öffnen",
+    "pt": "Visitar o site oficial waoutools.com"
   }
 };

@@ -408,6 +408,7 @@ function dropHTML(title,sub,accept){
 function shell(){
   return `<header class="topbar"><div class="wrap">
     <a class="brand" href="#/" onclick="return LT.go('/')"><span class="logo">🛠</span>挖藕<small>本地工具站</small></a>
+    <a class="official-link" id="topOfficialLink" href="https://waoutools.com/" target="_blank" rel="noopener noreferrer" title="访问官网 waoutools.com" aria-label="访问官网 waoutools.com"><span class="official-ic" aria-hidden="true">🌐</span><span class="official-txt">官网</span><span class="official-arrow" aria-hidden="true">↗</span></a>
     <span class="spacer"></span>
     <span class="badge"><span class="dot"></span>零上传 · 离线可用</span>
     <div class="lang-picker" id="langPicker" data-no-i18n>
@@ -537,6 +538,7 @@ function renderHome(){
       <div class="eyebrow">WAOU TOOLBOX</div>
       <h1>文件不出浏览器，<em>工具即刻用</em></h1>
       <p>图片、PDF 与开发常用工具，即开即用、无水印、免注册。</p>
+      <div class="hero-actions"><a class="btn primary hero-cta" id="heroOfficialLink" href="https://waoutools.com/" target="_blank" rel="noopener noreferrer" title="访问官网 waoutools.com"><span class="cta-ic" aria-hidden="true">🌐</span><span>访问官网 waoutools.com</span><span class="cta-arrow" aria-hidden="true">↗</span></a></div>
       <div class="search-box">
         <span class="search-ic" aria-hidden="true">⌕</span>
         <input id="toolSearch" type="search" placeholder="搜索工具，如压缩、PDF、JSON…" aria-label="搜索工具" autocomplete="off">
