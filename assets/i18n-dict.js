@@ -16789,5 +16789,75 @@ window.LT_I18N_DICT = {
     "fr": "ICO (multi-tailles)",
     "de": "ICO (mehrere Größen)",
     "pt": "ICO (vários tamanhos)"
+  },
+  "客服邮箱": {
+    "en": "Support email",
+    "ru": "Эл. почта поддержки",
+    "ja": "サポートメール",
+    "ko": "고객 지원 이메일",
+    "es": "Correo de soporte",
+    "fr": "E-mail du support",
+    "de": "Support-E-Mail",
+    "pt": "E-mail de suporte"
+  },
+  "客服邮箱：": {
+    "en": "Support email: ",
+    "ru": "Эл. почта поддержки: ",
+    "ja": "サポートメール：",
+    "ko": "고객 지원 이메일:",
+    "es": "Correo de soporte:",
+    "fr": "E-mail du support : ",
+    "de": "Support-E-Mail: ",
+    "pt": "E-mail de suporte: "
+  },
+  "复制邮箱": {
+    "en": "Copy email",
+    "ru": "Копировать адрес почты",
+    "ja": "メールアドレスをコピー",
+    "ko": "이메일 복사",
+    "es": "Copiar correo",
+    "fr": "Copier l'e-mail",
+    "de": "E-Mail kopieren",
+    "pt": "Copiar e-mail"
+  },
+  "已复制邮箱": {
+    "en": "Email copied",
+    "ru": "Адрес почты скопирован",
+    "ja": "メールアドレスをコピーしました",
+    "ko": "이메일 복사됨",
+    "es": "Correo copiado",
+    "fr": "E-mail copié",
+    "de": "E-Mail kopiert",
+    "pt": "E-mail copiado"
+  },
+  "遇到问题或有功能建议？欢迎通过客服 QQ 或邮箱反馈。": {
+    "en": "Found an issue or have a suggestion? Reach us via support QQ or email.",
+    "ru": "Нашли проблему или есть предложение? Свяжитесь с нами через QQ поддержки или эл. почту.",
+    "ja": "問題がある場合や機能の提案がある場合は、サポート QQ またはメールでお問い合わせください。",
+    "ko": "문제가 있거나 기능 제안이 있으신가요? 고객 지원 QQ 또는 이메일로 문의해 주세요.",
+    "es": "¿Tiene algún problema o alguna sugerencia? Escríbanos por QQ de soporte o correo electrónico.",
+    "fr": "Vous avez un problème ou une suggestion ? Contactez-nous via le QQ du support ou par e-mail.",
+    "de": "Haben Sie ein Problem oder einen Funktionsvorschlag? Kontaktieren Sie uns per Support-QQ oder E-Mail.",
+    "pt": "Tem algum problema ou sugestão? Fale conosco pelo QQ de suporte ou por e-mail."
+  },
+  "复制后在 QQ 中搜索该号码添加好友，或使用邮箱发送邮件。": {
+    "en": "After copying, search the number in QQ to add us, or send us an email.",
+    "ru": "Скопируйте номер и найдите его в QQ, чтобы добавить нас, или отправьте нам письмо.",
+    "ja": "コピー後、QQ で番号を検索して追加するか、メールでお問い合わせください。",
+    "ko": "복사 후 QQ에서 번호를 검색해 추가하시거나 이메일로 보내주세요.",
+    "es": "Tras copiar, busque el número en QQ para agregarnos o envíenos un correo.",
+    "fr": "Après la copie, recherchez le numéro dans QQ pour nous ajouter, ou envoyez-nous un e-mail.",
+    "de": "Suchen Sie nach dem Kopieren die Nummer in QQ, um uns hinzuzufügen, oder senden Sie uns eine E-Mail.",
+    "pt": "Após copiar, procure o número no QQ para nos adicionar ou envie-nos um e-mail."
+  },
+  "📋 复制邮箱": {
+    "en": "📋 Copy email",
+    "ru": "📋 Копировать адрес почты",
+    "ja": "📋 メールアドレスをコピー",
+    "ko": "📋 이메일 복사",
+    "es": "📋 Copiar correo",
+    "fr": "📋 Copier l'e-mail",
+    "de": "📋 E-Mail kopieren",
+    "pt": "📋 Copiar e-mail"
   }
 };

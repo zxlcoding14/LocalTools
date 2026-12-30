@@ -422,12 +422,28 @@ function shell(){
     <span>挖藕 本地工具站</span>
     <button type="button" class="foot-link" id="footFeedback">反馈与客服</button>
     <span class="foot-qq">客服 QQ：3493396469</span>
+    <span class="foot-qq foot-mail">客服邮箱：waoutools@163.com</span>
   </div></footer>
   <div class="toast" id="toast"></div>`;
 }
 
-/* ---------- 反馈与客服弹窗（客服 QQ：3493396469） ---------- */
+/* ---------- 反馈与客服弹窗（客服 QQ：3493396469 / 邮箱：waoutools@163.com） ---------- */
 function closeFeedback(){ const old=$('#lt-feedback'); if(old) old.remove(); }
+function copyPlain(text){
+  const fallback=()=>{
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return ok;
+    }catch(e){ return false; }
+  };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(()=>true,()=>fallback());
+    }
+  }catch(e){}
+  return Promise.resolve(fallback());
+}
 function openFeedback(){
   closeFeedback();
   const prev=document.activeElement;
@@ -438,15 +454,20 @@ function openFeedback(){
       <button type="button" class="icon-btn fb-close" id="fbClose" title="关闭" aria-label="关闭">✕</button>
       <div class="fb-ic" aria-hidden="true">💬</div>
       <h3 id="fbTitle">反馈与客服</h3>
-      <p class="fb-desc">遇到问题或有功能建议？欢迎添加客服 QQ 反馈。</p>
+      <p class="fb-desc">遇到问题或有功能建议？欢迎通过客服 QQ 或邮箱反馈。</p>
       <div class="fb-qq">
         <span class="fb-qq-label">客服 QQ</span>
         <b class="fb-qq-num" id="fbQQ">3493396469</b>
       </div>
+      <div class="fb-qq fb-mail">
+        <span class="fb-qq-label">客服邮箱</span>
+        <b class="fb-qq-num fb-mail-addr" id="fbMail">waoutools@163.com</b>
+      </div>
       <div class="fb-actions">
         <button type="button" class="btn primary" id="fbCopy">📋 复制 QQ 号</button>
+        <button type="button" class="btn" id="fbCopyMail">📋 复制邮箱</button>
       </div>
-      <p class="fb-tip">复制后在 QQ 中搜索该号码添加好友即可。</p>
+      <p class="fb-tip">复制后在 QQ 中搜索该号码添加好友，或使用邮箱发送邮件。</p>
     </div>`;
   document.body.appendChild(wrap);
   const box=$('.fb-box',wrap);
@@ -460,17 +481,12 @@ function openFeedback(){
   wrap.addEventListener('click',e=>{ if(e.target===wrap) close(); });
   $('#fbClose',wrap).onclick=close;
   $('#fbCopy',wrap).onclick=async()=>{
-    const qq=$('#fbQQ',wrap).textContent.trim();
-    let ok=false;
-    try{ await navigator.clipboard.writeText(qq); ok=true; }catch(e){}
-    if(!ok){
-      try{
-        const ta=document.createElement('textarea');
-        ta.value=qq; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
-        document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove();
-      }catch(e){ ok=false; }
-    }
+    const ok=await copyPlain($('#fbQQ',wrap).textContent.trim());
     toast(ok?'已复制 QQ 号':'复制失败，请手动记录');
+  };
+  $('#fbCopyMail',wrap).onclick=async()=>{
+    const ok=await copyPlain($('#fbMail',wrap).textContent.trim());
+    toast(ok?'已复制邮箱':'复制失败，请手动记录');
   };
   try{ box.focus(); }catch(e){}
 }
