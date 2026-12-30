@@ -654,3 +654,17 @@ input[type=color]{width:64px;height:38px;padding:3px;border:1px solid var(--bord
   .official-txt,.official-arrow{display:none}
   .hero-cta{font-size:13px;padding:10px 15px}
 }
+
+/* PDF 与 Office 互转：输出格式选择 */
+.doc-flow{margin-top:12px}
+.doc-flow-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.doc-flow-cap{font-size:12px;font-weight:700;color:var(--text-3);letter-spacing:.3px}
+.doc-targets{display:flex;gap:8px;flex-wrap:wrap}
+.doc-target{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--border-2);background:var(--surface);color:var(--text-2);font:600 13px/1 var(--font);cursor:pointer;transition:border-color .16s,background .16s,color .16s,box-shadow .16s}
+.doc-target:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--border));color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 55%,var(--surface))}
+.doc-target.active{border-color:var(--accent);background:var(--accent);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 26%,transparent)}
+.doc-target:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+@media(max-width:520px){
+  .doc-flow-row{align-items:flex-start;gap:7px}
+  .doc-flow-cap{line-height:34px}
+}

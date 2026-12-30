@@ -52,11 +52,7 @@ const TOOLS = [
   {id:'pdf-delete',     group:'pdf', icon:'🗑️', name:'删除 PDF 页面', desc:'按页码或范围删除指定页'},
   {id:'pdf-watermark',  group:'pdf', icon:'💧', name:'PDF 添加水印', desc:'叠加文字水印，支持中文'},
   {id:'pdf-text',       group:'pdf', icon:'📝', name:'PDF 提取文字', desc:'提取可复制文本，导出 TXT'},
-  {id:'pdf-to-word',    group:'pdf', icon:'📄', name:'PDF 转 Word',  desc:'提取文本与版式，生成可编辑 DOCX'},
-  {id:'pdf-to-excel',   group:'pdf', icon:'📊', name:'PDF 转 Excel', desc:'按坐标识别表格，生成 XLSX 工作簿'},
-  {id:'pdf-to-ppt',     group:'pdf', icon:'📽️', name:'PDF 转 PPT',   desc:'每页高清图片嵌入，生成 PPTX'},
-  {id:'word-to-pdf',    group:'pdf', icon:'➡️', name:'Word 转 PDF',  desc:'DOCX 内容转 PDF，自动按 A4 分页'},
-  {id:'excel-to-pdf',   group:'pdf', icon:'📑', name:'Excel 转 PDF', desc:'XLS/XLSX/CSV 表格转 PDF，自动适配页宽'},
+  {id:'pdf-office',     group:'pdf', icon:'🔁', name:'PDF 与 Office 互转', desc:'PDF 转 Word / Excel / PPT，Word、Excel 转 PDF'},
   {id:'pdf-metadata',   group:'pdf', icon:'🧹', name:'PDF 元数据清理', desc:'查看并清除作者、日期、XMP 与 C2PA 凭证'},
   {id:'pdf-number',     group:'pdf', icon:'🔢', name:'PDF 添加页码', desc:'批量添加页码、页眉或页脚，支持奇偶页范围'},
   {id:'office-metadata',group:'pdf', icon:'🧼', name:'Office 元数据清除', desc:'无损移除 DOCX / XLSX / PPTX 的作者、公司与自定义属性'},
@@ -116,8 +112,7 @@ const TOOL_META = {
   'pdf-merge':['批量','合并'], 'pdf-split':['页码','提取'], 'img-to-pdf':['图片','合成'],
   'pdf-to-image':['PNG','ZIP'], 'pdf-compress':['压缩','体积'], 'pdf-rotate':['批量','旋转'],
   'pdf-delete':['页码','删除'], 'pdf-watermark':['中文','水印'], 'pdf-text':['文本','TXT'],
-  'pdf-to-word':['DOCX','可编辑'], 'pdf-to-excel':['XLSX','表格'], 'pdf-to-ppt':['PPTX','高保真'],
-  'word-to-pdf':['DOCX','A4'], 'excel-to-pdf':['XLSX','CSV'], 'pdf-metadata':['隐私','XMP'],
+  'pdf-office':['PDF','Word','Excel','PPT','DOCX','XLSX','PPTX','CSV','A4','互转','可编辑','高保真','PDF 转 Word','PDF 转 Excel','PDF 转 PPT','Word 转 PDF','Excel 转 PDF'], 'pdf-metadata':['隐私','XMP'],
   'audio-ai-detect':['音频','取证','AI 检测'], 'video-ai-detect':['视频','C2PA','AI 检测'],
   'video-frames':['封面','九宫格','批量'], 'video-to-gif':['GIF','循环','压缩'],
   'audio-convert':['格式','采样率','WAV'], 'audio-trim':['波形','拼接','淡入淡出'], 'audio-compress':['目标大小','MP3'],
@@ -141,6 +136,14 @@ const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-split','dev-
 const byId = id => TOOLS.find(t=>t.id===id);
 /* 保留入口但暂不放开的功能（当前全部开放） */
 const COMING_SOON = new Set();
+/* 已合并工具的旧入口：旧 id -> [新工具 id, 预设目标格式] */
+const TOOL_ALIASES = {
+  'pdf-to-word':['pdf-office','docx'],
+  'pdf-to-excel':['pdf-office','xlsx'],
+  'pdf-to-ppt':['pdf-office','pptx'],
+  'word-to-pdf':['pdf-office','pdf'],
+  'excel-to-pdf':['pdf-office','pdf']
+};
 const homeState = {q:'',group:'all'};
 
 /* ---------- 主题 ---------- */
@@ -601,7 +604,7 @@ function relatedHTML(t){
     <div class="related-grid">${list.map(x=>`<button type="button" class="related-card" onclick="LT.go('/tool/${x.id}')"><span>${x.icon}</span><b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div>
   </section>`;
 }
-function renderTool(id){
+function renderTool(id,presetTo){
   const t = byId(id);
   window.LT_I18N?.setOnChange(null);
   if(!t){renderHome();return;}
@@ -627,7 +630,7 @@ function renderTool(id){
     ${relatedHTML(t)}
   </div>`;
   const fn = TOOL_RENDERERS[id];
-  if(fn) fn($('#toolBody'));
+  if(fn) fn($('#toolBody'),presetTo||null);
 }
 
 /* ---------- 路由 ---------- */
@@ -635,11 +638,23 @@ function parseHash(){
   const h = location.hash.replace(/^#/,'') || '/';
   return h;
 }
+/* 解析 /tool/<id>[?to=docx]；已合并的旧工具 id 映射到新工具并带上预设目标 */
+function resolveToolPath(raw){
+  const qi=raw.indexOf('?');
+  let id=qi>=0?raw.slice(0,qi):raw;
+  let to=null;
+  const al=TOOL_ALIASES[id];
+  if(al){ id=al[0]; to=al[1]; }
+  else if(qi>=0){ try{ to=new URLSearchParams(raw.slice(qi+1)).get('to'); }catch(e){} }
+  return {id,to:to||null};
+}
 function route(){
   stopActiveMedia(); clearPreviewURLs(); closeCompare(); closeFeedback();
   const p = parseHash();
   if(p.startsWith('/tool/')){
-    renderTool(p.slice(6));
+    const raw=p.slice(6), r=resolveToolPath(raw);
+    if(r.id!==raw) history.replaceState(null,'','#/tool/'+r.id+(r.to?'?to='+r.to:''));
+    renderTool(r.id,r.to);
   }else if(p.startsWith('/group/')){
     const id=p.slice(7);
     homeState.q='';

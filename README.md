@@ -9,7 +9,7 @@
 | 分类 | 工具 |
 |---|---|
 | 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图、图片拼接、图片打码、图片 Base64、HEIC 转换、SVG 转 PNG/ICO、图片取色调色板 |
-| PDF 与 Office | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理、PDF 添加页码、Office 元数据清除、CSV ↔ Excel 互转、PDF 页面整理、Excel 合并 / 拆分、Word 转 Markdown |
+| PDF 与 Office | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 与 Office 互转（PDF ↔ Word / Excel / PPT）、PDF 元数据清理、PDF 添加页码、Office 元数据清除、CSV ↔ Excel 互转、PDF 页面整理、Excel 合并 / 拆分、Word 转 Markdown |
 | 音频与视频 | AI 音频识别、AI 视频识别、视频取帧（九宫格拼图）、视频转 GIF、音频格式转换、音频裁剪拼接、音频压缩、音量调整、音频降噪、音频元数据清除、视频提取音频、视频裁剪、视频压缩与转码、视频静音与替换音轨、图片合成视频、录音与录屏、字幕转换 |
 | 文本 | 字数统计、文本去重排序、文本加密（AES-256-GCM）、文本编码转换、Markdown 转 HTML、文本批量替换与行处理 |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换、JSON·CSV·YAML 转换、二维码识别、命名风格转换、SQL 格式化、Cron 表达式解析 |
@@ -17,7 +17,7 @@
 
 ## 多语言
 
-默认语言为**英语**，顶栏可切换 **English / 中文 / Русский / 日本語 / 한국어 / Español / Français / Deutsch / Português**（共 9 种语言）；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、85 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский / 日本語 / 한국어 / Español / Français / Deutsch / Português**（共 9 种语言）；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、81 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
 ## 本地运行
 
@@ -101,7 +101,9 @@ LocalTools/
 
 ## Office 互转说明
 
-- 大依赖在打开对应工具时按需加载，不影响首屏速度。
+- 原先分散的「PDF 转 Word / Excel / PPT、Word 转 PDF、Excel 转 PDF」5 个工具已合并为单个 **PDF 与 Office 互转**（`pdf-office`）：拖入一个文件后自动识别源格式（PDF / DOCX / XLSX / XLS / CSV），只列出可用目标——PDF 可转 Word / Excel / PPT，DOCX 与 Excel / CSV 转 PDF；同一文件可在多个目标间切换，无需重新选择。
+- 旧入口 `#/tool/pdf-to-word`、`pdf-to-excel`、`pdf-to-ppt`、`word-to-pdf`、`excel-to-pdf` 保留兼容，会自动重定向到 `#/tool/pdf-office?to=<目标>` 并预选对应方向。
+- 大依赖在打开工具后按需加载，不影响首屏速度；全程主线程，不引入 WASM / Worker。
 - PDF → Word / Excel 基于文本坐标重建，文本型 PDF 可编辑；扫描件（图片型 PDF）无文本层，需 OCR，暂不支持。
 - PDF → PPT 为每页高清图片嵌入（视觉保真、文字不可编辑）；暂不支持 PPT → PDF。
 - Word → PDF 仅支持 `.docx`，按内容重建排版，与 Word 原貌可能存在差异；Excel → PDF 支持 `.xlsx / .xls / .csv`，自动适配页宽与分页，不保留复杂样式与公式重算。

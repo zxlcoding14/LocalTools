@@ -17899,5 +17899,45 @@ window.LT_I18N_DICT = {
     "fr": "Visiter le site officiel waoutools.com",
     "de": "Offizielle Website waoutools.com öffnen",
     "pt": "Visitar o site oficial waoutools.com"
+  },
+  "PDF 与 Office 互转": {
+    "en": "PDF & Office Converter",
+    "ru": "Конвертер PDF и Office",
+    "ja": "PDF・Office 相互変換",
+    "ko": "PDF·Office 상호 변환",
+    "es": "Conversor PDF y Office",
+    "fr": "Convertisseur PDF et Office",
+    "de": "PDF- & Office-Konverter",
+    "pt": "Conversor PDF e Office"
+  },
+  "PDF 转 Word / Excel / PPT，Word、Excel 转 PDF": {
+    "en": "PDF to Word / Excel / PPT, and Word / Excel to PDF",
+    "ru": "PDF в Word / Excel / PPT, а также Word / Excel в PDF",
+    "ja": "PDF を Word / Excel / PPT に、Word / Excel を PDF に変換",
+    "ko": "PDF를 Word / Excel / PPT로, Word / Excel을 PDF로 변환",
+    "es": "PDF a Word / Excel / PPT y Word / Excel a PDF",
+    "fr": "PDF vers Word / Excel / PPT, et Word / Excel vers PDF",
+    "de": "PDF in Word / Excel / PPT und Word / Excel in PDF",
+    "pt": "PDF para Word / Excel / PPT e Word / Excel para PDF"
+  },
+  "拖入 PDF 或 Office 文件，或点击选择": {
+    "en": "Drag in a PDF or Office file, or click to select",
+    "ru": "Перетащите PDF или файл Office либо нажмите для выбора",
+    "ja": "PDF または Office ファイルをドロップ、またはクリックして選択",
+    "ko": "PDF 또는 Office 파일을 끌어다 놓거나 클릭하여 선택",
+    "es": "Arrastra un archivo PDF u Office o haz clic para seleccionar",
+    "fr": "Glissez un fichier PDF ou Office, ou cliquez pour sélectionner",
+    "de": "PDF- oder Office-Datei ablegen oder zum Auswählen klicken",
+    "pt": "Arraste um arquivo PDF ou Office ou clique para selecionar"
+  },
+  "请选择 PDF / DOCX / XLSX / XLS / CSV 文件": {
+    "en": "Please select a PDF / DOCX / XLSX / XLS / CSV file",
+    "ru": "Выберите файл PDF / DOCX / XLSX / XLS / CSV",
+    "ja": "PDF / DOCX / XLSX / XLS / CSV ファイルを選択してください",
+    "ko": "PDF / DOCX / XLSX / XLS / CSV 파일을 선택하세요",
+    "es": "Selecciona un archivo PDF / DOCX / XLSX / XLS / CSV",
+    "fr": "Veuillez sélectionner un fichier PDF / DOCX / XLSX / XLS / CSV",
+    "de": "Bitte wählen Sie eine PDF- / DOCX- / XLSX- / XLS- / CSV-Datei aus",
+    "pt": "Selecione um arquivo PDF / DOCX / XLSX / XLS / CSV"
   }
 };
