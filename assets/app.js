@@ -20,6 +20,7 @@ const TOOLS = [
   {id:'img-base64',   group:'image',  icon:'🖇️', name:'图片 Base64',  desc:'图片转 Data URL / Base64，或把 Base64 还原为图片'},
   {id:'img-heic',     group:'image',  icon:'📱', name:'HEIC 转换',    desc:'HEIC / HEIF 转 JPG / PNG / WebP'},
   {id:'img-svg-ico',  group:'image',  icon:'🎨', name:'SVG 转 PNG/ICO', desc:'SVG 转 PNG 或 Windows 多尺寸 ICO 图标'},
+  {id:'img-palette',  group:'image',  icon:'🎨', name:'图片取色调色板', desc:'点击取色、提取主色，导出 HEX/RGB/HSL 与 CSS/JSON/PNG 色卡'},
   // 程序员工具
   {id:'dev-json',     group:'dev',    icon:'🧩', name:'JSON 格式化',  desc:'格式化、压缩、校验 JSON'},
   {id:'dev-base64',   group:'dev',    icon:'🔤', name:'Base64 编解码',desc:'文本与 Base64 相互转换，支持 UTF-8'},
@@ -60,6 +61,9 @@ const TOOLS = [
   {id:'pdf-number',     group:'pdf', icon:'🔢', name:'PDF 添加页码', desc:'批量添加页码、页眉或页脚，支持奇偶页范围'},
   {id:'office-metadata',group:'pdf', icon:'🧼', name:'Office 元数据清除', desc:'无损移除 DOCX / XLSX / PPTX 的作者、公司与自定义属性'},
   {id:'csv-xlsx',       group:'pdf', icon:'📊', name:'CSV ↔ Excel 互转', desc:'CSV 与 XLSX 双向批量转换，支持多工作表'},
+  {id:'pdf-pages',      group:'pdf', icon:'📑', name:'PDF 页面整理', desc:'拖拽重排、提取、删除、旋转与插入空白页'},
+  {id:'excel-merge-split',group:'pdf',icon:'🗂️',name:'Excel 合并 / 拆分', desc:'多工作簿合并，或按工作表、行数拆分为多个文件'},
+  {id:'docx-to-md',     group:'pdf', icon:'📝', name:'Word 转 Markdown', desc:'批量提取 DOCX 标题、表格与图片，导出 Markdown 与 HTML'},
   // 音频与视频
   {id:'audio-ai-detect', group:'media', icon:'🎧', name:'AI 音频识别', desc:'解析 ID3/Vorbis/C2PA/XMP，识别 Suno 等 AI 生成依据'},
   {id:'video-ai-detect', group:'media', icon:'🎬', name:'AI 视频识别', desc:'解析 MP4/MOV/WebM 元数据与 C2PA，识别 AI 视频生成依据'},
@@ -84,6 +88,7 @@ const TOOLS = [
   {id:'text-encrypt',   group:'text', icon:'🛡️', name:'文本加密',      desc:'AES-256-GCM 加密解密文本'},
   {id:'text-encoding',  group:'text', icon:'🈶', name:'文本编码转换',  desc:'GBK / Big5 / Shift_JIS 等旧编码修复为 UTF-8'},
   {id:'text-markdown',  group:'text', icon:'📝', name:'Markdown 转 HTML', desc:'安全渲染 Markdown 并导出 HTML 文档'},
+  {id:'text-batch-replace',group:'text',icon:'🔁',name:'文本批量替换与行处理', desc:'正则替换、去空行去重、排序、加行号与人民币大写'},
   // 文件与压缩
   {id:'file-compress',   group:'file',  icon:'🗜️', name:'ZIP 打包',      desc:'把多个文件或文件夹打包成 ZIP，保留目录结构，可调压缩级别与 AES-256 加密'},
   {id:'file-extract',    group:'file',  icon:'📂', name:'ZIP 解包',      desc:'批量导入多个压缩包，勾选提取文件，支持 ZipCrypto 与 AES 密码'},
@@ -127,7 +132,9 @@ const TOOL_META = {
   'pdf-number':['页码','页眉','页脚'], 'office-metadata':['DOCX','XLSX','PPTX','隐私'], 'csv-xlsx':['CSV','XLSX','互转'],
   'text-wordcount':['字数','阅读时长'], 'text-dedupe':['去重','排序'], 'text-encrypt':['AES','GCM','隐私'],
   'text-encoding':['GBK','UTF-8','乱码'], 'text-markdown':['Markdown','HTML','预览'],
-  'file-hash':['MD5','SHA-256','校验'], 'file-rename':['批量','规则','序号'], 'file-split':['切片','合并','大文件']
+  'file-hash':['MD5','SHA-256','校验'], 'file-rename':['批量','规则','序号'], 'file-split':['切片','合并','大文件'],
+  'pdf-pages':['重排','提取','空白页'], 'excel-merge-split':['合并','按表拆分'], 'docx-to-md':['DOCX','表格','图片'],
+  'img-palette':['取色','主色','色卡'], 'text-batch-replace':['正则','排序','行号']
 };
 TOOLS.forEach(t=>{t.tags=TOOL_META[t.id]||[];});
 const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-split','dev-json','dev-base64'];

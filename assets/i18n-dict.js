@@ -16859,5 +16859,1025 @@ window.LT_I18N_DICT = {
     "fr": "📋 Copier l'e-mail",
     "de": "📋 E-Mail kopieren",
     "pt": "📋 Copiar e-mail"
+  },
+  "按表拆分": {
+    "en": "Split by sheet",
+    "ru": "По листам",
+    "ja": "シート別に分割",
+    "ko": "시트별 분할",
+    "es": "Dividir por hoja",
+    "fr": "Diviser par feuille",
+    "de": "Nach Blatt aufteilen",
+    "pt": "Dividir por planilha"
+  },
+  "按工作表拆为多个文件": {
+    "en": "Split into one file per worksheet",
+    "ru": "Разделить на отдельные файлы по листам",
+    "ja": "ワークシートごとに別ファイルへ分割",
+    "ko": "워크시트별로 개별 파일로 분할",
+    "es": "Dividir en un archivo por hoja de cálculo",
+    "fr": "Diviser en un fichier par feuille de calcul",
+    "de": "Pro Arbeitsblatt in eine eigene Datei aufteilen",
+    "pt": "Dividir em um arquivo por planilha"
+  },
+  "按行数拆分工作表": {
+    "en": "Split worksheets by row count",
+    "ru": "Разделить листы по количеству строк",
+    "ja": "行数ごとにワークシートを分割",
+    "ko": "행 수 기준으로 워크시트 분할",
+    "es": "Dividir hojas de cálculo por número de filas",
+    "fr": "Diviser les feuilles par nombre de lignes",
+    "de": "Arbeitsblätter nach Zeilenanzahl aufteilen",
+    "pt": "Dividir planilhas por número de linhas"
+  },
+  "不排序": {
+    "en": "No sorting",
+    "ru": "Без сортировки",
+    "ja": "並べ替えなし",
+    "ko": "정렬 없음",
+    "es": "Sin ordenar",
+    "fr": "Sans tri",
+    "de": "Keine Sortierung",
+    "pt": "Sem ordenação"
+  },
+  "操作": {
+    "en": "Operation",
+    "ru": "Операция",
+    "ja": "操作",
+    "ko": "작업",
+    "es": "Operación",
+    "fr": "Opération",
+    "de": "Vorgang",
+    "pt": "Operação"
+  },
+  "插入空白页": {
+    "en": "Insert blank page",
+    "ru": "Вставить пустую страницу",
+    "ja": "空白ページを挿入",
+    "ko": "빈 페이지 삽입",
+    "es": "Insertar página en blanco",
+    "fr": "Insérer une page vierge",
+    "de": "Leere Seite einfügen",
+    "pt": "Inserir página em branco"
+  },
+  "查找与替换": {
+    "en": "Find and Replace",
+    "ru": "Найти и заменить",
+    "ja": "検索と置換",
+    "ko": "찾기 및 바꾸기",
+    "es": "Buscar y reemplazar",
+    "fr": "Rechercher et remplacer",
+    "de": "Suchen und ersetzen",
+    "pt": "Localizar e substituir"
+  },
+  "拆分单个工作簿": {
+    "en": "Split one workbook",
+    "ru": "Разделить один файл",
+    "ja": "1 つのブックを分割",
+    "ko": "통합 문서 하나 분할",
+    "es": "Dividir un solo libro",
+    "fr": "Diviser un seul classeur",
+    "de": "Eine Arbeitsmappe aufteilen",
+    "pt": "Dividir uma única pasta de trabalho"
+  },
+  "拆分方式": {
+    "en": "Split mode",
+    "ru": "Способ разделения",
+    "ja": "分割方法",
+    "ko": "분할 방식",
+    "es": "Modo de división",
+    "fr": "Mode de division",
+    "de": "Aufteilungsart",
+    "pt": "Modo de divisão"
+  },
+  "拆分模式请只选一个工作簿": {
+    "en": "Select only one workbook in split mode",
+    "ru": "В режиме разделения выберите только один файл",
+    "ja": "分割モードではブックを 1 つだけ選択してください",
+    "ko": "분할 모드에서는 통합 문서를 하나만 선택하세요",
+    "es": "En el modo de división seleccione solo un libro",
+    "fr": "En mode division, sélectionnez un seul classeur",
+    "de": "Wählen Sie im Teilungsmodus nur eine Arbeitsmappe aus",
+    "pt": "No modo de divisão, selecione apenas uma pasta de trabalho"
+  },
+  "拆分失败": {
+    "en": "Split failed",
+    "ru": "Разделить не удалось",
+    "ja": "分割に失敗しました",
+    "ko": "분할 실패",
+    "es": "División fallida",
+    "fr": "Échec du fractionnement",
+    "de": "Die Aufteilung ist fehlgeschlagen",
+    "pt": "Falha na divisão"
+  },
+  "撤销": {
+    "en": "Undo",
+    "ru": "Отменить",
+    "ja": "元に戻す",
+    "ko": "실행 취소",
+    "es": "Deshacer",
+    "fr": "Annuler",
+    "de": "Rückgängig",
+    "pt": "Desfazer"
+  },
+  "导出 CSS 变量": {
+    "en": "Export CSS variables",
+    "ru": "Экспорт переменных CSS",
+    "ja": "CSS変数をエクスポートする",
+    "ko": "CSS 변수 내보내기",
+    "es": "Exportar variables CSS",
+    "fr": "Exporter des variables CSS",
+    "de": "CSS-Variablen exportieren",
+    "pt": "Exportar variáveis CSS"
+  },
+  "导出 JSON": {
+    "en": "Export JSON",
+    "ru": "Экспорт JSON",
+    "ja": "JSONのエクスポート",
+    "ko": "JSON 내보내기",
+    "es": "Exportar JSON",
+    "fr": "Exporter JSON",
+    "de": "JSON exportieren",
+    "pt": "Exportar JSON"
+  },
+  "导出色卡 PNG": {
+    "en": "Export palette PNG",
+    "ru": "Экспорт палитры в PNG",
+    "ja": "パレットを PNG で書き出す",
+    "ko": "팔레트 PNG 내보내기",
+    "es": "Exportar paleta PNG",
+    "fr": "Exporter la palette en PNG",
+    "de": "Palette als PNG exportieren",
+    "pt": "Exportar paleta em PNG"
+  },
+  "导出整理后的 PDF": {
+    "en": "Export organized PDF",
+    "ru": "Экспорт готового PDF",
+    "ja": "整理後の PDF を書き出す",
+    "ko": "정리한 PDF 내보내기",
+    "es": "Exportar PDF organizado",
+    "fr": "Exporter le PDF réorganisé",
+    "de": "Bearbeitetes PDF exportieren",
+    "pt": "Exportar PDF organizado"
+  },
+  "点击复制 HEX": {
+    "en": "Click to copy HEX",
+    "ru": "Нажмите, чтобы скопировать HEX",
+    "ja": "クリックして HEX をコピーします",
+    "ko": "HEX를 복사하려면 클릭하세요.",
+    "es": "Haga clic para copiar HEX",
+    "fr": "Cliquez pour copier HEX",
+    "de": "Klicken Sie, um HEX zu kopieren",
+    "pt": "Clique para copiar HEX"
+  },
+  "点击画面取色，自动提取主色并导出色卡": {
+    "en": "Click the image to pick a color, extract dominant colors automatically, and export a palette",
+    "ru": "Нажмите на изображение, чтобы выбрать цвет, автоматически извлечь основные цвета и экспортировать палитру",
+    "ja": "画像をクリックして色を選び、主要色を自動抽出してパレットを書き出します",
+    "ko": "이미지를 클릭해 색상을 선택하고 주요 색상을 자동 추출해 팔레트를 내보냅니다",
+    "es": "Haga clic en la imagen para elegir un color, extraer los colores dominantes y exportar una paleta",
+    "fr": "Cliquez sur l'image pour choisir une couleur, extrayez les couleurs dominantes et exportez une palette",
+    "de": "Klicken Sie auf das Bild, um eine Farbe zu wählen, dominante Farben zu extrahieren und eine Palette zu exportieren",
+    "pt": "Clique na imagem para escolher uma cor, extraia as cores dominantes e exporte uma paleta"
+  },
+  "点击取色、提取主色，导出 HEX/RGB/HSL 与 CSS/JSON/PNG 色卡": {
+    "en": "Pick colors, extract dominant colors, and export HEX/RGB/HSL values as CSS/JSON/PNG palettes",
+    "ru": "Выбор цвета, извлечение основных оттенков и экспорт HEX/RGB/HSL в CSS/JSON/PNG",
+    "ja": "色の取得、主要色の抽出、HEX/RGB/HSL を CSS/JSON/PNG パレットで書き出します",
+    "ko": "색상 선택, 주요 색 추출, HEX/RGB/HSL을 CSS/JSON/PNG 팔레트로 내보냅니다",
+    "es": "Elija colores, extraiga los dominantes y exporte HEX/RGB/HSL como paletas CSS/JSON/PNG",
+    "fr": "Choisissez des couleurs, extrayez les dominantes et exportez HEX/RGB/HSL en palettes CSS/JSON/PNG",
+    "de": "Farben auswählen, dominante Farben extrahieren und HEX/RGB/HSL als CSS/JSON/PNG-Palette exportieren",
+    "pt": "Escolha cores, extraia as dominantes e exporte HEX/RGB/HSL como paletas CSS/JSON/PNG"
+  },
+  "读取失败": {
+    "en": "Read failed",
+    "ru": "Чтение не удалось",
+    "ja": "読み取りに失敗しました",
+    "ko": "읽기 실패",
+    "es": "Error de lectura",
+    "fr": "Échec de la lecture",
+    "de": "Das Lesen ist fehlgeschlagen",
+    "pt": "Falha na leitura"
+  },
+  "多工作簿合并，或按工作表、行数拆分为多个文件": {
+    "en": "Merge multiple workbooks, or split into multiple files based on worksheet or row number",
+    "ru": "Объедините несколько книг или разделите их на несколько файлов по номеру листа или строки.",
+    "ja": "複数のワークブックを結合するか、ワークシートまたは行番号に基づいて複数のファイルに分割します",
+    "ko": "여러 통합 문서를 병합하거나 워크시트 또는 행 번호를 기준으로 여러 파일로 분할",
+    "es": "Fusionar varios libros de trabajo o dividirlos en varios archivos según la hoja de trabajo o el número de fila",
+    "fr": "Fusionnez plusieurs classeurs ou divisez-les en plusieurs fichiers en fonction de la feuille de calcul ou du numéro de ligne.",
+    "de": "Führen Sie mehrere Arbeitsmappen zusammen oder teilen Sie sie basierend auf Arbeitsblatt- oder Zeilennummer in mehrere Dateien auf",
+    "pt": "Mesclar várias pastas de trabalho ou dividir em vários arquivos com base na planilha ou no número da linha"
+  },
+  "反转行序": {
+    "en": "Reverse line order",
+    "ru": "Обратный порядок строк",
+    "ja": "行順を反転",
+    "ko": "줄 순서 반전",
+    "es": "Invertir el orden de líneas",
+    "fr": "Inverser l'ordre des lignes",
+    "de": "Zeilenreihenfolge umkehren",
+    "pt": "Inverter ordem das linhas"
+  },
+  "负": {
+    "en": "minus",
+    "ru": "минус",
+    "ja": "マイナス",
+    "ko": "마이너스",
+    "es": "menos",
+    "fr": "moins",
+    "de": "Minus",
+    "pt": "menos"
+  },
+  "复制 CSS": {
+    "en": "Copy CSS",
+    "ru": "Копировать CSS",
+    "ja": "CSSをコピーする",
+    "ko": "CSS 복사",
+    "es": "Copiar CSS",
+    "fr": "Copier CSS",
+    "de": "CSS kopieren",
+    "pt": "Copiar CSS"
+  },
+  "复制 HEX": {
+    "en": "Copy HEX",
+    "ru": "Копировать HEX",
+    "ja": "HEX をコピー",
+    "ko": "HEX 복사",
+    "es": "Copiar HEX",
+    "fr": "Copier HEX",
+    "de": "HEX kopieren",
+    "pt": "Copiar HEX"
+  },
+  "个工作表": {
+    "en": "sheets",
+    "ru": "листов",
+    "ja": "シート",
+    "ko": "개 시트",
+    "es": "hojas",
+    "fr": "feuilles",
+    "de": "Arbeitsblätter",
+    "pt": "planilhas"
+  },
+  "合并 / 拆分模式": {
+    "en": "Merge / split mode",
+    "ru": "Режим объединения / разделения",
+    "ja": "結合 / 分割モード",
+    "ko": "병합 / 분할 모드",
+    "es": "Modo fusionar / dividir",
+    "fr": "Mode fusion / division",
+    "de": "Zusammenführen / Teilen",
+    "pt": "Modo mesclar / dividir"
+  },
+  "合并多个工作簿": {
+    "en": "Merge multiple workbooks",
+    "ru": "Объединить несколько книг",
+    "ja": "複数のワークブックを結合する",
+    "ko": "여러 통합 문서 병합",
+    "es": "Fusionar varios libros de trabajo",
+    "fr": "Fusionner plusieurs classeurs",
+    "de": "Mehrere Arbeitsmappen zusammenführen",
+    "pt": "Mesclar várias pastas de trabalho"
+  },
+  "合并方式": {
+    "en": "Merge mode",
+    "ru": "Способ объединения",
+    "ja": "結合方法",
+    "ko": "병합 방식",
+    "es": "Modo de combinación",
+    "fr": "Mode de fusion",
+    "de": "Zusammenführungsart",
+    "pt": "Modo de mesclagem"
+  },
+  "合并支持多文件，拆分请选单个 XLSX": {
+    "en": "Merging supports multiple files, please select a single XLSX for splitting",
+    "ru": "Объединение поддерживает несколько файлов. Для разделения выберите один XLSX.",
+    "ja": "マージでは複数のファイルがサポートされています。分割には単一の XLSX を選択してください",
+    "ko": "병합은 여러 파일을 지원합니다. 분할하려면 단일 XLSX를 선택하십시오.",
+    "es": "La fusión admite varios archivos; seleccione un solo XLSX para dividir",
+    "fr": "La fusion prend en charge plusieurs fichiers, veuillez sélectionner un seul XLSX pour le fractionner",
+    "de": "Beim Zusammenführen werden mehrere Dateien unterstützt. Bitte wählen Sie eine einzelne XLSX-Datei zum Teilen aus",
+    "pt": "A mesclagem suporta vários arquivos, selecione um único XLSX para divisão"
+  },
+  "恢复原始": {
+    "en": "Restore original",
+    "ru": "Восстановить исходный",
+    "ja": "元に戻す",
+    "ko": "원본 복원",
+    "es": "Restaurar original",
+    "fr": "Restaurer l'original",
+    "de": "Original wiederherstellen",
+    "pt": "Restaurar original"
+  },
+  "汇总全部工作表": {
+    "en": "Combine all worksheets",
+    "ru": "Объединить все листы",
+    "ja": "すべてのワークシートを結合",
+    "ko": "모든 워크시트 결합",
+    "es": "Combinar todas las hojas",
+    "fr": "Combiner toutes les feuilles",
+    "de": "Alle Arbeitsblätter zusammenfassen",
+    "pt": "Combinar todas as planilhas"
+  },
+  "降序": {
+    "en": "Descending",
+    "ru": "По убыванию",
+    "ja": "降順",
+    "ko": "내림차순",
+    "es": "Descendente",
+    "fr": "Décroissant",
+    "de": "Absteigend",
+    "pt": "Decrescente"
+  },
+  "仅保留选中页": {
+    "en": "Keep only selected pages",
+    "ru": "Сохранить только выбранные страницы",
+    "ja": "選択したページのみを保持する",
+    "ko": "선택한 페이지만 유지",
+    "es": "Mantener solo las páginas seleccionadas",
+    "fr": "Conserver uniquement les pages sélectionnées",
+    "de": "Behalten Sie nur ausgewählte Seiten bei",
+    "pt": "Mantenha apenas as páginas selecionadas"
+  },
+  "空白": {
+    "en": "blank",
+    "ru": "пустая",
+    "ja": "空白",
+    "ko": "빈 페이지",
+    "es": "en blanco",
+    "fr": "vierge",
+    "de": "leer",
+    "pt": "em branco"
+  },
+  "空白页": {
+    "en": "blank page",
+    "ru": "пустая страница",
+    "ja": "空白のページ",
+    "ko": "빈 페이지",
+    "es": "pagina en blanco",
+    "fr": "page blanche",
+    "de": "leere Seite",
+    "pt": "página em branco"
+  },
+  "留空则删除": {
+    "en": "Leave blank to delete",
+    "ru": "Оставьте пустым, чтобы удалить",
+    "ja": "削除するには空白のままにしてください",
+    "ko": "삭제하려면 비워두세요.",
+    "es": "Dejar en blanco para eliminar",
+    "fr": "Laisser vide pour supprimer",
+    "de": "Zum Löschen leer lassen",
+    "pt": "Deixe em branco para excluir"
+  },
+  "每个文件一个工作表": {
+    "en": "One worksheet per file",
+    "ru": "Один лист на файл",
+    "ja": "ファイルごとに 1 つのワークシート",
+    "ko": "파일당 하나의 워크시트",
+    "es": "Una hoja de trabajo por archivo",
+    "fr": "Une feuille de calcul par fichier",
+    "de": "Ein Arbeitsblatt pro Datei",
+    "pt": "Uma planilha por arquivo"
+  },
+  "每片行数": {
+    "en": "Rows per part",
+    "ru": "Строк на часть",
+    "ja": "1 分割あたりの行数",
+    "ko": "분할당 행 수",
+    "es": "Filas por parte",
+    "fr": "Lignes par partie",
+    "de": "Zeilen pro Teil",
+    "pt": "Linhas por parte"
+  },
+  "每页已导出为独立 PDF": {
+    "en": "Each page has been exported as a separate PDF",
+    "ru": "Каждая страница экспортирована в отдельный PDF-файл.",
+    "ja": "各ページは個別の PDF としてエクスポートされました",
+    "ko": "각 페이지가 별도의 PDF로 내보내졌습니다.",
+    "es": "Cada página se ha exportado como un PDF independiente.",
+    "fr": "Chaque page a été exportée sous forme de PDF distinct",
+    "de": "Jede Seite wurde als separates PDF exportiert",
+    "pt": "Cada página foi exportada como um PDF separado"
+  },
+  "批量提取 DOCX 标题、表格与图片，导出 Markdown 与 HTML": {
+    "en": "Extract DOCX titles, tables and images in batches, and export Markdown and HTML",
+    "ru": "Извлекайте заголовки, таблицы и изображения DOCX в пакетном режиме и экспортируйте Markdown и HTML.",
+    "ja": "DOCX タイトル、テーブル、画像をバッチで抽出し、Markdown と HTML をエクスポートします",
+    "ko": "DOCX 제목, 표, 이미지를 일괄 추출하고 Markdown 및 HTML을 내보냅니다.",
+    "es": "Extraiga títulos, tablas e imágenes DOCX en lotes y exporte Markdown y HTML",
+    "fr": "Extrayez les titres, tableaux et images DOCX par lots et exportez Markdown et HTML",
+    "de": "Extrahieren Sie DOCX-Titel, Tabellen und Bilder in Stapeln und exportieren Sie Markdown und HTML",
+    "pt": "Extraia títulos, tabelas e imagens DOCX em lotes e exporte Markdown e HTML"
+  },
+  "批量提取标题、列表、表格与图片，导出 Markdown": {
+    "en": "Extract titles, lists, tables and images in batches and export them to Markdown",
+    "ru": "Извлекайте заголовки, списки, таблицы и изображения в пакетном режиме и экспортируйте их в Markdown.",
+    "ja": "タイトル、リスト、表、画像をバッチで抽出し、Markdown にエクスポートします。",
+    "ko": "제목, 목록, 표, 이미지를 일괄 추출하여 Markdown으로 내보냅니다.",
+    "es": "Extraiga títulos, listas, tablas e imágenes en lotes y expórtelos a Markdown",
+    "fr": "Extrayez les titres, les listes, les tableaux et les images par lots et exportez-les vers Markdown",
+    "de": "Extrahieren Sie Titel, Listen, Tabellen und Bilder stapelweise und exportieren Sie sie nach Markdown",
+    "pt": "Extraia títulos, listas, tabelas e imagens em lotes e exporte-os para Markdown"
+  },
+  "请先处理文本": {
+    "en": "Please process the text first",
+    "ru": "Пожалуйста, сначала обработайте текст",
+    "ja": "最初にテキストを処理してください",
+    "ko": "먼저 텍스트를 처리해 주세요.",
+    "es": "Por favor procese el texto primero.",
+    "fr": "Veuillez d'abord traiter le texte",
+    "de": "Bitte bearbeiten Sie zunächst den Text",
+    "pt": "Por favor, processe o texto primeiro"
+  },
+  "请先点击画面取色": {
+    "en": "Please click on the screen to choose the color first",
+    "ru": "Пожалуйста, нажмите на экран, чтобы сначала выбрать цвет",
+    "ja": "最初に画面をクリックして色を選択してください",
+    "ko": "먼저 색상을 선택하려면 화면을 클릭하십시오.",
+    "es": "Haga clic en la pantalla para elegir el color primero.",
+    "fr": "Veuillez d'abord cliquer sur l'écran pour choisir la couleur",
+    "de": "Bitte klicken Sie auf den Bildschirm, um zuerst die Farbe auszuwählen",
+    "pt": "Por favor clique na tela para escolher a cor primeiro"
+  },
+  "请先提取主色": {
+    "en": "Please extract the main color first",
+    "ru": "Пожалуйста, сначала извлеките основной цвет",
+    "ja": "最初にメインカラーを抽出してください",
+    "ko": "메인 컬러를 먼저 추출해주세요",
+    "es": "Por favor, extraiga primero el color principal.",
+    "fr": "Veuillez d'abord extraire la couleur principale",
+    "de": "Bitte extrahieren Sie zuerst die Hauptfarbe",
+    "pt": "Extraia a cor principal primeiro"
+  },
+  "请先选择 DOCX 文件": {
+    "en": "Please select the DOCX file first",
+    "ru": "Пожалуйста, сначала выберите файл DOCX",
+    "ja": "最初にDOCXファイルを選択してください",
+    "ko": "먼저 DOCX 파일을 선택하세요",
+    "es": "Seleccione primero el archivo DOCX",
+    "fr": "Veuillez d'abord sélectionner le fichier DOCX",
+    "de": "Bitte wählen Sie zunächst die DOCX-Datei aus",
+    "pt": "Selecione o arquivo DOCX primeiro"
+  },
+  "请先选择 PDF 文件": {
+    "en": "Please select the PDF file first",
+    "ru": "Пожалуйста, сначала выберите PDF-файл",
+    "ja": "まずはPDFファイルを選択してください",
+    "ko": "먼저 PDF 파일을 선택해주세요",
+    "es": "Seleccione primero el archivo PDF",
+    "fr": "Veuillez d'abord sélectionner le fichier PDF",
+    "de": "Bitte wählen Sie zunächst die PDF-Datei aus",
+    "pt": "Selecione o arquivo PDF primeiro"
+  },
+  "请先选择页面": {
+    "en": "Please select a page first",
+    "ru": "Пожалуйста, сначала выберите страницу",
+    "ja": "最初にページを選択してください",
+    "ko": "먼저 페이지를 선택하세요.",
+    "es": "Por favor seleccione una página primero",
+    "fr": "Veuillez d'abord sélectionner une page",
+    "de": "Bitte wählen Sie zunächst eine Seite aus",
+    "pt": "Selecione uma página primeiro"
+  },
+  "取色": {
+    "en": "Pick color",
+    "ru": "Выберите цвет",
+    "ja": "色を選択してください",
+    "ko": "색상 선택",
+    "es": "Elige color",
+    "fr": "Choisissez la couleur",
+    "de": "Farbe auswählen",
+    "pt": "Escolha a cor"
+  },
+  "取消全选": {
+    "en": "Deselect all",
+    "ru": "Отменить выбор всех",
+    "ja": "すべての選択を解除します",
+    "ko": "모두 선택 취소",
+    "es": "Deseleccionar todo",
+    "fr": "Tout désélectionner",
+    "de": "Alle abwählen",
+    "pt": "Desmarcar tudo"
+  },
+  "全选": {
+    "en": "Select all",
+    "ru": "Выбрать все",
+    "ja": "すべて選択",
+    "ko": "모두 선택",
+    "es": "Seleccionar todo",
+    "fr": "Tout sélectionner",
+    "de": "Alles auswählen",
+    "pt": "Selecionar tudo"
+  },
+  "色卡": {
+    "en": "palette",
+    "ru": "палитра",
+    "ja": "パレット",
+    "ko": "팔레트",
+    "es": "paleta",
+    "fr": "palette",
+    "de": "Palette",
+    "pt": "paleta"
+  },
+  "删除空行": {
+    "en": "Delete empty lines",
+    "ru": "Удалить пустые строки",
+    "ja": "空行を削除する",
+    "ko": "빈 줄 삭제",
+    "es": "Eliminar líneas vacías",
+    "fr": "Supprimer les lignes vides",
+    "de": "Leere Zeilen löschen",
+    "pt": "Excluir linhas vazias"
+  },
+  "删除选中页": {
+    "en": "Delete selected page",
+    "ru": "Удалить выбранную страницу",
+    "ja": "選択したページを削除",
+    "ko": "선택한 페이지 삭제",
+    "es": "Eliminar página seleccionada",
+    "fr": "Supprimer la page sélectionnée",
+    "de": "Ausgewählte Seite löschen",
+    "pt": "Excluir página selecionada"
+  },
+  "升序": {
+    "en": "Ascending",
+    "ru": "По возрастанию",
+    "ja": "昇順",
+    "ko": "오름차순",
+    "es": "Ascendente",
+    "fr": "Croissant",
+    "de": "Aufsteigend",
+    "pt": "Crescente"
+  },
+  "输入要查找的内容": {
+    "en": "Enter what you are looking for",
+    "ru": "Введите то, что вы ищете",
+    "ja": "探している内容を入力してください",
+    "ko": "찾고 있는 내용을 입력하세요.",
+    "es": "Introduce lo que buscas",
+    "fr": "Entrez ce que vous recherchez",
+    "de": "Geben Sie ein, wonach Sie suchen",
+    "pt": "Digite o que você procura"
+  },
+  "数字转人民币大写": {
+    "en": "Convert numbers to Chinese uppercase RMB",
+    "ru": "Преобразовать числа в прописную форму юаней",
+    "ja": "数字を人民元の漢字大写字に変換",
+    "ko": "숫자를 위안화 한자 대문자로 변환",
+    "es": "Convertir números a mayúsculas chinas de RMB",
+    "fr": "Convertir les nombres en écriture chinoise majuscule du RMB",
+    "de": "Zahlen in chinesische Großschrift für RMB umwandeln",
+    "pt": "Converter números para escrita chinesa maiúscula de RMB"
+  },
+  "随机打乱": {
+    "en": "Shuffle",
+    "ru": "Перемешать",
+    "ja": "シャッフル",
+    "ko": "무작위 섞기",
+    "es": "Mezclar aleatoriamente",
+    "fr": "Mélanger aléatoirement",
+    "de": "Zufällig mischen",
+    "pt": "Embaralhar"
+  },
+  "缩略图显示页面尺寸与方向，不渲染正文，确保纯主线程运行；可拖动卡片或用箭头调整顺序": {
+    "en": "Thumbnails show page size and orientation without rendering content, keeping processing on the main thread. Drag cards or use arrows to reorder.",
+    "ru": "Миниатюры показывают размер и ориентацию страницы без отрисовки содержимого, обработка выполняется в основном потоке. Перетаскивайте карточки или используйте стрелки для изменения порядка.",
+    "ja": "サムネイルは本文を描画せず、ページのサイズと向きのみを表示し、メインスレッドだけで処理します。カードをドラッグするか矢印で順序を変更できます。",
+    "ko": "썸네일은 본문을 렌더링하지 않고 페이지 크기와 방향만 표시하여 메인 스레드에서만 처리합니다. 카드를 드래그하거나 화살표로 순서를 바꿀 수 있습니다.",
+    "es": "Las miniaturas muestran el tamaño y la orientación sin renderizar el contenido, manteniendo todo en el hilo principal. Arrastre las tarjetas o use las flechas para reordenar.",
+    "fr": "Les vignettes affichent la taille et l'orientation sans rendre le contenu, tout reste sur le fil principal. Glissez les cartes ou utilisez les flèches pour réorganiser.",
+    "de": "Miniatur zeigen nur Seitengröße und Ausrichtung ohne Inhaltsrendering; die Verarbeitung läuft im Haupt-Thread. Karten ziehen oder per Pfeilen neu anordnen.",
+    "pt": "As miniaturas mostram apenas tamanho e orientação sem renderizar o conteúdo, mantendo tudo na thread principal. Arraste os cartões ou use as setas para reordenar."
+  },
+  "提取主色": {
+    "en": "Extract main color",
+    "ru": "Извлечь основной цвет",
+    "ja": "メインカラーを抽出する",
+    "ko": "메인 컬러 추출",
+    "es": "Extraer color principal",
+    "fr": "Extraire la couleur principale",
+    "de": "Hauptfarbe extrahieren",
+    "pt": "Extraia a cor principal"
+  },
+  "添加行号": {
+    "en": "Add line number",
+    "ru": "Добавить номер строки",
+    "ja": "行番号を追加",
+    "ko": "줄 번호 추가",
+    "es": "Agregar número de línea",
+    "fr": "Ajouter un numéro de ligne",
+    "de": "Zeilennummer hinzufügen",
+    "pt": "Adicionar número de linha"
+  },
+  "图片读取失败": {
+    "en": "Image reading failed",
+    "ru": "Чтение изображения не удалось",
+    "ja": "画像の読み込みに失敗しました",
+    "ko": "이미지 읽기 실패",
+    "es": "Falló la lectura de la imagen",
+    "fr": "La lecture de l'image a échoué",
+    "de": "Das Lesen des Bildes ist fehlgeschlagen",
+    "pt": "Falha na leitura da imagem"
+  },
+  "图片取色调色板": {
+    "en": "Image Color Picker & Palette",
+    "ru": "Пипетка и палитра изображения",
+    "ja": "画像の色取得とパレット",
+    "ko": "이미지 색상 선택 및 팔레트",
+    "es": "Selector de color y paleta",
+    "fr": "Pipette à couleurs et palette",
+    "de": "Bild-Farbpicker & Palette",
+    "pt": "Seletor de cores e paleta"
+  },
+  "图片取色与调色板": {
+    "en": "Pick colors from an image and build a palette",
+    "ru": "Выбирайте цвета из изображения и создавайте палитру",
+    "ja": "画像から色を取得してパレットを作成",
+    "ko": "이미지에서 색상을 추출해 팔레트 만들기",
+    "es": "Elija colores de una imagen y cree una paleta",
+    "fr": "Choisissez des couleurs dans une image et créez une palette",
+    "de": "Farben aus einem Bild auswählen und eine Palette erstellen",
+    "pt": "Escolha cores de uma imagem e crie uma paleta"
+  },
+  "图片以 Data URL 内嵌于 Markdown 与 HTML 中": {
+    "en": "Images are embedded in Markdown and HTML as Data URLs",
+    "ru": "Изображения встроены в Markdown и HTML как URL-адреса данных.",
+    "ja": "画像はデータ URL として Markdown および HTML に埋め込まれます",
+    "ko": "이미지는 Markdown 및 HTML에 데이터 URL로 포함됩니다.",
+    "es": "Las imágenes están incrustadas en Markdown y HTML como URL de datos",
+    "fr": "Les images sont intégrées dans Markdown et HTML en tant qu'URL de données",
+    "de": "Bilder werden als Daten-URLs in Markdown und HTML eingebettet",
+    "pt": "As imagens são incorporadas em Markdown e HTML como URLs de dados"
+  },
+  "拖入 DOCX 文档，或点击选择": {
+    "en": "Drag in a DOCX document, or click to select",
+    "ru": "Перетащите документ DOCX или щелкните, чтобы выбрать",
+    "ja": "DOCX ドキュメント内にドラッグするか、クリックして選択します",
+    "ko": "DOCX 문서를 드래그하거나 클릭하여 선택하세요.",
+    "es": "Arrastre un documento DOCX o haga clic para seleccionar",
+    "fr": "Faites glisser dans un document DOCX ou cliquez pour sélectionner",
+    "de": "Ziehen Sie ein DOCX-Dokument hinein oder klicken Sie, um es auszuwählen",
+    "pt": "Arraste um documento DOCX ou clique para selecionar"
+  },
+  "拖入 XLS / XLSX / CSV 文件，或点击选择": {
+    "en": "Drag in XLS / XLSX / CSV file or click to select",
+    "ru": "Перетащите файл XLS/XLSX/CSV или щелкните, чтобы выбрать.",
+    "ja": "XLS / XLSX / CSV ファイルをドラッグするか、クリックして選択します",
+    "ko": "XLS/XLSX/CSV 파일을 드래그하거나 클릭하여 선택하세요.",
+    "es": "Arrastre el archivo XLS/XLSX/CSV o haga clic para seleccionar",
+    "fr": "Faites glisser le fichier XLS / XLSX / CSV ou cliquez pour sélectionner",
+    "de": "Ziehen Sie die XLS-/XLSX-/CSV-Datei hinein oder klicken Sie, um sie auszuwählen",
+    "pt": "Arraste o arquivo XLS / XLSX / CSV ou clique para selecionar"
+  },
+  "拖拽排序、提取、旋转与插入空白页": {
+    "en": "Drag to reorder, extract, rotate, or insert blank pages",
+    "ru": "Перетаскивайте для сортировки, извлечения, поворота и вставки пустых страниц",
+    "ja": "ドラッグで並べ替え・抽出・回転・空白ページ挿入",
+    "ko": "드래그로 정렬, 추출, 회전 및 빈 페이지 삽입",
+    "es": "Arrastre para reordenar, extraer, rotar o insertar páginas en blanco",
+    "fr": "Glissez pour réorganiser, extraire, pivoter ou insérer des pages vierges",
+    "de": "Ziehen zum Sortieren, Extrahieren, Drehen und Einfügen leerer Seiten",
+    "pt": "Arraste para reordenar, extrair, girar ou inserir páginas em branco"
+  },
+  "拖拽重排、提取、删除、旋转与插入空白页": {
+    "en": "Drag to reorder, extract, delete, rotate, or insert blank pages",
+    "ru": "Перетаскивайте для переупорядочивания, извлечения, удаления, поворота и вставки пустых страниц",
+    "ja": "ドラッグで並べ替え・抽出・削除・回転・空白ページ挿入",
+    "ko": "드래그로 재배열, 추출, 삭제, 회전 및 빈 페이지 삽입",
+    "es": "Arrastre para reordenar, extraer, eliminar, rotar o insertar páginas en blanco",
+    "fr": "Glissez pour réorganiser, extraire, supprimer, pivoter ou insérer des pages vierges",
+    "de": "Ziehen zum Neuordnen, Extrahieren, Löschen, Drehen und Einfügen leerer Seiten",
+    "pt": "Arraste para reordenar, extrair, excluir, girar ou inserir páginas em branco"
+  },
+  "文本批量替换与行处理": {
+    "en": "Batch Find & Replace and Line Processing",
+    "ru": "Пакетная замена и обработка строк",
+    "ja": "一括置換と行処理",
+    "ko": "일괄 찾기·바꾸기 및 줄 처리",
+    "es": "Reemplazo masivo y procesamiento de líneas",
+    "fr": "Remplacement par lots et traitement des lignes",
+    "de": "Stapelweise Suchen/Ersetzen und Zeilenverarbeitung",
+    "pt": "Substituição em lote e processamento de linhas"
+  },
+  "行处理": {
+    "en": "Line processing",
+    "ru": "Обработка строк",
+    "ja": "行処理",
+    "ko": "줄 처리",
+    "es": "Procesamiento de líneas",
+    "fr": "Traitement des lignes",
+    "de": "Zeilenverarbeitung",
+    "pt": "Processamento de linhas"
+  },
+  "行号": {
+    "en": "Line number",
+    "ru": "Номер строки",
+    "ja": "行番号",
+    "ko": "줄 번호",
+    "es": "Número de línea",
+    "fr": "Numéro de ligne",
+    "de": "Zeilennummer",
+    "pt": "Número da linha"
+  },
+  "行去重": {
+    "en": "Remove duplicate lines",
+    "ru": "Удалить повторяющиеся строки",
+    "ja": "重複行を削除",
+    "ko": "중복 줄 제거",
+    "es": "Eliminar líneas duplicadas",
+    "fr": "Supprimer les lignes en double",
+    "de": "Doppelte Zeilen entfernen",
+    "pt": "Remover linhas duplicadas"
+  },
+  "行首前缀": {
+    "en": "Line prefix",
+    "ru": "Префикс строки",
+    "ja": "行頭プレフィックス",
+    "ko": "줄 시작 접두사",
+    "es": "Prefijo de línea",
+    "fr": "Préfixe de ligne",
+    "de": "Zeilenpräfix",
+    "pt": "Prefixo de linha"
+  },
+  "行尾后缀": {
+    "en": "Line suffix",
+    "ru": "Суффикс строки",
+    "ja": "行末サフィックス",
+    "ko": "줄 끝 접미사",
+    "es": "Sufijo de línea",
+    "fr": "Suffixe de ligne",
+    "de": "Zeilensuffix",
+    "pt": "Sufixo de linha"
+  },
+  "旋转选中页": {
+    "en": "Rotate selected pages",
+    "ru": "Повернуть выбранные страницы",
+    "ja": "選択ページを回転",
+    "ko": "선택 페이지 회전",
+    "es": "Rotar páginas seleccionadas",
+    "fr": "Faire pivoter les pages sélectionnées",
+    "de": "Ausgewählte Seiten drehen",
+    "pt": "Girar páginas selecionadas"
+  },
+  "选中页另存为单页 ZIP": {
+    "en": "Save the selected page as a single page ZIP",
+    "ru": "Сохраните выбранную страницу как одностраничный ZIP-файл.",
+    "ja": "選択したページを単一ページの ZIP として保存します",
+    "ko": "선택한 페이지를 단일 페이지 ZIP으로 저장",
+    "es": "Guarde la página seleccionada como un ZIP de una sola página",
+    "fr": "Enregistrez la page sélectionnée en tant que ZIP d'une seule page",
+    "de": "Speichern Sie die ausgewählte Seite als Einzelseiten-ZIP",
+    "pt": "Salve a página selecionada como um ZIP de página única"
+  },
+  "页面整理": {
+    "en": "Page organizer",
+    "ru": "Упорядочивание страниц",
+    "ja": "ページ整理",
+    "ko": "페이지 정리",
+    "es": "Organizar páginas",
+    "fr": "Organisation des pages",
+    "de": "Seiten organisieren",
+    "pt": "Organizar páginas"
+  },
+  "移动鼠标查看颜色，点击锁定当前颜色": {
+    "en": "Hover over the image to preview a color, click to pick it",
+    "ru": "Наведите на изображение для предпросмотра цвета, нажмите для выбора",
+    "ja": "画像上でカーソルを動かして色を確認し、クリックして確定します",
+    "ko": "이미지 위로 마우스를 이동해 색을 보고 클릭해 선택합니다",
+    "es": "Pase el cursor sobre la imagen para ver el color y haga clic para elegirlo",
+    "fr": "Survolez l'image pour voir la couleur, cliquez pour la choisir",
+    "de": "Über das Bild fahren, um die Farbe zu sehen, und klicken zum Auswählen",
+    "pt": "Passe o mouse sobre a imagem para ver a cor e clique para escolher"
+  },
+  "已按设置拆分并打包": {
+    "en": "Split and packaged by settings",
+    "ru": "Разделить и упаковать по настройкам",
+    "ja": "設定ごとに分割してパッケージ化する",
+    "ko": "설정별로 분할 및 패키징",
+    "es": "Dividido y empaquetado por configuración",
+    "fr": "Divisé et emballé par paramètres",
+    "de": "Nach Einstellungen aufgeteilt und verpackt",
+    "pt": "Dividido e empacotado por configurações"
+  },
+  "已复制 CSS": {
+    "en": "CSS copied",
+    "ru": "CSS скопирован",
+    "ja": "CSSをコピーしました",
+    "ko": "CSS가 복사되었습니다.",
+    "es": "CSS copiado",
+    "fr": "CSS copié",
+    "de": "CSS kopiert",
+    "pt": "CSS copiado"
+  },
+  "已复制 HEX": {
+    "en": "HEX copied",
+    "ru": "HEX скопирован",
+    "ja": "HEX をコピーしました",
+    "ko": "HEX 복사됨",
+    "es": "HEX copiado",
+    "fr": "HEX copié",
+    "de": "HEX kopiert",
+    "pt": "HEX copiado"
+  },
+  "已合并": {
+    "en": "Merged",
+    "ru": "Объединено",
+    "ja": "合併しました",
+    "ko": "병합됨",
+    "es": "Fusionado",
+    "fr": "Fusionné",
+    "de": "Zusammengeführt",
+    "pt": "Mesclado"
+  },
+  "已生成": {
+    "en": "Generated",
+    "ru": "Сгенерировано",
+    "ja": "生成された",
+    "ko": "생성됨",
+    "es": "Generado",
+    "fr": "Généré",
+    "de": "Generiert",
+    "pt": "Gerado"
+  },
+  "在此粘贴或输入多行文本": {
+    "en": "Paste or enter multiple lines of text here",
+    "ru": "Вставьте или введите сюда несколько строк текста",
+    "ja": "ここに複数行のテキストを貼り付けるか入力します",
+    "ko": "여기에 여러 줄의 텍스트를 붙여넣거나 입력하세요.",
+    "es": "Pegue o ingrese varias líneas de texto aquí",
+    "fr": "Collez ou saisissez plusieurs lignes de texte ici",
+    "de": "Fügen Sie hier mehrere Textzeilen ein oder geben Sie sie ein",
+    "pt": "Cole ou insira várias linhas de texto aqui"
+  },
+  "暂无主色": {
+    "en": "No dominant colors yet",
+    "ru": "Основные цвета пока не извлечены",
+    "ja": "主要色はまだありません",
+    "ko": "주요 색상이 아직 없습니다",
+    "es": "Aún no hay colores dominantes",
+    "fr": "Aucune couleur dominante pour le moment",
+    "de": "Noch keine dominanten Farben",
+    "pt": "Ainda sem cores dominantes"
+  },
+  "正在拆分页面…": {
+    "en": "Splitting page…",
+    "ru": "Разделение страницы…",
+    "ja": "ページを分割しています…",
+    "ko": "페이지 분할 중…",
+    "es": "Dividiendo página…",
+    "fr": "Fractionnement de la page…",
+    "de": "Seite wird geteilt...",
+    "pt": "Dividindo página…"
+  },
+  "正在处理工作簿…": {
+    "en": "Working on workbook…",
+    "ru": "Работа над рабочей тетрадью…",
+    "ja": "ワークブックを作成中…",
+    "ko": "통합문서 작업 중…",
+    "es": "Trabajando en el libro de trabajo...",
+    "fr": "Travailler sur un classeur…",
+    "de": "An Arbeitsmappe arbeiten…",
+    "pt": "Trabalhando na pasta de trabalho…"
+  },
+  "正在读取 PDF…": {
+    "en": "Reading PDF…",
+    "ru": "Чтение PDF…",
+    "ja": "PDF を読んでいます…",
+    "ko": "PDF를 읽는 중…",
+    "es": "Leyendo PDF…",
+    "fr": "Lecture de PDF…",
+    "de": "PDF lesen…",
+    "pt": "Lendo PDF…"
+  },
+  "正在加载 DOCX 解析组件…": {
+    "en": "Loading DOCX parsing component...",
+    "ru": "Загрузка компонента анализа DOCX...",
+    "ja": "DOCX 解析コンポーネントをロードしています...",
+    "ko": "DOCX 구문 분석 구성요소 로드 중...",
+    "es": "Cargando componente de análisis DOCX...",
+    "fr": "Chargement du composant d'analyse DOCX...",
+    "de": "DOCX-Parsing-Komponente wird geladen...",
+    "pt": "Carregando componente de análise DOCX..."
+  },
+  "正在生成 PDF…": {
+    "en": "Generating PDF…",
+    "ru": "Создание PDF-файла…",
+    "ja": "PDF を生成中…",
+    "ko": "PDF 생성 중…",
+    "es": "Generando PDF…",
+    "fr": "Génération de PDF…",
+    "de": "PDF wird erstellt…",
+    "pt": "Gerando PDF…"
+  },
+  "正则": {
+    "en": "Regex",
+    "ru": "Регулярное выражение",
+    "ja": "正規表現",
+    "ko": "정규식",
+    "es": "Expresión regular",
+    "fr": "Expression régulière",
+    "de": "Regex",
+    "pt": "Expressão regular"
+  },
+  "正则表达式无效": {
+    "en": "Invalid regular expression",
+    "ru": "Недопустимое регулярное выражение",
+    "ja": "無効な正規表現です",
+    "ko": "잘못된 정규 표현식",
+    "es": "Expresión regular no válida",
+    "fr": "Expression régulière invalide",
+    "de": "Ungültiger regulärer Ausdruck",
+    "pt": "Expressão regular inválida"
+  },
+  "正则替换、去空行去重、排序、加行号与人民币大写": {
+    "en": "Regex replace, trim blank lines, deduplicate, sort, number lines, and RMB uppercase",
+    "ru": "Замена по регулярному выражению, удаление пустых строк и дублей, сортировка, нумерация и прописная форма юаней",
+    "ja": "正規表現置換、空行削除・重複削除、並べ替え、行番号付与、人民元の漢字大写字変換",
+    "ko": "정규식 치환, 빈 줄·중복 제거, 정렬, 줄 번호, 위안화 한자 대문자 변환",
+    "es": "Reemplazo con regex, eliminar líneas vacías y duplicadas, ordenar, numerar y mayúsculas de RMB",
+    "fr": "Remplacement regex, suppression des lignes vides et doublons, tri, numérotation et écriture RMB",
+    "de": "Regex-Ersetzung, Leerzeilen und Duplikate entfernen, sortieren, nummerieren und RMB-Großschrift",
+    "pt": "Substituição regex, remover linhas vazias e duplicadas, ordenar, numerar e maiúsculas de RMB"
+  },
+  "重排": {
+    "en": "rearrange",
+    "ru": "переставить",
+    "ja": "並べ替える",
+    "ko": "재배열하다",
+    "es": "arreglar de nuevo",
+    "fr": "réarranger",
+    "de": "neu anordnen",
+    "pt": "reorganizar"
+  },
+  "主色": {
+    "en": "dominant color",
+    "ru": "основной цвет",
+    "ja": "主要色",
+    "ko": "주요 색상",
+    "es": "color dominante",
+    "fr": "couleur dominante",
+    "de": "Hauptfarbe",
+    "pt": "cor dominante"
+  },
+  "主色数量": {
+    "en": "Number of dominant colors",
+    "ru": "Количество основных цветов",
+    "ja": "主要色の数",
+    "ko": "주요 색상 개수",
+    "es": "Número de colores dominantes",
+    "fr": "Nombre de couleurs dominantes",
+    "de": "Anzahl dominanter Farben",
+    "pt": "Número de cores dominantes"
+  },
+  "主色提取忽略纯黑与纯白": {
+    "en": "Main color extraction ignores pure black and pure white",
+    "ru": "При выделении основного цвета игнорируется чистый черный и чистый белый цвет.",
+    "ja": "メインカラー抽出は純粋な黒と純粋な白を無視します",
+    "ko": "주색 추출은 순흑색과 순백색을 무시합니다.",
+    "es": "La extracción del color principal ignora el negro puro y el blanco puro",
+    "fr": "L'extraction des couleurs principales ignore le noir pur et le blanc pur",
+    "de": "Bei der Hauptfarbenextraktion werden reines Schwarz und reines Weiß ignoriert",
+    "pt": "A extração da cor principal ignora o preto puro e o branco puro"
+  },
+  "自然排序": {
+    "en": "Natural sort",
+    "ru": "Естественная сортировка",
+    "ja": "自然順ソート",
+    "ko": "자연 정렬",
+    "es": "Orden natural",
+    "fr": "Tri naturel",
+    "de": "Natürliche Sortierung",
+    "pt": "Ordenação natural"
+  },
+  "Excel 合并 / 拆分": {
+    "en": "Excel merge / split",
+    "ru": "Excel: объединение / разделение",
+    "ja": "Excel 結合 / 分割",
+    "ko": "Excel 병합 / 분할",
+    "es": "Combinar / dividir Excel",
+    "fr": "Fusionner / diviser Excel",
+    "de": "Excel zusammenführen / aufteilen",
+    "pt": "Mesclar / dividir Excel"
+  },
+  "PDF 页面整理": {
+    "en": "PDF page organizer",
+    "ru": "Упорядочивание страниц PDF",
+    "ja": "PDF ページ整理",
+    "ko": "PDF 페이지 정리",
+    "es": "Organizar páginas de PDF",
+    "fr": "Organisation des pages PDF",
+    "de": "PDF-Seiten organisieren",
+    "pt": "Organizar páginas de PDF"
+  },
+  "Word 转 Markdown": {
+    "en": "Word to Markdown",
+    "ru": "Word → Markdown",
+    "ja": "Word → Markdown",
+    "ko": "Word → Markdown",
+    "es": "Word → Markdown",
+    "fr": "Word → Markdown",
+    "de": "Word → Markdown",
+    "pt": "Word → Markdown"
   }
 };

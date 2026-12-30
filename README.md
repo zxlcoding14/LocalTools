@@ -6,16 +6,16 @@
 
 | 分类 | 工具 |
 |---|---|
-| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图、图片拼接、图片打码、图片 Base64、HEIC 转换、SVG 转 PNG/ICO |
-| PDF 与 Office | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理、PDF 添加页码、Office 元数据清除、CSV ↔ Excel 互转 |
+| 图片 | 图片压缩、格式转换、图片缩放、去除 EXIF、AI 图片识别、AI 元数据清除、图片裁剪、旋转与翻转、图片加水印、九宫格切图、图片拼接、图片打码、图片 Base64、HEIC 转换、SVG 转 PNG/ICO、图片取色调色板 |
+| PDF 与 Office | PDF 合并、PDF 拆分、图片转 PDF、PDF 转图片、PDF 压缩、PDF 旋转、删除 PDF 页面、PDF 添加水印、PDF 提取文字、PDF 转 Word、PDF 转 Excel、PDF 转 PPT、Word 转 PDF、Excel 转 PDF、PDF 元数据清理、PDF 添加页码、Office 元数据清除、CSV ↔ Excel 互转、PDF 页面整理、Excel 合并 / 拆分、Word 转 Markdown |
 | 音频与视频 | AI 音频识别、AI 视频识别、视频取帧（九宫格拼图）、视频转 GIF、音频格式转换、音频裁剪拼接、音频压缩、音量调整、音频降噪、音频元数据清除、视频提取音频、视频裁剪、视频压缩与转码、视频静音与替换音轨、图片合成视频、录音与录屏、字幕转换 |
-| 文本 | 字数统计、文本去重排序、文本加密（AES-256-GCM）、文本编码转换、Markdown 转 HTML |
+| 文本 | 字数统计、文本去重排序、文本加密（AES-256-GCM）、文本编码转换、Markdown 转 HTML、文本批量替换与行处理 |
 | 程序员 | JSON 格式化、Base64 编解码、哈希计算（SHA-1/256/384/512）、二维码生成、UUID 生成、时间戳转换、URL 编解码、正则测试器、文本 Diff、JWT 解码、颜色转换、安全随机生成、JSON 转 TS、HTML 转义、进制转换、JSON·CSV·YAML 转换、二维码识别、命名风格转换、SQL 格式化、Cron 表达式解析 |
 | 文件打包 | ZIP 打包（多文件 / 文件夹批量打包，保留目录结构，可调压缩级别与 AES-256 加密）、ZIP 解包（批量导入多个压缩包，勾选提取，支持 ZipCrypto / AES 密码）、文件哈希校验（MD5 / SHA-1 / SHA-256 / SHA-384 / SHA-512 批量）、文件批量重命名、文件分割与合并 |
 
 ## 多语言
 
-默认语言为**英语**，顶栏可切换 **English / 中文 / Русский / 日本語 / 한국어 / Español / Français / Deutsch / Português**（共 9 种语言）；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、80 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
+默认语言为**英语**，顶栏可切换 **English / 中文 / Русский / 日本語 / 한국어 / Español / Français / Deutsch / Português**（共 9 种语言）；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、85 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
 ## 本地运行
 
@@ -65,7 +65,8 @@ LocalTools/
 │   ├── tools19.js          # HEIC 转换（按需加载纯 JS 版 libheif）
 │   ├── tools20.js          # 文件批量重命名、文件分割与合并、文本编码转换、Markdown 转 HTML
 │   ├── tools21.js          # Office 元数据清除、CSV↔Excel 互转、PDF 添加页码
-│   └── tools22.js          # SVG 转 PNG/ICO、命名风格转换、SQL 格式化、Cron 解析（最后加载并启动应用）
+│   ├── tools22.js          # SVG 转 PNG/ICO、命名风格转换、SQL 格式化、Cron 解析
+│   └── tools23.js          # PDF 页面整理、Excel 合并/拆分、Word 转 Markdown、图片取色、文本批量替换（最后加载并启动应用）
 └── vendor/                 # 本地依赖（离线可用）
     ├── pdf-lib.min.js      # PDF 生成/合并/拆分
     ├── pdf.min.js          # pdf.js 渲染引擎（转图片/压缩/提字）
@@ -207,6 +208,14 @@ LocalTools/
 - **命名风格转换**：自动拆分 camelCase / PascalCase / snake_case / kebab-case / 空格等标识符，互转为 camelCase、PascalCase、snake_case、SCREAMING_SNAKE_CASE、kebab-case、Title Case、dot.case。
 - **SQL 格式化**：自写词法分析器保护字符串字面量与注释，统一关键字大小写、按主子句换行并依括号层级缩进，支持 2 / 4 空格缩进。
 - **Cron 表达式解析**：支持 5 字段（分 时 日 月 周）与 6 字段（含秒）、`* , - / ?`、月份 / 星期英文缩写及 `@daily` 等别名；逐字段列出匹配值、给出中文含义并预测未来多次执行时间（本地时区）。日与周同时指定时按 OR 匹配（满足其一即执行）。
+
+## 高频办公与取色工具说明（tools23）
+
+- **PDF 页面整理**：读取 PDF 页数、尺寸与旋转角度，卡片展示页面尺寸与方向（不渲染正文，全程主线程，不加载 pdf.js Worker）；支持拖拽或箭头重排、勾选提取、删除、逐页旋转 90°、在选中页后插入空白页、多步撤销与恢复原始，导出整理后的 PDF 或把选中页分别导出为单页 PDF 并打包 ZIP。
+- **Excel 合并 / 拆分**：复用本地 SheetJS，合并模式支持多文件按「每个文件一个工作表」或「汇总全部工作表」合并为单个 XLSX；拆分模式支持单个 XLSX 按工作表拆为多个文件，或按指定行数拆分每个工作表并打包 ZIP。
+- **Word 转 Markdown**：按需加载本地 mammoth 解析 DOCX，批量转换为 Markdown 与 HTML 两种结果；保留标题、粗体、斜体、列表、引用、表格与图片（以 Data URL 内嵌），不依赖服务端。
+- **图片取色调色板**：Canvas 悬停预览颜色、点击锁定 HEX / RGB / HSL 并一键复制；按颜色分桶统计提取主色（可忽略纯黑纯白、可调主色数量），支持点击色块复制，导出 CSS 变量、JSON 或 PNG 色卡。
+- **文本批量替换与行处理**：普通或正则替换（忽略大小写）、去首尾空白、删空行、行去重、5 种排序（含自然排序与随机打乱）、反转行序、行首前缀 / 行尾后缀、添加行号与数字转人民币大写（先转换正文金额再加行号，避免影响行号）。
 
 ## 结果文件命名
 
