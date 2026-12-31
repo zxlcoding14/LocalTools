@@ -19,6 +19,8 @@
 
 默认语言为**英语**，顶栏可切换 **English / 中文 / Русский / 日本語 / 한국어 / Español / Français / Deutsch / Português**（共 9 种语言）；语言偏好保存在本地 `localStorage`（`lt-lang`）。首页、81 个工具界面、提示与错误信息均已本地化，源文案仍为中文，通过 `assets/i18n-dict.js` 词典与 `assets/i18n.js` 运行时切换，无需联网。
 
+跨站跳转：与门户站 waoutools.com 互跳时，出站链接会自动附带 `?lang=<id>`；到达后优先读取该参数并写入本域 `localStorage`（`lt-lang`），随后从地址栏移除参数，保证跳转前后语言一致、之后刷新仍保持。
+
 ## 本地运行
 
 ```bash

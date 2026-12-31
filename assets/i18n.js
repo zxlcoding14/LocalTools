@@ -18,8 +18,22 @@ const DICT = window.LT_I18N_DICT || {};
 const ATTRS = ['placeholder','title','aria-label','alt'];
 const SKIP_TAGS = /^(SCRIPT|STYLE)$/;
 const CJK = /[\u4e00-\u9fff]/;
+const HANDOFF_HOSTS = ['waoutools.com','www.waoutools.com'];
 let lang = 'en';
-try{ const saved=localStorage.getItem('lt-lang'); if(saved && LANGS.some(l=>l.id===saved)) lang=saved; }catch(e){}
+try{
+  const q = new URLSearchParams(location.search).get('lang');
+  if(q && LANGS.some(l=>l.id===q)){
+    lang = q;
+    try{ localStorage.setItem('lt-lang', lang); }catch(e){}
+    try{
+      const u = new URL(location.href);
+      u.searchParams.delete('lang');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    }catch(e){}
+  }else{
+    const saved=localStorage.getItem('lt-lang'); if(saved && LANGS.some(l=>l.id===saved)) lang=saved;
+  }
+}catch(e){}
 let applying = false;
 let onChange = null;
 const textOrig = new WeakMap();
@@ -39,6 +53,21 @@ function t(s){
     if(out.includes(key)) out=out.split(key).join(DICT[key][lang]);
   }
   return out;
+}
+/* 跳往门户站时把当前语言带在 URL 上，让不同域名的站点也能保持语言一致 */
+function syncLangLinks(root){
+  root = root || document;
+  const links = [];
+  if(root.nodeType === 1 && root.matches && root.matches('a[href]')) links.push(root);
+  if(root.querySelectorAll) links.push(...root.querySelectorAll('a[href]'));
+  for(const a of links){
+    let u;
+    try{ u = new URL(a.getAttribute('href'), location.href); }catch(e){ continue; }
+    if(!/^https?:$/.test(u.protocol) || !HANDOFF_HOSTS.includes(u.hostname)) continue;
+    if(u.searchParams.get('lang') === lang) continue;
+    u.searchParams.set('lang', lang);
+    a.setAttribute('href', u.href);
+  }
 }
 function skipEl(el){
   return !!(el && (SKIP_TAGS.test(el.tagName) || el.hasAttribute?.('data-no-i18n') || el.closest?.('[data-no-i18n]')));
@@ -87,6 +116,7 @@ function refresh(root){
     document.title=t('挖藕 本地工具站');
     const meta=document.querySelector('meta[name="description"]');
     if(meta) meta.content=t('图片压缩、PDF 与 Office 互转、程序员常用工具，即开即用、无水印、免注册。');
+    syncLangLinks(document);
     const sel=document.getElementById('langSelect');
     if(sel) sel.value=lang;
     try{ window.dispatchEvent(new CustomEvent('lt-langchange',{detail:lang})); }catch(e){}
@@ -115,12 +145,12 @@ function init(){
     }
     if(!touched.size) return;
     applying=true;
-    try{ for(const n of touched){ if(n.nodeType===3) translateTextNode(n); else walkTree(n,()=>{}); } }
+    try{ for(const n of touched){ if(n.nodeType===3) translateTextNode(n); else { walkTree(n,()=>{}); syncLangLinks(n); } } }
     finally{ applying=false; }
   });
   mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
   refresh();
 }
-window.LT_I18N = {LANGS, t, setLang, getLang:()=>lang, refresh, init, setOnChange:fn=>{onChange=fn;}};
+window.LT_I18N = {LANGS, t, setLang, getLang:()=>lang, refresh, init, setOnChange:fn=>{onChange=fn;}, syncLangLinks};
 init();
 })();
