@@ -18819,5 +18819,615 @@ window.LT_I18N_DICT = {
     "fr": "Renommer, diviser et fusionner, ZIP et nettoyage des métadonnées",
     "de": "Umbenennen, Teilen & Zusammenführen, ZIP und Metadatenbereinigung",
     "pt": "Renomear, dividir e mesclar, ZIP e limpeza de metadados"
+  },
+  "A4 宽度（794px）": {
+    "en": "A4 width (794px)",
+    "ru": "Ширина A4 (794 px)",
+    "ja": "A4 幅（794px）",
+    "ko": "A4 너비 (794px)",
+    "es": "Ancho A4 (794 px)",
+    "fr": "Largeur A4 (794 px)",
+    "de": "A4-Breite (794 px)",
+    "pt": "Largura A4 (794 px)"
+  },
+  "HTML": {
+    "en": "HTML",
+    "ru": "HTML",
+    "ja": "HTML",
+    "ko": "HTML",
+    "es": "HTML",
+    "fr": "HTML",
+    "de": "HTML",
+    "pt": "HTML"
+  },
+  "HTML / Markdown 转 PDF 与长图": {
+    "en": "HTML / Markdown to PDF & Long Image",
+    "ru": "HTML / Markdown в PDF и длинное изображение",
+    "ja": "HTML / Markdown を PDF・長尺画像に変換",
+    "ko": "HTML / Markdown을 PDF 및 긴 이미지로 변환",
+    "es": "HTML / Markdown a PDF y imagen larga",
+    "fr": "HTML / Markdown en PDF et image longue",
+    "de": "HTML / Markdown zu PDF & Langbild",
+    "pt": "HTML / Markdown para PDF e imagem longa"
+  },
+  "Markdown": {
+    "en": "Markdown",
+    "ru": "Markdown",
+    "ja": "Markdown",
+    "ko": "Markdown",
+    "es": "Markdown",
+    "fr": "Markdown",
+    "de": "Markdown",
+    "pt": "Markdown"
+  },
+  "PDF 页边距": {
+    "en": "PDF margins",
+    "ru": "Поля PDF",
+    "ja": "PDF の余白",
+    "ko": "PDF 여백",
+    "es": "Márgenes del PDF",
+    "fr": "Marges du PDF",
+    "de": "PDF-Ränder",
+    "pt": "Margens do PDF"
+  },
+  "中边距": {
+    "en": "Medium",
+    "ru": "Средние",
+    "ja": "標準",
+    "ko": "보통",
+    "es": "Medio",
+    "fr": "Moyen",
+    "de": "Mittel",
+    "pt": "Médio"
+  },
+  "仅使用本地图片（Data URL）可离线渲染；外部图片受浏览器安全策略限制": {
+    "en": "Only local images (Data URL) render offline; external images are restricted by browser security",
+    "ru": "Только локальные изображения (Data URL) отображаются офлайн; внешние ограничены политикой безопасности браузера",
+    "ja": "オフライン描画にはローカル画像（Data URL）のみ使用できます。外部画像はブラウザーのセキュリティ制限を受けます",
+    "ko": "로컬 이미지(Data URL)만 오프라인으로 렌더링됩니다. 외부 이미지는 브라우저 보안 정책의 제한을 받습니다",
+    "es": "Solo las imágenes locales (Data URL) se renderizan sin conexión; las externas están limitadas por la seguridad del navegador",
+    "fr": "Seules les images locales (Data URL) sont rendues hors ligne ; les images externes sont limitées par la sécurité du navigateur",
+    "de": "Nur lokale Bilder (Data URL) werden offline gerendert; externe Bilder unterliegen den Browser-Sicherheitsregeln",
+    "pt": "Apenas imagens locais (Data URL) são renderizadas offline; imagens externas são limitadas pela segurança do navegador"
+  },
+  "内容宽度": {
+    "en": "Content width",
+    "ru": "Ширина содержимого",
+    "ja": "コンテンツ幅",
+    "ko": "콘텐츠 너비",
+    "es": "Ancho del contenido",
+    "fr": "Largeur du contenu",
+    "de": "Inhaltsbreite",
+    "pt": "Largura do conteúdo"
+  },
+  "在此粘贴 Markdown 或 HTML 内容": {
+    "en": "Paste Markdown or HTML content here",
+    "ru": "Вставьте сюда Markdown или HTML",
+    "ja": "ここに Markdown または HTML を貼り付け",
+    "ko": "여기에 Markdown 또는 HTML 내용을 붙여넣으세요",
+    "es": "Pega aquí el contenido Markdown o HTML",
+    "fr": "Collez ici du contenu Markdown ou HTML",
+    "de": "Markdown- oder HTML-Inhalt hier einfügen",
+    "pt": "Cole aqui o conteúdo Markdown ou HTML"
+  },
+  "大边距": {
+    "en": "Large",
+    "ru": "Большие",
+    "ja": "広め",
+    "ko": "넓게",
+    "es": "Grande",
+    "fr": "Grand",
+    "de": "Groß",
+    "pt": "Grande"
+  },
+  "安全渲染 Markdown 或 HTML，导出分页 PDF 与整页长图": {
+    "en": "Safely render Markdown or HTML into paginated PDF or full-page long image",
+    "ru": "Безопасный рендер Markdown или HTML в постраничный PDF или длинное изображение",
+    "ja": "Markdown または HTML を安全に描画し、ページ分割 PDF または長尺画像に書き出す",
+    "ko": "Markdown 또는 HTML을 안전하게 렌더링해 페이지별 PDF 또는 전체 긴 이미지로 내보내기",
+    "es": "Representa Markdown o HTML de forma segura y exporta a PDF paginado o imagen larga",
+    "fr": "Affiche Markdown ou HTML en toute sécurité et exporte en PDF paginé ou image longue",
+    "de": "Markdown oder HTML sicher rendern und als mehrseitiges PDF oder Langbild exportieren",
+    "pt": "Renderize Markdown ou HTML com segurança e exporte em PDF paginado ou imagem longa"
+  },
+  "宽屏（1080px）": {
+    "en": "Wide (1080px)",
+    "ru": "Широкий (1080 px)",
+    "ja": "ワイド（1080px）",
+    "ko": "넓은 화면 (1080px)",
+    "es": "Ancho (1080 px)",
+    "fr": "Large (1080 px)",
+    "de": "Breit (1080 px)",
+    "pt": "Largo (1080 px)"
+  },
+  "导出 PDF": {
+    "en": "Export PDF",
+    "ru": "Экспорт PDF",
+    "ja": "PDF を書き出す",
+    "ko": "PDF 내보내기",
+    "es": "Exportar PDF",
+    "fr": "Exporter PDF",
+    "de": "PDF exportieren",
+    "pt": "Exportar PDF"
+  },
+  "导出长图 PNG": {
+    "en": "Export long PNG",
+    "ru": "Экспорт длинного PNG",
+    "ja": "長尺 PNG を書き出す",
+    "ko": "긴 PNG 내보내기",
+    "es": "Exportar PNG largo",
+    "fr": "Exporter PNG long",
+    "de": "Langes PNG exportieren",
+    "pt": "Exportar PNG longo"
+  },
+  "小边距": {
+    "en": "Small",
+    "ru": "Малые",
+    "ja": "狭め",
+    "ko": "좁게",
+    "es": "Pequeño",
+    "fr": "Petit",
+    "de": "Klein",
+    "pt": "Pequeno"
+  },
+  "已生成 PDF": {
+    "en": "PDF generated",
+    "ru": "PDF создан",
+    "ja": "PDF を作成しました",
+    "ko": "PDF가 생성되었습니다",
+    "es": "PDF generado",
+    "fr": "PDF généré",
+    "de": "PDF erstellt",
+    "pt": "PDF gerado"
+  },
+  "已生成长图": {
+    "en": "Long image generated",
+    "ru": "Длинное изображение создано",
+    "ja": "長尺画像を作成しました",
+    "ko": "긴 이미지가 생성되었습니다",
+    "es": "Imagen larga generada",
+    "fr": "Image longue générée",
+    "de": "Langbild erstellt",
+    "pt": "Imagem longa gerada"
+  },
+  "拖入 .md / .html / .txt 文件，或点击选择，也可直接在下方粘贴": {
+    "en": "Drop a .md / .html / .txt file or click to select, or paste below",
+    "ru": "Перетащите файл .md / .html / .txt или нажмите для выбора, либо вставьте ниже",
+    "ja": ".md / .html / .txt ファイルをドラッグまたはクリックして選択、あるいは下に直接貼り付け",
+    "ko": ".md / .html / .txt 파일을 끌어다 놓거나 클릭해 선택하거나 아래에 직접 붙여넣으세요",
+    "es": "Arrastra un archivo .md / .html / .txt o haz clic para seleccionarlo, o pega abajo",
+    "fr": "Glissez un fichier .md / .html / .txt ou cliquez pour choisir, ou collez ci-dessous",
+    "de": ".md / .html / .txt-Datei ablegen oder klicken zum Auswählen, oder unten einfügen",
+    "pt": "Arraste um arquivo .md / .html / .txt ou clique para selecionar, ou cole abaixo"
+  },
+  "排版设置": {
+    "en": "Layout settings",
+    "ru": "Настройки макета",
+    "ja": "レイアウト設定",
+    "ko": "레이아웃 설정",
+    "es": "Ajustes de diseño",
+    "fr": "Paramètres de mise en page",
+    "de": "Layout-Einstellungen",
+    "pt": "Configurações de layout"
+  },
+  "正在渲染…": {
+    "en": "Rendering…",
+    "ru": "Рендеринг…",
+    "ja": "描画中…",
+    "ko": "렌더링 중…",
+    "es": "Renderizando…",
+    "fr": "Rendu en cours…",
+    "de": "Wird gerendert…",
+    "pt": "Renderizando…"
+  },
+  "正文字号": {
+    "en": "Body font size",
+    "ru": "Размер основного шрифта",
+    "ja": "本文の文字サイズ",
+    "ko": "본문 글자 크기",
+    "es": "Tamaño de fuente del cuerpo",
+    "fr": "Taille de police du corps",
+    "de": "Fließtext-Schriftgröße",
+    "pt": "Tamanho da fonte do corpo"
+  },
+  "渲染失败：": {
+    "en": "Rendering failed: ",
+    "ru": "Ошибка рендеринга: ",
+    "ja": "描画に失敗しました：",
+    "ko": "렌더링 실패: ",
+    "es": "Error de renderizado: ",
+    "fr": "Échec du rendu : ",
+    "de": "Rendering fehlgeschlagen: ",
+    "pt": "Falha na renderização: "
+  },
+  "生成预览": {
+    "en": "Generate preview",
+    "ru": "Создать предпросмотр",
+    "ja": "プレビューを生成",
+    "ko": "미리보기 생성",
+    "es": "Generar vista previa",
+    "fr": "Générer l'aperçu",
+    "de": "Vorschau erstellen",
+    "pt": "Gerar pré-visualização"
+  },
+  "请先输入内容": {
+    "en": "Please enter some content first",
+    "ru": "Сначала введите содержимое",
+    "ja": "まず内容を入力してください",
+    "ko": "내용을 먼저 입력하세요",
+    "es": "Introduce primero algún contenido",
+    "fr": "Saisissez d'abord du contenu",
+    "de": "Bitte zuerst Inhalt eingeben",
+    "pt": "Digite algum conteúdo primeiro"
+  },
+  "预览与导出": {
+    "en": "Preview & export",
+    "ru": "Предпросмотр и экспорт",
+    "ja": "プレビューと書き出し",
+    "ko": "미리보기 및 내보내기",
+    "es": "Vista previa y exportación",
+    "fr": "Aperçu et export",
+    "de": "Vorschau & Export",
+    "pt": "Pré-visualização e exportação"
+  },
+  "预览已就绪": {
+    "en": "Preview ready",
+    "ru": "Предпросмотр готов",
+    "ja": "プレビューの準備が完了しました",
+    "ko": "미리보기 준비 완료",
+    "es": "Vista previa lista",
+    "fr": "Aperçu prêt",
+    "de": "Vorschau bereit",
+    "pt": "Pré-visualização pronta"
+  },
+  "下载水印 PDF": {
+    "en": "Download watermarked PDF",
+    "ru": "Скачать PDF с водяным знаком",
+    "ja": "透かし入り PDF をダウンロード",
+    "ko": "워터마크 PDF 다운로드",
+    "es": "Descargar PDF con marca de agua",
+    "fr": "Télécharger le PDF filigrané",
+    "de": "PDF mit Wasserzeichen herunterladen",
+    "pt": "Baixar PDF com marca d'água"
+  },
+  "不转换": {
+    "en": "No conversion",
+    "ru": "Без преобразования",
+    "ja": "変換しない",
+    "ko": "변환 안 함",
+    "es": "Sin conversión",
+    "fr": "Aucune conversion",
+    "de": "Keine Umwandlung",
+    "pt": "Sem conversão"
+  },
+  "中 (18%)": {
+    "en": "Medium (18%)",
+    "ru": "Средний (18 %)",
+    "ja": "標準（18%）",
+    "ko": "보통 (18%)",
+    "es": "Mediano (18%)",
+    "fr": "Moyen (18 %)",
+    "de": "Mittel (18 %)",
+    "pt": "Médio (18%)"
+  },
+  "中文与字符规范化": {
+    "en": "Chinese & character normalization",
+    "ru": "Нормализация китайского текста и символов",
+    "ja": "中国語・文字の正規化",
+    "ko": "중문 및 문자 정규화",
+    "es": "Normalización de chino y caracteres",
+    "fr": "Normalisation du chinois et des caractères",
+    "de": "Chinesische & Zeichen-Normalisierung",
+    "pt": "Normalização de chinês e caracteres"
+  },
+  "中文标点转英文": {
+    "en": "Chinese punctuation to English",
+    "ru": "Китайские знаки препинания в английские",
+    "ja": "中国語の句読点を英語へ",
+    "ko": "중국어 문장부호를 영어로",
+    "es": "Puntuación china a inglesa",
+    "fr": "Ponctuation chinoise vers anglaise",
+    "de": "Chinesische Zeichensetzung zu englischer",
+    "pt": "Pontuação chinesa para inglesa"
+  },
+  "全角半角": {
+    "en": "Full-width / half-width",
+    "ru": "Полная / полуширинная форма",
+    "ja": "全角・半角",
+    "ko": "전각 / 반각",
+    "es": "Ancho completo / medio",
+    "fr": "Pleine chasse / demi-chasse",
+    "de": "Vollbreite / Halbbreite",
+    "pt": "Largura total / metade"
+  },
+  "全角转半角": {
+    "en": "Full-width to half-width",
+    "ru": "Полная форма в полуширинную",
+    "ja": "全角を半角へ",
+    "ko": "전각을 반각으로",
+    "es": "Ancho completo a medio",
+    "fr": "Pleine chasse vers demi-chasse",
+    "de": "Vollbreite zu Halbbreite",
+    "pt": "Largura total para metade"
+  },
+  "全部页": {
+    "en": "All pages",
+    "ru": "Все страницы",
+    "ja": "全ページ",
+    "ko": "모든 페이지",
+    "es": "Todas las páginas",
+    "fr": "Toutes les pages",
+    "de": "Alle Seiten",
+    "pt": "Todas as páginas"
+  },
+  "共 {n} 页": {
+    "en": "{n} pages",
+    "ru": "{n} стр.",
+    "ja": "{n} ページ",
+    "ko": "총 {n}페이지",
+    "es": "{n} páginas",
+    "fr": "{n} pages",
+    "de": "{n} Seiten",
+    "pt": "{n} páginas"
+  },
+  "半角转全角": {
+    "en": "Half-width to full-width",
+    "ru": "Полуширинная форма в полную",
+    "ja": "半角を全角へ",
+    "ko": "반각을 전각으로",
+    "es": "Ancho medio a completo",
+    "fr": "Demi-chasse vers pleine chasse",
+    "de": "Halbbreite zu Vollbreite",
+    "pt": "Metade para largura total"
+  },
+  "印章位置": {
+    "en": "Stamp position",
+    "ru": "Положение печати",
+    "ja": "判子の位置",
+    "ko": "도장 위치",
+    "es": "Posición del sello",
+    "fr": "Position du tampon",
+    "de": "Stempelposition",
+    "pt": "Posição do carimbo"
+  },
+  "印章大小": {
+    "en": "Stamp size",
+    "ru": "Размер печати",
+    "ja": "判子のサイズ",
+    "ko": "도장 크기",
+    "es": "Tamaño del sello",
+    "fr": "Taille du tampon",
+    "de": "Stempelgröße",
+    "pt": "Tamanho do carimbo"
+  },
+  "去除零宽字符": {
+    "en": "Remove zero-width characters",
+    "ru": "Удалить нулевые символы",
+    "ja": "ゼロ幅文字を削除",
+    "ko": "너비 0 문자 제거",
+    "es": "Eliminar caracteres de ancho cero",
+    "fr": "Supprimer les caractères de largeur nulle",
+    "de": "Zeichen mit Breite Null entfernen",
+    "pt": "Remover caracteres de largura zero"
+  },
+  "叠加文字或图片印章水印，支持中文": {
+    "en": "Overlay text or image/stamp watermark, Chinese supported",
+    "ru": "Наложение текстового водяного знака или печати, поддержка китайского",
+    "ja": "テキストまたは画像・判子の透かしを重ねます（中国語対応）",
+    "ko": "텍스트 또는 이미지/도장 워터마크 추가, 중국어 지원",
+    "es": "Superponer marca de agua de texto o sello, compatible con chino",
+    "fr": "Superposer un filigrane texte ou tampon, prise en charge du chinois",
+    "de": "Text- oder Bild-/Stempelwasserzeichen, Chinesisch unterstützt",
+    "pt": "Sobrepor marca d'água de texto ou carimbo, com suporte a chinês"
+  },
+  "图片 / 印章": {
+    "en": "Image / Stamp",
+    "ru": "Изображение / Печать",
+    "ja": "画像・判子",
+    "ko": "이미지 / 도장",
+    "es": "Imagen / Sello",
+    "fr": "Image / Tampon",
+    "de": "Bild / Stempel",
+    "pt": "Imagem / Carimbo"
+  },
+  "处": {
+    "en": "changes",
+    "ru": "изм.",
+    "ja": "箇所",
+    "ko": "곳",
+    "es": "cambios",
+    "fr": "modifications",
+    "de": "Änderungen",
+    "pt": "alterações"
+  },
+  "大 (30%)": {
+    "en": "Large (30%)",
+    "ru": "Большой (30 %)",
+    "ja": "大きめ（30%）",
+    "ko": "크게 (30%)",
+    "es": "Grande (30%)",
+    "fr": "Grand (30 %)",
+    "de": "Groß (30 %)",
+    "pt": "Grande (30%)"
+  },
+  "小 (10%)": {
+    "en": "Small (10%)",
+    "ru": "Малый (10 %)",
+    "ja": "小さめ（10%）",
+    "ko": "작게 (10%)",
+    "es": "Pequeño (10%)",
+    "fr": "Petit (10 %)",
+    "de": "Klein (10 %)",
+    "pt": "Pequeno (10%)"
+  },
+  "居中": {
+    "en": "Center",
+    "ru": "По центру",
+    "ja": "中央",
+    "ko": "가운데",
+    "es": "Centro",
+    "fr": "Centre",
+    "de": "Mitte",
+    "pt": "Centro"
+  },
+  "已为 {n} 页添加水印": {
+    "en": "Watermark added to {n} page(s)",
+    "ru": "Водяной знак добавлен на {n} стр.",
+    "ja": "{n} ページに透かしを追加しました",
+    "ko": "{n}페이지에 워터마크를 추가했습니다",
+    "es": "Marca de agua añadida a {n} página(s)",
+    "fr": "Filigrane ajouté à {n} page(s)",
+    "de": "Wasserzeichen zu {n} Seite(n) hinzugefügt",
+    "pt": "Marca d'água adicionada a {n} página(s)"
+  },
+  "常用简繁词典，词组优先，避免一简对多繁误转": {
+    "en": "Common simplified/traditional dictionary, phrase-first to avoid ambiguous mappings",
+    "ru": "Словарь упрощённого/традиционного китайского, приоритет фраз во избежание неоднозначностей",
+    "ja": "常用の簡体・繁体辞書。語句優先で一対多の誤変換を抑えます",
+    "ko": "상용 간체·번체 사전, 구절 우선으로 일대다 오변환 방지",
+    "es": "Diccionario común simplificado/tradicional, prioriza frases para evitar ambigüedades",
+    "fr": "Dictionnaire courant simplifié/traditionnel, priorité aux expressions pour éviter les ambiguïtés",
+    "de": "Häufiges Vereinfacht/Traditionell-Wörterbuch, Phrasen zuerst zur Vermeidung von Fehlzuordnungen",
+    "pt": "Dicionário comum simplificado/tradicional, prioriza frases para evitar conversões ambíguas"
+  },
+  "应用页码": {
+    "en": "Apply to pages",
+    "ru": "Применить к страницам",
+    "ja": "適用ページ",
+    "ko": "적용 페이지",
+    "es": "Aplicar a páginas",
+    "fr": "Appliquer aux pages",
+    "de": "Seitenauswahl",
+    "pt": "Aplicar às páginas"
+  },
+  "忽略大小写去重": {
+    "en": "Case-insensitive dedupe",
+    "ru": "Удаление дублей без учёта регистра",
+    "ja": "大文字小文字を無視して重複削除",
+    "ko": "대소문자 무시 중복 제거",
+    "es": "Deduplicar sin distinguir mayúsculas",
+    "fr": "Dédupliquer sans tenir compte de la casse",
+    "de": "Duplikate ohne Groß-/Kleinschreibung entfernen",
+    "pt": "Remover duplicatas sem diferenciar maiúsculas"
+  },
+  "推荐透明背景 PNG": {
+    "en": "Transparent PNG recommended",
+    "ru": "Рекомендуется PNG с прозрачным фоном",
+    "ja": "透過背景の PNG を推奨",
+    "ko": "투명 배경 PNG 권장",
+    "es": "Se recomienda PNG con fondo transparente",
+    "fr": "PNG à fond transparent recommandé",
+    "de": "Transparentes PNG empfohlen",
+    "pt": "PNG com fundo transparente recomendado"
+  },
+  "文字水印": {
+    "en": "Text watermark",
+    "ru": "Текстовый водяной знак",
+    "ja": "テキスト透かし",
+    "ko": "텍스트 워터마크",
+    "es": "Marca de agua de texto",
+    "fr": "Filigrane texte",
+    "de": "Textwasserzeichen",
+    "pt": "Marca d'água de texto"
+  },
+  "标点统一": {
+    "en": "Punctuation normalization",
+    "ru": "Унификация пунктуации",
+    "ja": "句読点の統一",
+    "ko": "문장부호 통일",
+    "es": "Normalización de puntuación",
+    "fr": "Uniformisation de la ponctuation",
+    "de": "Zeichensetzung vereinheitlichen",
+    "pt": "Normalização de pontuação"
+  },
+  "简体转繁体": {
+    "en": "Simplified to Traditional",
+    "ru": "Упрощённый в традиционный",
+    "ja": "簡体から繁体へ",
+    "ko": "간체에서 번체로",
+    "es": "Simplificado a tradicional",
+    "fr": "Simplifié vers traditionnel",
+    "de": "Vereinfacht zu traditionell",
+    "pt": "Simplificado para tradicional"
+  },
+  "简繁转换": {
+    "en": "Simplified / Traditional",
+    "ru": "Упрощённый / Традиционный",
+    "ja": "簡繁変換",
+    "ko": "간번 변환",
+    "es": "Simplificado / Tradicional",
+    "fr": "Simplifié / Traditionnel",
+    "de": "Vereinfacht / Traditionell",
+    "pt": "Simplificado / Tradicional"
+  },
+  "繁体转简体": {
+    "en": "Traditional to Simplified",
+    "ru": "Традиционный в упрощённый",
+    "ja": "繁体から簡体へ",
+    "ko": "번체에서 간체로",
+    "es": "Tradicional a simplificado",
+    "fr": "Traditionnel vers simplifié",
+    "de": "Traditionell zu vereinfacht",
+    "pt": "Tradicional para simplificado"
+  },
+  "英文标点转中文": {
+    "en": "English punctuation to Chinese",
+    "ru": "Английские знаки в китайские",
+    "ja": "英語の句読点を中国語へ",
+    "ko": "영어 문장부호를 중국어로",
+    "es": "Puntuación inglesa a china",
+    "fr": "Ponctuation anglaise vers chinoise",
+    "de": "Englische Zeichensetzung zu chinesischer",
+    "pt": "Pontuação inglesa para chinesa"
+  },
+  "行": {
+    "en": "lines",
+    "ru": "строк",
+    "ja": "行",
+    "ko": "줄",
+    "es": "líneas",
+    "fr": "lignes",
+    "de": "Zeilen",
+    "pt": "linhas"
+  },
+  "规范化": {
+    "en": "normalized",
+    "ru": "нормализовано",
+    "ja": "正規化",
+    "ko": "정규화됨",
+    "es": "normalizados",
+    "fr": "normalisés",
+    "de": "normalisiert",
+    "pt": "normalizados"
+  },
+  "请先选择印章图片": {
+    "en": "Please select a stamp image first",
+    "ru": "Сначала выберите изображение печати",
+    "ja": "先に判子画像を選択してください",
+    "ko": "먼저 도장 이미지를 선택하세요",
+    "es": "Selecciona primero una imagen de sello",
+    "fr": "Sélectionnez d'abord une image de tampon",
+    "de": "Bitte zuerst ein Stempelbild auswählen",
+    "pt": "Selecione primeiro uma imagem de carimbo"
+  },
+  "读取印章图片失败：": {
+    "en": "Failed to read stamp image: ",
+    "ru": "Не удалось прочитать изображение печати: ",
+    "ja": "判子画像の読み込みに失敗しました：",
+    "ko": "도장 이미지를 읽지 못했습니다: ",
+    "es": "Error al leer la imagen del sello: ",
+    "fr": "Échec de lecture de l'image du tampon : ",
+    "de": "Stempelbild konnte nicht gelesen werden: ",
+    "pt": "Falha ao ler imagem do carimbo: "
+  },
+  "选择印章图片": {
+    "en": "Select stamp image",
+    "ru": "Выбрать изображение печати",
+    "ja": "判子画像を選択",
+    "ko": "도장 이미지 선택",
+    "es": "Seleccionar imagen de sello",
+    "fr": "Choisir une image de tampon",
+    "de": "Stempelbild auswählen",
+    "pt": "Selecionar imagem de carimbo"
   }
 };

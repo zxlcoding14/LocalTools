@@ -572,9 +572,19 @@ L.registerPart('text-batch-replace',root=>{
         <label class="switch"><input type="checkbox" id="rx"> ${T('正则')}</label>
         <label class="switch"><input type="checkbox" id="ic"> ${T('忽略大小写')}</label>
       </div>
-      <h2><span class="n">2</span>${T('行处理')}</h2>
+      <h2><span class="n">2</span>${T('中文与字符规范化')}</h2>
       <div class="row">
-        <div class="field-wrap"><label class="field">${T('排序')}</label><select id="sort"><option value="none">${T('不排序')}</option><option value="asc">${T('升序')}</option><option value="desc">${T('降序')}</option><option value="nat">${T('自然排序')}</option><option value="rand">${T('随机打乱')}</option></select></div>
+        <div class="field-wrap"><label class="field">${T('简繁转换')}</label><select id="s2t"><option value="none">${T('不转换')}</option><option value="s2t">${T('简体转繁体')}</option><option value="t2s">${T('繁体转简体')}</option></select></div>
+        <div class="field-wrap"><label class="field">${T('全角半角')}</label><select id="fw"><option value="none">${T('不转换')}</option><option value="half">${T('全角转半角')}</option><option value="full">${T('半角转全角')}</option></select></div>
+        <div class="field-wrap"><label class="field">${T('标点统一')}</label><select id="punc"><option value="none">${T('不转换')}</option><option value="en">${T('中文标点转英文')}</option><option value="zh">${T('英文标点转中文')}</option></select></div>
+      </div>
+      <div class="btn-row" style="margin-bottom:18px">
+        <label class="switch"><input type="checkbox" id="zw"> ${T('去除零宽字符')}</label>
+        <span class="hint">${T('常用简繁词典，词组优先，避免一简对多繁误转')}</span>
+      </div>
+      <h2><span class="n">3</span>${T('行处理')}</h2>
+      <div class="row">
+        <div class="field-wrap"><label class="field">${T('排序')}</label><select id="sort"><option value="none">${T('不排序')}</option><option value="asc">${T('升序')}</option><option value="desc">${T('降序')}</option><option value="nat">${T('自然排序')}</option><option value="len">${T('按长度排序')}</option><option value="rand">${T('随机打乱')}</option></select></div>
         <div class="field-wrap"><label class="field">${T('行首前缀')}</label><input type="text" id="pre"></div>
         <div class="field-wrap"><label class="field">${T('行尾后缀')}</label><input type="text" id="suf"></div>
       </div>
@@ -582,6 +592,7 @@ L.registerPart('text-batch-replace',root=>{
         <label class="switch"><input type="checkbox" id="trim"> ${T('去除首尾空白')}</label>
         <label class="switch"><input type="checkbox" id="blank"> ${T('删除空行')}</label>
         <label class="switch"><input type="checkbox" id="dedup"> ${T('行去重')}</label>
+        <label class="switch"><input type="checkbox" id="icDedup"> ${T('忽略大小写去重')}</label>
         <label class="switch"><input type="checkbox" id="rev"> ${T('反转行序')}</label>
         <label class="switch"><input type="checkbox" id="lnum"> ${T('添加行号')}</label>
         <label class="switch"><input type="checkbox" id="rmb"> ${T('数字转人民币大写')}</label>
@@ -609,14 +620,26 @@ L.registerPart('text-batch-replace',root=>{
           text=from?text.replace(from,repl):text.split(find).join(repl);
         }
       }
+      let normChanged=0;
+      if(window.LT_ZH){
+        const nr=window.LT_ZH.normalize(text,{
+          s2t:$('#s2t',root).value, fw:$('#fw',root).value, punc:$('#punc',root).value, zw:$('#zw',root).checked
+        });
+        text=nr.text;normChanged=nr.changed;
+      }
       let lines=text.replace(/\r\n?/g,'\n').split('\n');
       if($('#trim',root).checked)lines=lines.map(s=>s.trim());
       if($('#blank',root).checked)lines=lines.filter(s=>s.length>0);
       if($('#dedup',root).checked)lines=[...new Set(lines)];
+      if($('#icDedup',root).checked){
+        const seen=new Set();
+        lines=lines.filter(s=>{const k=s.toLocaleLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
+      }
       const sort=$('#sort',root).value;
       if(sort==='asc')lines.sort((a,b)=>a.localeCompare(b));
       else if(sort==='desc')lines.sort((a,b)=>b.localeCompare(a));
       else if(sort==='nat')lines.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+      else if(sort==='len')lines.sort((a,b)=>a.length-b.length||a.localeCompare(b));
       else if(sort==='rand'){for(let i=lines.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[lines[i],lines[j]]=[lines[j],lines[i]];}}
       if($('#rev',root).checked)lines.reverse();
       const pre=$('#pre',root).value,suf=$('#suf',root).value;
@@ -624,7 +647,7 @@ L.registerPart('text-batch-replace',root=>{
       if($('#rmb',root).checked)lines=lines.map(s=>s.replace(/\d+(?:\.\d{1,2})?/g,m=>rmbUpper(parseFloat(m))));
       if($('#lnum',root).checked)lines=lines.map((s,i)=>(i+1)+'. '+s);
       last=lines.join('\n');
-      res.innerHTML=`<div class="note privacy"><b>✓</b> ${T('原始')} ${text.length} ${T('字符')} / ${text?text.split('\n').length:0} ${T('行')} → ${last.length} ${T('字符')} / ${last?last.split('\n').length:0} ${T('行')}</div>
+      res.innerHTML=`<div class="note privacy"><b>✓</b> ${T('原始')} ${text.length} ${T('字符')} / ${text?text.split('\n').length:0} ${T('行')} → ${last.length} ${T('字符')} / ${last?last.split('\n').length:0} ${T('行')}${normChanged?` · ${T('规范化')} ${normChanged} ${T('处')}`:''}</div>
         <div class="result-box"><pre id="outText">${esc(last)}</pre></div>`;
     }catch(e){res.innerHTML=`<div class="note" style="color:var(--danger)">⚠️ ${esc(e.message||T('正则表达式无效'))}</div>`;}
   };
@@ -640,4 +663,4 @@ L.registerPart('text-batch-replace',root=>{
 });
 })();
 
-/* 全部工具注册完成后启动（本文件为最后加载的脚本） */
+/* 本文件中的部分工具已并入 tools24 工作台，应用启动位于最后的 tools25.js */

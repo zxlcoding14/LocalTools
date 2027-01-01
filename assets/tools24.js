@@ -518,5 +518,4 @@ L.register('id-photo',root=>{
   };
 });
 
-window.LT.boot();
 })();

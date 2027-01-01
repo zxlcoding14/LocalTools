@@ -45,7 +45,7 @@ const TOOLS = [
   {id:'img-to-pdf',     group:'pdf', icon:'🖼️', name:'图片转 PDF',   desc:'多张图片合成一个 PDF 文件'},
   {id:'pdf-to-image',   group:'pdf', icon:'📸', name:'PDF 转图片',   desc:'每页导出 PNG/JPG，可打包 ZIP'},
   {id:'pdf-compress',   group:'pdf', icon:'🗜️', name:'PDF 压缩',     desc:'有损重编码，显著减小体积'},
-  {id:'pdf-watermark',  group:'pdf', icon:'💧', name:'PDF 添加水印', desc:'叠加文字水印，支持中文'},
+  {id:'pdf-watermark',  group:'pdf', icon:'💧', name:'PDF 添加水印', desc:'叠加文字或图片印章水印，支持中文'},
   {id:'pdf-text',       group:'pdf', icon:'📝', name:'PDF 提取文字', desc:'提取可复制文本，导出 TXT'},
   {id:'pdf-office',     group:'pdf', icon:'🔁', name:'PDF 与 Office 互转', desc:'PDF 转 Word / Excel / PPT，Word、Excel 转 PDF'},
   {id:'pdf-sign',       group:'pdf', icon:'✍️', name:'PDF 电子签名', desc:'手写或打字签名，拖放定位到指定页并导出 PDF'},
@@ -54,6 +54,7 @@ const TOOLS = [
   {id:'pdf-pages',      group:'pdf', icon:'📑', name:'PDF 页面整理', desc:'重排、拆分、提取、删除、旋转与插入空白页'},
   {id:'excel-merge-split',group:'pdf',icon:'🗂️',name:'Excel 合并 / 拆分', desc:'多工作簿合并，或按工作表、行数拆分为多个文件'},
   {id:'docx-to-md',     group:'pdf', icon:'📝', name:'Word 转 Markdown', desc:'批量提取 DOCX 标题、表格与图片，导出 Markdown 与 HTML'},
+  {id:'html-to-pdf',    group:'pdf', icon:'📄', name:'HTML / Markdown 转 PDF 与长图', desc:'安全渲染 Markdown 或 HTML，导出分页 PDF 与整页长图'},
   // 音频与视频
   {id:'ai-detect', group:'media', icon:'🔎', name:'AI 内容识别', desc:'图片、音频与视频元数据取证，判断是否 AI 生成并导出报告'},
   {id:'video-frames', group:'media', icon:'🎞️', name:'视频取帧', desc:'按时间点或均匀抽帧，支持九宫格拼图与单帧下载'},
@@ -124,6 +125,7 @@ const TOOL_META = {
   'file-hash':['MD5','SHA-256','校验'], 'file-rename':['批量','规则','序号'], 'file-split':['切片','合并','大文件'],
   'pdf-pages':['PDF 拆分','PDF 旋转','删除 PDF 页面','重排','提取','空白页','按范围拆分','每页拆成单独 PDF'],
   'excel-merge-split':['合并','按表拆分'], 'docx-to-md':['DOCX','表格','图片'],
+  'html-to-pdf':['Markdown','HTML','PDF','长图','MD 转 PDF','网页转 PDF','打印'],
   'img-palette':['取色','主色','色卡'], 'text-batch-replace':['文本去重排序','去重','排序','正则','行号','按长度排序'],
   'meta-clean':['去除 EXIF','AI 元数据清除','PDF 元数据清理','Office 元数据清除','C2PA','无损','隐私','XMP']
 };

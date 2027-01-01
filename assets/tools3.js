@@ -233,57 +233,116 @@ L.registerPart('pdf-delete', root=>{
 
 /* ============ PDF 添加水印（支持中文） ============ */
 L.register('pdf-watermark', root=>{
-  let file=null,pdf=null,pages=0;
+  const T=s=>(window.LT_I18N?window.LT_I18N.t(s):s);
+  let file=null,rawBuf=null,imgBlob=null,mode='text';
   root.innerHTML=`
-    ${dropHTML('拖入一个 PDF，或点击选择','叠加文字水印，支持中文','application/pdf,.pdf')}
+    ${dropHTML(T('拖入一个 PDF，或点击选择'),T('叠加文字或图片印章水印，支持中文'),'application/pdf,.pdf')}
     <div class="panel" id="ctrl" style="display:none;margin-top:18px">
-      <h2><span class="n">1</span>水印设置</h2>
+      <h2><span class="n">1</span>${T('水印设置')}</h2>
       <div class="hint" id="info"></div>
-      <div class="row narrow" style="margin-top:12px">
-        <div class="field-wrap"><label class="field">水印文字</label><input type="text" id="text" value="仅供个人使用" placeholder="输入水印内容"></div>
-        <div class="field-wrap"><label class="field">透明度</label>
-          <select id="opacity"><option value="0.08">很淡 (8%)</option><option value="0.15" selected>淡 (15%)</option><option value="0.25">适中 (25%)</option><option value="0.4">明显 (40%)</option></select></div>
+      <div class="btn-row" style="margin-top:12px">
+        <button type="button" class="btn primary" id="modeText">${T('文字水印')}</button>
+        <button type="button" class="btn" id="modeImg">${T('图片 / 印章')}</button>
       </div>
-      <div class="btn-row"><button class="btn primary" id="run">添加水印</button></div>
+      <div id="textPane" class="row narrow" style="margin-top:12px">
+        <div class="field-wrap"><label class="field">${T('水印文字')}</label><input type="text" id="text" value="仅供个人使用" placeholder="${T('输入水印内容')}"></div>
+        <div class="field-wrap"><label class="field">${T('透明度')}</label>
+          <select id="opacity"><option value="0.08">${T('很淡 (8%)')}</option><option value="0.15" selected>${T('淡 (15%)')}</option><option value="0.25">${T('适中 (25%)')}</option><option value="0.4">${T('明显 (40%)')}</option></select></div>
+      </div>
+      <div id="imgPane" style="display:none;margin-top:12px">
+        <div class="btn-row"><label class="btn">${T('选择印章图片')}<input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden></label><span class="hint" id="imgInfo">${T('推荐透明背景 PNG')}</span></div>
+        <div id="imgPrev" class="ip-preview" style="display:none"></div>
+        <div class="row narrow">
+          <div class="field-wrap"><label class="field">${T('印章位置')}</label><select id="pos"><option value="center">${T('居中')}</option><option value="br" selected>${T('右下角')}</option><option value="tr">${T('右上角')}</option><option value="bl">${T('左下角')}</option><option value="tl">${T('左上角')}</option></select></div>
+          <div class="field-wrap"><label class="field">${T('印章大小')}</label><select id="size"><option value="0.1">${T('小 (10%)')}</option><option value="0.18" selected>${T('中 (18%)')}</option><option value="0.3">${T('大 (30%)')}</option></select></div>
+          <div class="field-wrap"><label class="field">${T('透明度')}</label><select id="opacity2"><option value="0.3">30%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option></select></div>
+          <div class="field-wrap"><label class="field">${T('应用页码')}</label><select id="pages"><option value="all">${T('全部页')}</option><option value="last">${T('最后一页')}</option></select></div>
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn primary" id="run">${T('添加水印')}</button></div>
       <div id="result"></div>
     </div>`;
   const input=$('#file',root),drop=$('#drop',root),ctrl=$('#ctrl',root);
+  const setMode=m=>{
+    mode=m;
+    $('#modeText',root).classList.toggle('primary',m==='text');
+    $('#modeImg',root).classList.toggle('primary',m==='img');
+    $('#textPane',root).style.display=m==='text'?'':'none';
+    $('#imgPane',root).style.display=m==='img'?'':'none';
+  };
+  $('#modeText',root).onclick=()=>setMode('text');
+  $('#modeImg',root).onclick=()=>setMode('img');
   bindDrop(drop,input,async fs=>{
-    const f=fs.find(isPdf); if(!f){toast('请选择 PDF 文件');return;}
+    const f=fs.find(isPdf); if(!f){toast(T('请选择 PDF 文件'));return;}
     file=f;
     try{
-      pdf=await PDFLib.PDFDocument.load(await readFileAsArrayBuffer(f));
-      pages=pdf.getPageCount();
-      $('#info',root).textContent=`${f.name} · 共 ${pages} 页`;
+      rawBuf=await readFileAsArrayBuffer(f);
+      const tmp=await PDFLib.PDFDocument.load(rawBuf);
+      $('#info',root).textContent=`${f.name} · ${T('共 {n} 页').replace('{n}',String(tmp.getPageCount()))}`;
       ctrl.style.display='block';$('#result',root).innerHTML='';
-    }catch(e){toast('无法读取 PDF：'+e.message);}
+    }catch(e){toast(T('无法读取 PDF：')+e.message);}
   });
-  $('#run',root).onclick=async()=>{
-    if(!pdf)return;
-    const text=$('#text',root).value.trim();
-    if(!text){toast('请输入水印文字');return;}
-    const opacity=+$('#opacity',root).value;
-    const res=$('#result',root);res.innerHTML='<div class="empty">处理中…</div>';
+  $('#imgFile',root).onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
     try{
-      /* 用 canvas 绘制水印，天然支持中文，无需嵌入字体文件 */
-      const c=document.createElement('canvas');c.width=900;c.height=300;
-      const ctx=c.getContext('2d');
-      ctx.translate(450,150);ctx.rotate(-Math.PI/7);
-      ctx.font='bold 56px "PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillStyle=`rgba(120,120,120,${opacity})`;
-      ctx.fillText(text,0,0);
-      const blob=await canvasToBlob(c,'image/png');
-      const wm=await pdf.embedPng(await blob.arrayBuffer());
-      for(let i=0;i<pages;i++){
+      const img=await L.loadImageFile(f);
+      const c=document.createElement('canvas');c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;
+      c.getContext('2d').drawImage(img,0,0);
+      imgBlob=await canvasToBlob(c,'image/png');
+      const url=URL.createObjectURL(imgBlob);
+      const prev=$('#imgPrev',root);prev.style.display='';prev.innerHTML=`<img alt="stamp" data-no-i18n src="${url}">`;
+      $('#imgInfo',root).textContent=`${f.name} · ${c.width} × ${c.height}`;
+    }catch(err){toast(T('读取印章图片失败：')+(err.message||''));}
+  };
+  $('#run',root).onclick=async()=>{
+    if(!rawBuf)return;
+    const res=$('#result',root);res.innerHTML=`<div class="empty">${T('处理中…')}</div>`;
+    try{
+      const pdf=await PDFLib.PDFDocument.load(rawBuf.slice(0));
+      const pages=pdf.getPageCount();
+      const range=$('#pages',root).value;
+      const from=range==='last'?Math.max(0,pages-1):0;
+      let wm;
+      if(mode==='text'){
+        const text=$('#text',root).value.trim();
+        if(!text){toast(T('请输入水印文字'));res.innerHTML='';return;}
+        const opacity=+$('#opacity',root).value;
+        /* 用 canvas 绘制水印，天然支持中文，无需嵌入字体文件 */
+        const c=document.createElement('canvas');c.width=900;c.height=300;
+        const ctx=c.getContext('2d');
+        ctx.translate(450,150);ctx.rotate(-Math.PI/7);
+        ctx.font='bold 56px "PingFang SC","Microsoft YaHei",sans-serif';
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillStyle=`rgba(120,120,120,${opacity})`;
+        ctx.fillText(text,0,0);
+        const blob=await canvasToBlob(c,'image/png');
+        wm=await pdf.embedPng(await blob.arrayBuffer());
+      }else{
+        if(!imgBlob){toast(T('请先选择印章图片'));res.innerHTML='';return;}
+        wm=await pdf.embedPng(await imgBlob.arrayBuffer());
+      }
+      for(let i=from;i<pages;i++){
         const p=pdf.getPage(i);const {width,height}=p.getSize();
-        const w=Math.min(width,height)*0.55, h=w*300/900;
-        p.drawImage(wm,{x:(width-w)/2,y:(height-h)/2,width:w,height:h});
+        let w,h,x,y,op=1;
+        if(mode==='text'){
+          w=Math.min(width,height)*0.55;h=w*300/900;
+          x=(width-w)/2;y=(height-h)/2;
+        }else{
+          const ratio=+$('#size',root).value;op=+$('#opacity2',root).value;
+          if(wm.width>=wm.height){w=width*ratio;h=w*wm.height/wm.width;}
+          else{h=height*ratio;w=h*wm.width/wm.height;}
+          const pad=Math.min(width,height)*0.04;
+          const pos=$('#pos',root).value;
+          x=pos==='center'?(width-w)/2:pos.endsWith('l')?pad:width-w-pad;
+          y=pos==='center'?(height-h)/2:pos.startsWith('t')?height-h-pad:pad;
+        }
+        p.drawImage(wm,{x,y,width:w,height:h,opacity:op});
       }
       const out=new Blob([await pdf.save()],{type:'application/pdf'});
-      res.innerHTML=`<div class="result"><div class="note privacy" style="margin-bottom:12px">✅ 已为 ${pages} 页添加水印</div><button class="btn primary" id="dl">⬇️ 下载 watermarked.pdf</button></div>`;
-      $('#dl',res).onclick=()=>download(out,file.name.replace(/\.pdf$/i,'')+'-watermarked.pdf');
-    }catch(e){errBox(root,'添加水印失败：'+e.message);}
+      const n=pages-from;
+      res.innerHTML=`<div class="result"><div class="note privacy" style="margin-bottom:12px">✅ ${T('已为 {n} 页添加水印').replace('{n}',String(n))}</div><button class="btn primary" id="dl">⬇️ ${T('下载水印 PDF')}</button></div>`;
+      $('#dl',res).onclick=()=>download(out,L.outName(file.name.replace(/\.pdf$/i,''),'pdf-watermark')+'.pdf');
+    }catch(e){errBox(root,T('添加水印失败：')+e.message);}
   };
 });
 
