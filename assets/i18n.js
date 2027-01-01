@@ -64,6 +64,10 @@ function syncLangLinks(root){
     let u;
     try{ u = new URL(a.getAttribute('href'), location.href); }catch(e){ continue; }
     if(!/^https?:$/.test(u.protocol) || !HANDOFF_HOSTS.includes(u.hostname)) continue;
+    if(lang === 'en'){
+      if(u.searchParams.has('lang')){ u.searchParams.delete('lang'); a.setAttribute('href',u.href); }
+      continue;
+    }
     if(u.searchParams.get('lang') === lang) continue;
     u.searchParams.set('lang', lang);
     a.setAttribute('href', u.href);

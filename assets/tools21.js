@@ -29,7 +29,7 @@ function parseMetaDetails(xml){
   }
   return out.slice(0,40);
 }
-L.register('office-metadata',root=>{
+L.registerPart('office-metadata',root=>{
   let files=[];
   root.innerHTML=`
     ${dropHTML(T('拖入 DOCX / XLSX / PPTX 文件，或点击选择'),T('无损剥离核心属性、公司信息、自定义属性与缩略图'),'.docx,.xlsx,.pptx')}
@@ -72,12 +72,14 @@ L.register('office-metadata',root=>{
     list.innerHTML=files.map((f,i)=>`<div class="fileitem"><span>📄</span><span class="fn">${esc(f.name)}</span><span class="sz">${fmtSize(f.size)}</span><button class="x" data-i="${i}">✕</button></div>`).join('');
     $$('.x',list).forEach(b=>b.onclick=()=>{files.splice(+b.dataset.i,1);renderList();scanAll();});
   }
-  L.bindDrop(drop,input,fs=>{
+  const onFiles=fs=>{
     const ok=fs.filter(f=>/\.(docx|xlsx|pptx)$/i.test(f.name));
     if(ok.length) files=files.concat(ok);
     if(ok.length!==fs.length) toast(T('已跳过非 Office 文件'));
     renderList();scanAll();
-  });
+  };
+  L.bindDrop(drop,input,onFiles);
+  root.__addFiles=onFiles;
 
   $('#run',root).onclick=async()=>{
     if(!files.length) return;

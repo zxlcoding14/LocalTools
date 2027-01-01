@@ -48,7 +48,7 @@ L.register('pdf-merge', root=>{
 });
 
 /* ============ PDF 拆分 ============ */
-L.register('pdf-split', root=>{
+L.registerPart('pdf-split', root=>{
   let file=null,pdf=null,pages=0;
   root.innerHTML=`
     ${dropHTML('拖入一个 PDF，或点击选择','按页码范围拆分','application/pdf,.pdf')}

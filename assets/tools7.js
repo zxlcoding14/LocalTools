@@ -442,7 +442,7 @@ function renderItems(items,kept){
   }).join('');
 }
 function makeMetadataTool(cfg){
-  L.register(cfg.id,root=>{
+  L.registerPart(cfg.id,root=>{
     let files=[],inspected=[],results=[],failed=[];
     root.innerHTML=`
       ${dropHTML(cfg.dropTitle,cfg.dropSub,cfg.accept)}
@@ -481,11 +481,13 @@ function makeMetadataTool(cfg){
         ${inspected.map((x,i)=>`<div class="meta-card"><div class="meta-card-h"><b data-no-i18n>${esc(x.file.name)}</b><span>${fmtSize(x.file.size)} · ${x.info.items.length} 项可移除</span></div>${renderItems(x.info.items,x.info.kept)}</div>`).join('')}
         ${failed.length?`<div class="note" style="color:var(--danger);margin-top:10px">⚠️ ${failed.map(esc).join('<br>')}</div>`:''}`;
     }
-    bindDrop(drop,input,fs=>{
+    const onFiles=fs=>{
       const ok=fs.filter(cfg.match);
       if(!ok.length){toast(cfg.errMsg);return;}
       files=files.concat(ok);renderList();runInspect();
-    });
+    };
+    bindDrop(drop,input,onFiles);
+    root.__addFiles=onFiles;
     $('#run',root).onclick=async()=>{
       if(!inspected.length)return;
       res.innerHTML='<div class="empty">清除中… (0/'+inspected.length+')</div>';

@@ -30,7 +30,7 @@ function pageThumbCanvas(p){
   x.fillText(String(p.num||1),cw/2,top+h-16);
   return c;
 }
-L.register('pdf-pages',root=>{
+L.registerPart('pdf-pages',root=>{
   let srcDoc=null,srcName='',pages=[],sel=new Set(),history=[],busy=false;
   root.innerHTML=`
     ${dropHTML(T('拖入一个 PDF，或点击选择'),T('拖拽排序、提取、旋转与插入空白页'),'application/pdf,.pdf')}
@@ -560,7 +560,7 @@ function rmbUpper(num){
   }
   return (neg?T('负'):'')+res;
 }
-L.register('text-batch-replace',root=>{
+L.registerPart('text-batch-replace',root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>${T('查找与替换')}</h2>
@@ -641,4 +641,3 @@ L.register('text-batch-replace',root=>{
 })();
 
 /* 全部工具注册完成后启动（本文件为最后加载的脚本） */
-window.LT.boot();

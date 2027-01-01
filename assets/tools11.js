@@ -402,7 +402,7 @@ function loadingHTML(text){ return `<div class="empty"><span>${text}</span></div
 /* =========================================================
  * 工具 1：音频格式转换
  * ========================================================= */
-L.register('audio-convert',root=>{
+L.registerPart('audio-convert',root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>选择音频</h2>
@@ -731,7 +731,7 @@ L.register('audio-trim',root=>{
 /* =========================================================
  * 工具 3：音频压缩
  * ========================================================= */
-L.register('audio-compress',root=>{
+L.registerPart('audio-compress',root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>选择音频</h2>

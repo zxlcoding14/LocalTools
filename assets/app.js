@@ -8,9 +8,7 @@ const TOOLS = [
   {id:'img-compress', group:'image',  icon:'🗜️', name:'图片压缩',     desc:'按质量或指定大小（如 200K/1M）压缩，实时预览体积'},
   {id:'img-convert',  group:'image',  icon:'🔄', name:'图片格式转换', desc:'JPG/PNG/WebP/BMP 格式互转'},
   {id:'img-resize',   group:'image',  icon:'📐', name:'图片缩放',     desc:'按比例或指定尺寸缩放图片'},
-  {id:'img-exif',     group:'image',  icon:'🔒', name:'去除 EXIF',    desc:'一键清除图片元数据与隐私信息'},
-  {id:'img-ai-detect',group:'image',  icon:'🔎', name:'AI 图片识别',  desc:'分析元数据与容器痕迹，判断是否 AI 生成并列出命中参数'},
-  {id:'img-ai-metadata',group:'image',icon:'🧹', name:'AI 元数据清除',desc:'查看并无损移除 C2PA、AI 标签、提示词与 EXIF/GPS'},
+  {id:'id-photo',     group:'image',  icon:'🪪', name:'证件照处理器', desc:'一寸二寸等规格裁剪、换底色、压缩至指定 KB 与排版打印'},
   {id:'img-crop',     group:'image',  icon:'✂️', name:'图片裁剪',     desc:'自由框选与常用比例，支持证件照尺寸'},
   {id:'img-rotate',   group:'image',  icon:'🔃', name:'旋转与翻转',   desc:'批量 90°/180° 旋转、水平与垂直翻转'},
   {id:'img-watermark',group:'image',  icon:'💧', name:'图片加水印',   desc:'文字水印支持中文，可调透明度与平铺'},
@@ -44,30 +42,24 @@ const TOOLS = [
   {id:'dev-cron',     group:'dev',    icon:'⏰', name:'Cron 表达式解析', desc:'解析字段含义并预测未来执行时间'},
   // PDF（置于最下方）
   {id:'pdf-merge',      group:'pdf', icon:'📎', name:'PDF 合并',     desc:'多个 PDF 按顺序合并为一个'},
-  {id:'pdf-split',      group:'pdf', icon:'✂️', name:'PDF 拆分',     desc:'按页码拆分或提取指定页'},
   {id:'img-to-pdf',     group:'pdf', icon:'🖼️', name:'图片转 PDF',   desc:'多张图片合成一个 PDF 文件'},
   {id:'pdf-to-image',   group:'pdf', icon:'📸', name:'PDF 转图片',   desc:'每页导出 PNG/JPG，可打包 ZIP'},
   {id:'pdf-compress',   group:'pdf', icon:'🗜️', name:'PDF 压缩',     desc:'有损重编码，显著减小体积'},
-  {id:'pdf-rotate',     group:'pdf', icon:'🔃', name:'PDF 旋转',     desc:'90/180/270° 批量旋转页面'},
-  {id:'pdf-delete',     group:'pdf', icon:'🗑️', name:'删除 PDF 页面', desc:'按页码或范围删除指定页'},
   {id:'pdf-watermark',  group:'pdf', icon:'💧', name:'PDF 添加水印', desc:'叠加文字水印，支持中文'},
   {id:'pdf-text',       group:'pdf', icon:'📝', name:'PDF 提取文字', desc:'提取可复制文本，导出 TXT'},
   {id:'pdf-office',     group:'pdf', icon:'🔁', name:'PDF 与 Office 互转', desc:'PDF 转 Word / Excel / PPT，Word、Excel 转 PDF'},
-  {id:'pdf-metadata',   group:'pdf', icon:'🧹', name:'PDF 元数据清理', desc:'查看并清除作者、日期、XMP 与 C2PA 凭证'},
+  {id:'pdf-sign',       group:'pdf', icon:'✍️', name:'PDF 电子签名', desc:'手写或打字签名，拖放定位到指定页并导出 PDF'},
   {id:'pdf-number',     group:'pdf', icon:'🔢', name:'PDF 添加页码', desc:'批量添加页码、页眉或页脚，支持奇偶页范围'},
-  {id:'office-metadata',group:'pdf', icon:'🧼', name:'Office 元数据清除', desc:'无损移除 DOCX / XLSX / PPTX 的作者、公司与自定义属性'},
   {id:'csv-xlsx',       group:'pdf', icon:'📊', name:'CSV ↔ Excel 互转', desc:'CSV 与 XLSX 双向批量转换，支持多工作表'},
-  {id:'pdf-pages',      group:'pdf', icon:'📑', name:'PDF 页面整理', desc:'拖拽重排、提取、删除、旋转与插入空白页'},
+  {id:'pdf-pages',      group:'pdf', icon:'📑', name:'PDF 页面整理', desc:'重排、拆分、提取、删除、旋转与插入空白页'},
   {id:'excel-merge-split',group:'pdf',icon:'🗂️',name:'Excel 合并 / 拆分', desc:'多工作簿合并，或按工作表、行数拆分为多个文件'},
   {id:'docx-to-md',     group:'pdf', icon:'📝', name:'Word 转 Markdown', desc:'批量提取 DOCX 标题、表格与图片，导出 Markdown 与 HTML'},
   // 音频与视频
-  {id:'audio-ai-detect', group:'media', icon:'🎧', name:'AI 音频识别', desc:'解析 ID3/Vorbis/C2PA/XMP，识别 Suno 等 AI 生成依据'},
-  {id:'video-ai-detect', group:'media', icon:'🎬', name:'AI 视频识别', desc:'解析 MP4/MOV/WebM 元数据与 C2PA，识别 AI 视频生成依据'},
+  {id:'ai-detect', group:'media', icon:'🔎', name:'AI 内容识别', desc:'图片、音频与视频元数据取证，判断是否 AI 生成并导出报告'},
   {id:'video-frames', group:'media', icon:'🎞️', name:'视频取帧', desc:'按时间点或均匀抽帧，支持九宫格拼图与单帧下载'},
   {id:'video-to-gif', group:'media', icon:'🌀', name:'视频转 GIF', desc:'截取视频片段生成循环 GIF，可调帧率、宽度与画质'},
   {id:'audio-convert', group:'media', icon:'🔄', name:'音频格式转换', desc:'MP3 / WAV / FLAC / OGG / M4A 互转，支持采样率与声道调整'},
   {id:'audio-trim', group:'media', icon:'✂️', name:'音频裁剪拼接', desc:'波形选区试听、多文件按序拼接，支持淡入淡出'},
-  {id:'audio-compress', group:'media', icon:'🗜️', name:'音频压缩', desc:'按码率或目标大小压缩 MP3，可降采样与单声道'},
   {id:'audio-volume', group:'media', icon:'🎚️', name:'音量调整', desc:'增益、峰值标准化、淡入淡出、倒放与变速'},
   {id:'audio-denoise', group:'media', icon:'🔇', name:'音频降噪', desc:'频谱门限抑制背景噪声，适合语音与环境录音'},
   {id:'audio-metadata-clean', group:'media', icon:'🧹', name:'音频元数据清除', desc:'查看并无损移除 ID3 / RIFF INFO / Vorbis 等音频标签'},
@@ -80,7 +72,6 @@ const TOOLS = [
   {id:'subtitle-convert', group:'media', icon:'📝', name:'字幕转换', desc:'SRT / VTT 互转，支持时间轴偏移与缩放'},
   // 文本工具
   {id:'text-wordcount', group:'text', icon:'📊', name:'字数统计',      desc:'统计字符、汉字、单词、行数、段落与阅读时长'},
-  {id:'text-dedupe',    group:'text', icon:'🗃️', name:'文本去重排序',  desc:'按行去重、去空行、忽略大小写，支持多种排序'},
   {id:'text-encrypt',   group:'text', icon:'🛡️', name:'文本加密',      desc:'AES-256-GCM 加密解密文本'},
   {id:'text-encoding',  group:'text', icon:'🈶', name:'文本编码转换',  desc:'GBK / Big5 / Shift_JIS 等旧编码修复为 UTF-8'},
   {id:'text-markdown',  group:'text', icon:'📝', name:'Markdown 转 HTML', desc:'安全渲染 Markdown 并导出 HTML 文档'},
@@ -91,31 +82,34 @@ const TOOLS = [
   {id:'file-hash',       group:'file',  icon:'🔏', name:'文件哈希校验',  desc:'批量计算文件 MD5 / SHA-1 / SHA-256 等哈希，可粘贴期望值比对'},
   {id:'file-rename',     group:'file',  icon:'🏷️', name:'文件批量重命名', desc:'按前缀、后缀、查找替换与序号规则批量改名'},
   {id:'file-split',      group:'file',  icon:'✂️', name:'文件分割与合并', desc:'按大小切片打包，或按顺序拼接还原'},
+  {id:'meta-clean',      group:'file',  icon:'🧹', name:'文件元数据清理', desc:'图片 / PDF / Office 元数据检测与无损清除，含 C2PA、EXIF 与 AI 标签'},
 ];
 const GROUPS = [
-  {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪与图标生成'},
+  {id:'image', icon:'🖼️', name:'图片工具', desc:'压缩、转换、裁剪、证件照与图标生成'},
   {id:'media', icon:'🎬', name:'音频与视频', desc:'AI 元数据取证与音视频处理'},
-  {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理与 Office 文档互转'},
+  {id:'pdf',   icon:'📄', name:'PDF 与 Office', desc:'PDF 处理、签名与 Office 文档互转'},
   {id:'dev',   icon:'⌨️', name:'程序员工具', desc:'编码、转换、校验与生成'},
   {id:'text',  icon:'✏️', name:'文本工具', desc:'编码修复、统计、加密与 Markdown'},
-  {id:'file',  icon:'📦', name:'文件打包', desc:'重命名、分割合并与 ZIP 打包解包'},
+  {id:'file',  icon:'📦', name:'文件打包', desc:'重命名、分割合并、ZIP 与元数据清理'},
 ];
 const TOOL_META = {
   'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
-  'img-exif':['隐私','批量'], 'img-ai-detect':['AI 检测','取证','特殊参数'], 'img-ai-metadata':['C2PA','无损'], 'img-crop':['比例','证件照'], 'img-rotate':['批量','旋转'],
+  'id-photo':['证件照','一寸','二寸','换底色','报名','KB'], 'img-crop':['比例','证件照'], 'img-rotate':['批量','旋转'],
   'img-watermark':['中文','批量'], 'img-grid':['切图','ZIP'], 'img-heic':['HEIC','批量'],
   'dev-json':['JSON','校验'], 'dev-base64':['编码','UTF-8'], 'dev-hash':['SHA','加密'],
   'dev-qrcode':['PNG','SVG'], 'dev-uuid':['批量','随机'], 'dev-timestamp':['UTC','ISO'],
   'dev-url':['编码','参数'], 'dev-regex':['实时','高亮'], 'dev-diff':['对比','高亮'],
   'dev-jwt':['解码','JWT'], 'dev-color':['HEX','取色器'], 'dev-random':['安全','密码'],
   'dev-json-to-ts':['TypeScript','类型'], 'dev-html-escape':['HTML','实体'], 'dev-base':['二进制','十六进制'],
-  'pdf-merge':['批量','合并'], 'pdf-split':['页码','提取'], 'img-to-pdf':['图片','合成'],
-  'pdf-to-image':['PNG','ZIP'], 'pdf-compress':['压缩','体积'], 'pdf-rotate':['批量','旋转'],
-  'pdf-delete':['页码','删除'], 'pdf-watermark':['中文','水印'], 'pdf-text':['文本','TXT'],
-  'pdf-office':['PDF','Word','Excel','PPT','DOCX','XLSX','PPTX','CSV','A4','互转','可编辑','高保真','PDF 转 Word','PDF 转 Excel','PDF 转 PPT','Word 转 PDF','Excel 转 PDF'], 'pdf-metadata':['隐私','XMP'],
-  'audio-ai-detect':['音频','取证','AI 检测'], 'video-ai-detect':['视频','C2PA','AI 检测'],
+  'pdf-merge':['批量','合并'], 'img-to-pdf':['图片','合成'],
+  'pdf-to-image':['PNG','ZIP'], 'pdf-compress':['压缩','体积'],
+  'pdf-watermark':['中文','水印'], 'pdf-text':['文本','TXT'],
+  'pdf-office':['PDF','Word','Excel','PPT','DOCX','XLSX','PPTX','CSV','A4','互转','可编辑','高保真','PDF 转 Word','PDF 转 Excel','PDF 转 PPT','Word 转 PDF','Excel 转 PDF'],
+  'pdf-sign':['手写签名','电子签名','盖章','合同','签名'],
+  'pdf-number':['页码','页眉','页脚'],
+  'ai-detect':['AI 图片识别','AI 音频识别','AI 视频识别','AI 检测','取证','C2PA','特殊参数'],
   'video-frames':['封面','九宫格','批量'], 'video-to-gif':['GIF','循环','压缩'],
-  'audio-convert':['格式','采样率','WAV'], 'audio-trim':['波形','拼接','淡入淡出'], 'audio-compress':['目标大小','MP3'],
+  'audio-convert':['格式','采样率','WAV','音频压缩','目标大小','MP3'], 'audio-trim':['波形','拼接','淡入淡出'],
   'audio-volume':['增益','标准化','倒放'], 'audio-denoise':['降噪','语音'], 'audio-metadata-clean':['隐私','ID3','无损'],
   'video-extract-audio':['音轨','WAV'], 'video-trim':['片段','WebM'], 'video-compress':['压缩','目标大小'],
   'video-audio':['静音','替换音轨'], 'images-to-video':['MP4','转场'], 'media-recorder':['录音','录屏'], 'subtitle-convert':['SRT','VTT','时间轴'],
@@ -124,25 +118,39 @@ const TOOL_META = {
   'img-svg-ico':['SVG','PNG','ICO'],
   'json-convert':['YAML','CSV','JSON'], 'qr-scan':['解码','图片','批量'],
   'dev-case':['驼峰','下划线','命名'], 'dev-sql':['SQL','格式化','关键字'], 'dev-cron':['Cron','定时','预测'],
-  'pdf-number':['页码','页眉','页脚'], 'office-metadata':['DOCX','XLSX','PPTX','隐私'], 'csv-xlsx':['CSV','XLSX','互转'],
-  'text-wordcount':['字数','阅读时长'], 'text-dedupe':['去重','排序'], 'text-encrypt':['AES','GCM','隐私'],
+  'csv-xlsx':['CSV','XLSX','互转'],
+  'text-wordcount':['字数','阅读时长'], 'text-encrypt':['AES','GCM','隐私'],
   'text-encoding':['GBK','UTF-8','乱码'], 'text-markdown':['Markdown','HTML','预览'],
   'file-hash':['MD5','SHA-256','校验'], 'file-rename':['批量','规则','序号'], 'file-split':['切片','合并','大文件'],
-  'pdf-pages':['重排','提取','空白页'], 'excel-merge-split':['合并','按表拆分'], 'docx-to-md':['DOCX','表格','图片'],
-  'img-palette':['取色','主色','色卡'], 'text-batch-replace':['正则','排序','行号']
+  'pdf-pages':['PDF 拆分','PDF 旋转','删除 PDF 页面','重排','提取','空白页','按范围拆分','每页拆成单独 PDF'],
+  'excel-merge-split':['合并','按表拆分'], 'docx-to-md':['DOCX','表格','图片'],
+  'img-palette':['取色','主色','色卡'], 'text-batch-replace':['文本去重排序','去重','排序','正则','行号','按长度排序'],
+  'meta-clean':['去除 EXIF','AI 元数据清除','PDF 元数据清理','Office 元数据清除','C2PA','无损','隐私','XMP']
 };
 TOOLS.forEach(t=>{t.tags=TOOL_META[t.id]||[];});
-const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-split','dev-json','dev-base64'];
+const FEATURED_IDS = ['img-compress','img-convert','pdf-merge','pdf-pages','dev-json','dev-base64'];
 const byId = id => TOOLS.find(t=>t.id===id);
 /* 保留入口但暂不放开的功能（当前全部开放） */
 const COMING_SOON = new Set();
-/* 已合并工具的旧入口：旧 id -> [新工具 id, 预设目标格式] */
+/* 已合并工具的旧入口：旧 id -> [新工具 id, 预设模式] */
 const TOOL_ALIASES = {
   'pdf-to-word':['pdf-office','docx'],
   'pdf-to-excel':['pdf-office','xlsx'],
   'pdf-to-ppt':['pdf-office','pptx'],
   'word-to-pdf':['pdf-office','pdf'],
-  'excel-to-pdf':['pdf-office','pdf']
+  'excel-to-pdf':['pdf-office','pdf'],
+  'pdf-split':['pdf-pages','split'],
+  'pdf-delete':['pdf-pages','delete'],
+  'pdf-rotate':['pdf-pages','rotate'],
+  'text-dedupe':['text-batch-replace','dedupe'],
+  'audio-compress':['audio-convert','compress'],
+  'img-exif':['meta-clean','image'],
+  'img-ai-metadata':['meta-clean','image'],
+  'pdf-metadata':['meta-clean','pdf'],
+  'office-metadata':['meta-clean','office'],
+  'img-ai-detect':['ai-detect','image'],
+  'audio-ai-detect':['ai-detect','audio'],
+  'video-ai-detect':['ai-detect','video']
 };
 const homeState = {q:'',group:'all'};
 
@@ -538,9 +546,7 @@ function renderHome(){
   }).join('');
   $('#main').innerHTML = `<div class="wrap home">
     <section class="hero">
-      <div class="eyebrow">WAOU TOOLBOX</div>
-      <h1>文件不出浏览器，<em>工具即刻用</em></h1>
-      <p>图片、PDF 与开发常用工具，即开即用、无水印、免注册。</p>
+      <h1>文件不出浏览器，图片 / PDF / 开发工具即开即用、无水印、免注册</h1>
       <div class="hero-actions"><a class="btn primary hero-cta" id="heroOfficialLink" href="https://waoutools.com/" target="_blank" rel="noopener noreferrer" title="访问官网 waoutools.com"><span class="cta-ic" aria-hidden="true">🌐</span><span>访问官网 waoutools.com</span><span class="cta-arrow" aria-hidden="true">↗</span></a></div>
       <div class="search-box">
         <span class="search-ic" aria-hidden="true">⌕</span>
@@ -686,6 +692,8 @@ function loadVendor(src,check){
 
 /* ---------- 工具渲染器（在 tools.js 中填充） ---------- */
 const TOOL_RENDERERS = {};
+/* 合并工具的旧内核：只供工作台按模式挂载，不作为独立卡片 */
+const TOOL_PARTS = {};
 
 /* 暴露给 tools.js 注册 */
 window.LT = {
@@ -693,6 +701,8 @@ window.LT = {
   readFileAsArrayBuffer, readFileAsDataURL, loadImage, loadImageFile, download, zipDownload, batchResult, canvasToBlob, outName, fileStamp,
   bindDrop, dropHTML, go, openCompare, closeCompare, clearPreviewURLs, makeThumbURL, loadVendor, onLeave, openFeedback,
   register(id, fn){ TOOL_RENDERERS[id]=fn; },
+  registerPart(id, fn){ TOOL_PARTS[id]=fn; },
+  mountPart(id, root, preset){ const fn=TOOL_PARTS[id]; if(fn) fn(root,preset||null); },
   boot(){
     document.body.innerHTML = shell();
     initTheme();

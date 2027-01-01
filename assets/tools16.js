@@ -296,7 +296,7 @@ L.register('text-wordcount', root=>{
 /* ============================================================
  * 文本去重排序
  * ============================================================ */
-L.register('text-dedupe', root=>{
+L.registerPart('text-dedupe', root=>{
   root.innerHTML=`
     <div class="panel">
       <h2><span class="n">1</span>输入文本</h2>

@@ -17939,5 +17939,885 @@ window.LT_I18N_DICT = {
     "fr": "Veuillez sélectionner un fichier PDF / DOCX / XLSX / XLS / CSV",
     "de": "Bitte wählen Sie eine PDF- / DOCX- / XLSX- / XLS- / CSV-Datei aus",
     "pt": "Selecione um arquivo PDF / DOCX / XLSX / XLS / CSV"
+  },
+  "一寸": {
+    "en": "1-inch",
+    "ru": "1 дюйм",
+    "ja": "1寸",
+    "ko": "1인치",
+    "es": "1 pulgada",
+    "fr": "1 pouce",
+    "de": "1 Zoll",
+    "pt": "1 polegada"
+  },
+  "二寸": {
+    "en": "2-inch",
+    "ru": "2 дюйма",
+    "ja": "2寸",
+    "ko": "2인치",
+    "es": "2 pulgadas",
+    "fr": "2 pouces",
+    "de": "2 Zoll",
+    "pt": "2 polegadas"
+  },
+  "小二寸": {
+    "en": "Small 2-inch",
+    "ru": "Малый 2 дюйма",
+    "ja": "小2寸",
+    "ko": "소형 2인치",
+    "es": "2 pulgadas pequeña",
+    "fr": "2 pouces petit",
+    "de": "Klein 2 Zoll",
+    "pt": "2 polegadas pequena"
+  },
+  "身份证": {
+    "en": "ID card",
+    "ru": "Удостоверение личности",
+    "ja": "身分証明書",
+    "ko": "신분증",
+    "es": "DNI",
+    "fr": "Carte d'identité",
+    "de": "Personalausweis",
+    "pt": "Cartão de identidade"
+  },
+  "护照": {
+    "en": "Passport",
+    "ru": "Паспорт",
+    "ja": "パスポート",
+    "ko": "여권",
+    "es": "Pasaporte",
+    "fr": "Passeport",
+    "de": "Reisepass",
+    "pt": "Passaporte"
+  },
+  "公考 / 教资": {
+    "en": "Civil service / Teaching exam",
+    "ru": "Госэкзамен / Педагогический экзамен",
+    "ja": "公務員試験 / 教員資格試験",
+    "ko": "공무원 시험 / 교사 자격 시험",
+    "es": "Examen público / Docente",
+    "fr": "Concours public / Enseignement",
+    "de": "Öffentlicher Dienst / Lehramt",
+    "pt": "Concurso público / Docência"
+  },
+  "A4 排版": {
+    "en": "A4 sheet layout",
+    "ru": "Размещение на листе A4",
+    "ja": "A4 版面",
+    "ko": "A4 레이아웃",
+    "es": "Maquetación A4",
+    "fr": "Mise en page A4",
+    "de": "A4-Layout",
+    "pt": "Layout A4"
+  },
+  "AI 内容识别": {
+    "en": "AI Content Detector",
+    "ru": "Определение ИИ-контента",
+    "ja": "AI コンテンツ判定",
+    "ko": "AI 콘텐츠 판별",
+    "es": "Detector de contenido IA",
+    "fr": "Détecteur de contenu IA",
+    "de": "KI-Inhaltserkennung",
+    "pt": "Detector de conteúdo de IA"
+  },
+  "PDF 电子签名": {
+    "en": "PDF E-Signature",
+    "ru": "Электронная подпись PDF",
+    "ja": "PDF 電子署名",
+    "ko": "PDF 전자 서명",
+    "es": "Firma electrónica PDF",
+    "fr": "Signature électronique PDF",
+    "de": "PDF-E-Signatur",
+    "pt": "Assinatura eletrônica PDF"
+  },
+  "一寸二寸等规格裁剪、换底色、压缩至指定 KB 与排版打印": {
+    "en": "Crop to ID photo sizes, change background, compress to target KB and print layout",
+    "ru": "Обрезка по стандартам фото на документы, замена фона, сжатие до заданного КБ и печатная раскладка",
+    "ja": "证件照サイズに裁剪・背景色変更・指定 KB 圧縮・印刷レイアウト",
+    "ko": "증명사진 규격 자르기, 배경색 변경, 지정 KB 압축 및 인쇄 레이아웃",
+    "es": "Recorta a tamaños de foto de documento, cambia el fondo, comprime a KB objetivo y maqueta para imprimir",
+    "fr": "Recadrage aux formats photo d'identité, changement de fond, compression en Ko cible et mise en page d'impression",
+    "de": "Zuschnitt auf Passfoto-Formate, Hintergrundwechsel, Komprimierung auf Ziel-KB und Drucklayout",
+    "pt": "Recortar para fotos de documento, trocar fundo, comprimir até KB alvo e gerar layout de impressão"
+  },
+  "上传签名图片": {
+    "en": "Upload signature image",
+    "ru": "Загрузить изображение подписи",
+    "ja": "署名画像をアップロード",
+    "ko": "서명 이미지 업로드",
+    "es": "Subir imagen de firma",
+    "fr": "Importer une image de signature",
+    "de": "Signaturbild hochladen",
+    "pt": "Enviar imagem de assinatura"
+  },
+  "下载 PDF": {
+    "en": "Download PDF",
+    "ru": "Скачать PDF",
+    "ja": "PDF をダウンロード",
+    "ko": "PDF 다운로드",
+    "es": "Descargar PDF",
+    "fr": "Télécharger le PDF",
+    "de": "PDF herunterladen",
+    "pt": "Baixar PDF"
+  },
+  "下载排版图": {
+    "en": "Download layout image",
+    "ru": "Скачать раскладку",
+    "ja": "版面画像をダウンロード",
+    "ko": "레이아웃 이미지 다운로드",
+    "es": "Descargar maquetación",
+    "fr": "Télécharger la mise en page",
+    "de": "Layout herunterladen",
+    "pt": "Baixar layout"
+  },
+  "下载证件照": {
+    "en": "Download ID photo",
+    "ru": "Скачать фото на документ",
+    "ja": "证件照をダウンロード",
+    "ko": "증명사진 다운로드",
+    "es": "Descargar foto de documento",
+    "fr": "Télécharger la photo d'identité",
+    "de": "Passfoto herunterladen",
+    "pt": "Baixar foto de documento"
+  },
+  "不透明度": {
+    "en": "Opacity",
+    "ru": "Прозрачность",
+    "ja": "不透明度",
+    "ko": "불투명도",
+    "es": "Opacidad",
+    "fr": "Opacité",
+    "de": "Deckkraft",
+    "pt": "Opacidade"
+  },
+  "不限制大小": {
+    "en": "No size limit",
+    "ru": "Без ограничения размера",
+    "ja": "サイズ制限なし",
+    "ko": "크기 제한 없음",
+    "es": "Sin límite de tamaño",
+    "fr": "Aucune limite de taille",
+    "de": "Keine Größenbegrenzung",
+    "pt": "Sem limite de tamanho"
+  },
+  "位置与页面": {
+    "en": "Position & pages",
+    "ru": "Положение и страницы",
+    "ja": "位置とページ",
+    "ko": "위치 및 페이지",
+    "es": "Posición y páginas",
+    "fr": "Position et pages",
+    "de": "Position & Seiten",
+    "pt": "Posição e páginas"
+  },
+  "保留原背景": {
+    "en": "Keep original background",
+    "ru": "Сохранить исходный фон",
+    "ja": "元の背景を保持",
+    "ko": "원래 배경 유지",
+    "es": "Mantener el fondo original",
+    "fr": "Conserver le fond d'origine",
+    "de": "Ursprünglichen Hintergrund behalten",
+    "pt": "Manter fundo original"
+  },
+  "制作签名": {
+    "en": "Create signature",
+    "ru": "Создать подпись",
+    "ja": "署名を作成",
+    "ko": "서명 만들기",
+    "es": "Crear firma",
+    "fr": "Créer une signature",
+    "de": "Signatur erstellen",
+    "pt": "Criar assinatura"
+  },
+  "压缩、转换、裁剪、证件照与图标生成": {
+    "en": "Compress, convert, crop, ID photos and icon generation",
+    "ru": "Сжатие, конвертация, обрезка, фото на документы и создание иконок",
+    "ja": "圧縮・変換・裁剪・证件照・アイコン生成",
+    "ko": "압축, 변환, 자르기, 증명사진 및 아이콘 생성",
+    "es": "Comprimir, convertir, recortar, fotos de documento e iconos",
+    "fr": "Compresser, convertir, recadrer, photos d'identité et icônes",
+    "de": "Komprimieren, Konvertieren, Zuschneiden, Passfotos und Icons",
+    "pt": "Compactar, converter, recortar, fotos de documento e ícones"
+  },
+  "压缩至指定 KB": {
+    "en": "Compress to target KB",
+    "ru": "Сжать до заданного размера (КБ)",
+    "ja": "指定 KB に圧縮",
+    "ko": "지정 KB로 압축",
+    "es": "Comprimir a KB objetivo",
+    "fr": "Compresser jusqu'à Ko cible",
+    "de": "Auf Ziel-KB komprimieren",
+    "pt": "Comprimir para KB alvo"
+  },
+  "图片 / PDF / Office 元数据检测与无损清除，含 C2PA、EXIF 与 AI 标签": {
+    "en": "Inspect and losslessly remove metadata from images, PDF and Office, including C2PA, EXIF and AI tags",
+    "ru": "Проверка и удаление метаданных изображений, PDF и Office без потерь, включая C2PA, EXIF и ИИ-метки",
+    "ja": "画像・PDF・Office のメタデータを検出し無劣化で削除（C2PA / EXIF / AI ラベル含む）",
+    "ko": "이미지 / PDF / Office 메타데이터 검사 및 무손실 제거(C2PA, EXIF, AI 태그 포함)",
+    "es": "Inspecciona y elimina sin pérdida metadatos de imágenes, PDF y Office, incluidos C2PA, EXIF y etiquetas IA",
+    "fr": "Inspecter et supprimer sans perte les métadonnées des images, PDF et Office, dont C2PA, EXIF et balises IA",
+    "de": "Metadaten von Bildern, PDF und Office verlustfrei prüfen und entfernen, inkl. C2PA, EXIF und KI-Tags",
+    "pt": "Inspecionar e remover sem perda metadados de imagens, PDF e Office, incluindo C2PA, EXIF e rótulos de IA"
+  },
+  "图片、音频与视频元数据取证，判断是否 AI 生成并导出报告": {
+    "en": "Inspect image, audio and video metadata to detect AI generation and export a report",
+    "ru": "Анализ метаданных изображений, аудио и видео для определения ИИ-генерации с экспортом отчёта",
+    "ja": "画像・音声・動画のメタデータを解析し AI 生成を判定してレポートを出力",
+    "ko": "이미지·오디오·비디오 메타데이터를 분석해 AI 생성 여부를 판별하고 보고서를 내보냅니다",
+    "es": "Analiza metadatos de imágenes, audio y vídeo para detectar generación por IA y exportar un informe",
+    "fr": "Analyse les métadonnées des images, audios et vidéos pour détecter une génération IA et exporter un rapport",
+    "de": "Metadaten von Bildern, Audio und Video analysieren, KI-Generierung erkennen und Bericht exportieren",
+    "pt": "Analisa metadados de imagens, áudio e vídeo para detectar geração por IA e exportar relatório"
+  },
+  "在下方页面预览中拖动签名可调整位置": {
+    "en": "Drag the signature on the page preview below to adjust its position",
+    "ru": "Перетащите подпись на предпросмотре страницы ниже, чтобы изменить положение",
+    "ja": "下のページプレビューで署名をドラッグして位置を調整できます",
+    "ko": "아래 페이지 미리보기에서 서명을 끌어 위치를 조정하세요",
+    "es": "Arrastra la firma en la vista previa inferior para ajustar su posición",
+    "fr": "Faites glisser la signature sur l'aperçu ci-dessous pour ajuster sa position",
+    "de": "Ziehen Sie die Signatur in der Seitenansicht unten, um die Position anzupassen",
+    "pt": "Arraste a assinatura na prévia da página abaixo para ajustar a posição"
+  },
+  "垂直位置": {
+    "en": "Vertical position",
+    "ru": "Вертикальное положение",
+    "ja": "垂直位置",
+    "ko": "세로 위치",
+    "es": "Posición vertical",
+    "fr": "Position verticale",
+    "de": "Vertikale Position",
+    "pt": "Posição vertical"
+  },
+  "如 20K / 50K / 100K": {
+    "en": "e.g. 20K / 50K / 100K",
+    "ru": "например 20K / 50K / 100K",
+    "ja": "例：20K / 50K / 100K",
+    "ko": "예: 20K / 50K / 100K",
+    "es": "p. ej. 20K / 50K / 100K",
+    "fr": "ex. 20K / 50K / 100K",
+    "de": "z. B. 20K / 50K / 100K",
+    "pt": "ex.: 20K / 50K / 100K"
+  },
+  "字体风格": {
+    "en": "Font style",
+    "ru": "Стиль шрифта",
+    "ja": "書体スタイル",
+    "ko": "글꼴 스타일",
+    "es": "Estilo de fuente",
+    "fr": "Style de police",
+    "de": "Schriftstil",
+    "pt": "Estilo da fonte"
+  },
+  "宋体": {
+    "en": "SimSun (Serif)",
+    "ru": "SimSun (с засечками)",
+    "ja": "SimSun（明朝体）",
+    "ko": "SimSun (명조체)",
+    "es": "SimSun (serif)",
+    "fr": "SimSun (serif)",
+    "de": "SimSun (Serifenschrift)",
+    "pt": "SimSun (serifada)"
+  },
+  "已签署": {
+    "en": "Signed",
+    "ru": "Подписано",
+    "ja": "署名済み",
+    "ko": "서명됨",
+    "es": "Firmado",
+    "fr": "Signé",
+    "de": "Signiert",
+    "pt": "Assinado"
+  },
+  "手写、打字或上传签名，拖放定位后导出 PDF": {
+    "en": "Draw, type or upload a signature, position it and export the PDF",
+    "ru": "Нарисуйте, введите или загрузите подпись, задайте положение и экспортируйте PDF",
+    "ja": "手書き・入力・画像アップロードで署名を作り、位置を指定して PDF を出力",
+    "ko": "손글씨, 입력 또는 이미지로 서명을 만들고 위치를 지정해 PDF로 내보냅니다",
+    "es": "Dibuja, escribe o sube una firma, colócala y exporta el PDF",
+    "fr": "Dessinez, saisissez ou importez une signature, placez-la puis exportez le PDF",
+    "de": "Signatur zeichnen, tippen oder hochladen, positionieren und PDF exportieren",
+    "pt": "Desenhe, digite ou envie uma assinatura, posicione-a e exporte o PDF"
+  },
+  "手写体": {
+    "en": "Handwriting",
+    "ru": "Рукописный шрифт",
+    "ja": "手書き風",
+    "ko": "손글씨체",
+    "es": "Caligrafía manuscrita",
+    "fr": "Écriture manuscrite",
+    "de": "Handschrift",
+    "pt": "Caligrafia manual"
+  },
+  "手写或打字签名，拖放定位到指定页并导出 PDF": {
+    "en": "Draw or type a signature, drag it onto a page and export the PDF",
+    "ru": "Нарисуйте или введите подпись, перетащите на нужную страницу и экспортируйте PDF",
+    "ja": "手書きまたは入力で署名を作り、ページ上に配置して PDF を出力",
+    "ko": "손글씨 또는 입력으로 서명을 만들고 페이지에 배치해 PDF로 내보냅니다",
+    "es": "Dibuja o escribe una firma, arrástrala a una página y exporta el PDF",
+    "fr": "Dessinez ou saisissez une signature, glissez-la sur une page puis exportez le PDF",
+    "de": "Signatur zeichnen oder tippen, auf eine Seite ziehen und PDF exportieren",
+    "pt": "Desenhe ou digite uma assinatura, arraste para a página e exporte o PDF"
+  },
+  "手写签名": {
+    "en": "Draw signature",
+    "ru": "Рисованная подпись",
+    "ja": "手書き署名",
+    "ko": "손글씨 서명",
+    "es": "Firma dibujada",
+    "fr": "Signature manuscrite",
+    "de": "Signatur zeichnen",
+    "pt": "Assinatura desenhada"
+  },
+  "打字签名": {
+    "en": "Type signature",
+    "ru": "Введённая подпись",
+    "ja": "入力署名",
+    "ko": "입력 서명",
+    "es": "Firma escrita",
+    "fr": "Signature saisie",
+    "de": "Signatur tippen",
+    "pt": "Assinatura digitada"
+  },
+  "拖入一张照片，或点击选择": {
+    "en": "Drop a photo or click to select",
+    "ru": "Перетащите фото или нажмите для выбора",
+    "ja": "写真をドラッグするかクリックして選択",
+    "ko": "사진을 끌어다 놓거나 클릭해 선택",
+    "es": "Arrastra una foto o haz clic para seleccionar",
+    "fr": "Déposez une photo ou cliquez pour sélectionner",
+    "de": "Foto ablegen oder zum Auswählen klicken",
+    "pt": "Arraste uma foto ou clique para selecionar"
+  },
+  "按目标宽高比居中裁剪，可微调取景；换底色仅替换与四角背景相近的连通区域": {
+    "en": "Center-crops to the target aspect ratio with fine framing control; background replacement only affects connected areas similar to the corners",
+    "ru": "Центрирует обрезку по целевому соотношению сторон с тонкой настройкой кадра; замена фона затрагивает только связные области, близкие к углам",
+    "ja": "目標の縦横比で中央裁剪し、構図を微調整できます。背景変更は四隅と近い連結領域のみ置換します",
+    "ko": "목표 비율로 중앙 자르기 및 구도를 미세 조정합니다. 배경 변경은 네 모서리와 유사한 연결 영역만 교체합니다",
+    "es": "Recorte centrado según la proporción objetivo con ajuste fino; el cambio de fondo solo afecta a áreas conectadas similares a las esquinas",
+    "fr": "Recadrage centré au ratio cible avec réglage fin ; le changement de fond ne touche que les zones connexes proches des coins",
+    "de": "Zentriertes Zuschnitt auf Ziel-Seitenverhältnis mit Feineinstellung; Hintergrundwechsel ersetzt nur zusammenhängende Bereiche ähnlich den Ecken",
+    "pt": "Recorte central na proporção alvo com ajuste fino; a troca de fundo afeta apenas áreas conectadas semelhantes aos cantos"
+  },
+  "按证件规格裁剪、换底色并压缩到指定 KB，全程本地处理": {
+    "en": "Crop to ID photo sizes, change background and compress to target KB — all processed locally",
+    "ru": "Обрезка по стандартам фото на документы, замена фона и сжатие до заданного КБ — всё выполняется локально",
+    "ja": "证件照规格に裁剪・背景色変更・指定 KB 圧縮をすべてローカルで処理",
+    "ko": "증명사진 규격 자르기, 배경색 변경, 지정 KB 압축을 모두 로컬에서 처리",
+    "es": "Recorta a tamaños de documento, cambia el fondo y comprime a KB objetivo, todo en local",
+    "fr": "Recadrage aux formats d'identité, changement de fond et compression en Ko cible, tout en local",
+    "de": "Zuschnitt auf Passfoto-Formate, Hintergrundwechsel und Komprimierung auf Ziel-KB — vollständig lokal",
+    "pt": "Recortar para fotos de documento, trocar fundo e comprimir até KB alvo, tudo localmente"
+  },
+  "换底色容差": {
+    "en": "Background tolerance",
+    "ru": "Допуск фона",
+    "ja": "背景色の許容差",
+    "ko": "배경색 허용 오차",
+    "es": "Tolerancia de fondo",
+    "fr": "Tolérance du fond",
+    "de": "Hintergrundtoleranz",
+    "pt": "Tolerância de fundo"
+  },
+  "文件元数据清理": {
+    "en": "File Metadata Cleaner",
+    "ru": "Очистка метаданных файлов",
+    "ja": "ファイルメタデータ消去",
+    "ko": "파일 메타데이터 정리",
+    "es": "Limpiador de metadatos",
+    "fr": "Nettoyeur de métadonnées",
+    "de": "Datei-Metadaten bereinigen",
+    "pt": "Limpador de metadados"
+  },
+  "最后一页": {
+    "en": "Last page",
+    "ru": "Последняя страница",
+    "ja": "最終ページ",
+    "ko": "마지막 페이지",
+    "es": "Última página",
+    "fr": "Dernière page",
+    "de": "Letzte Seite",
+    "pt": "Última página"
+  },
+  "正在生成证件照…": {
+    "en": "Generating ID photo…",
+    "ru": "Создание фото на документ…",
+    "ja": "证件照を生成中…",
+    "ko": "증명사진 생성 중…",
+    "es": "Generando foto de documento…",
+    "fr": "Génération de la photo d'identité…",
+    "de": "Passfoto wird erstellt…",
+    "pt": "Gerando foto de documento…"
+  },
+  "水平位置": {
+    "en": "Horizontal position",
+    "ru": "Горизонтальное положение",
+    "ja": "水平位置",
+    "ko": "가로 위치",
+    "es": "Posición horizontal",
+    "fr": "Position horizontale",
+    "de": "Horizontale Position",
+    "pt": "Posição horizontal"
+  },
+  "清空签名": {
+    "en": "Clear signature",
+    "ru": "Очистить подпись",
+    "ja": "署名を消去",
+    "ko": "서명 지우기",
+    "es": "Borrar firma",
+    "fr": "Effacer la signature",
+    "de": "Signatur löschen",
+    "pt": "Limpar assinatura"
+  },
+  "照片规格": {
+    "en": "Photo size",
+    "ru": "Размер фото",
+    "ja": "写真サイズ",
+    "ko": "사진 규격",
+    "es": "Tamaño de foto",
+    "fr": "Format de photo",
+    "de": "Fotoformat",
+    "pt": "Tamanho da foto"
+  },
+  "生成 A4 排版图": {
+    "en": "Generate A4 layout",
+    "ru": "Создать раскладку A4",
+    "ja": "A4 版面を生成",
+    "ko": "A4 레이아웃 생성",
+    "es": "Generar maquetación A4",
+    "fr": "Générer la mise en page A4",
+    "de": "A4-Layout erstellen",
+    "pt": "Gerar layout A4"
+  },
+  "生成签名 PDF": {
+    "en": "Generate signed PDF",
+    "ru": "Создать PDF с подписью",
+    "ja": "署名付き PDF を生成",
+    "ko": "서명 PDF 생성",
+    "es": "Generar PDF firmado",
+    "fr": "Générer le PDF signé",
+    "de": "Signiertes PDF erstellen",
+    "pt": "Gerar PDF assinado"
+  },
+  "生成证件照": {
+    "en": "Generate ID photo",
+    "ru": "Создать фото на документ",
+    "ja": "证件照を生成",
+    "ko": "증명사진 생성",
+    "es": "Generar foto de documento",
+    "fr": "Générer la photo d'identité",
+    "de": "Passfoto erstellen",
+    "pt": "Gerar foto de documento"
+  },
+  "白底": {
+    "en": "White background",
+    "ru": "Белый фон",
+    "ja": "白背景",
+    "ko": "흰 배경",
+    "es": "Fondo blanco",
+    "fr": "Fond blanc",
+    "de": "Weißer Hintergrund",
+    "pt": "Fundo branco"
+  },
+  "签名宽度（页宽占比）": {
+    "en": "Signature width (% of page)",
+    "ru": "Ширина подписи (% страницы)",
+    "ja": "署名幅（ページ幅比）",
+    "ko": "서명 너비(페이지 비율)",
+    "es": "Ancho de la firma (% de página)",
+    "fr": "Largeur de la signature (% de page)",
+    "de": "Signaturbreite (% der Seite)",
+    "pt": "Largura da assinatura (% da página)"
+  },
+  "签名已就绪": {
+    "en": "Signature ready",
+    "ru": "Подпись готова",
+    "ja": "署名の準備完了",
+    "ko": "서명 준비 완료",
+    "es": "Firma lista",
+    "fr": "Signature prête",
+    "de": "Signatur bereit",
+    "pt": "Assinatura pronta"
+  },
+  "签名文字": {
+    "en": "Signature text",
+    "ru": "Текст подписи",
+    "ja": "署名テキスト",
+    "ko": "서명 텍스트",
+    "es": "Texto de la firma",
+    "fr": "Texte de la signature",
+    "de": "Signaturtext",
+    "pt": "Texto da assinatura"
+  },
+  "签署页码": {
+    "en": "Page to sign",
+    "ru": "Страница для подписи",
+    "ja": "署名するページ",
+    "ko": "서명할 페이지",
+    "es": "Página a firmar",
+    "fr": "Page à signer",
+    "de": "Zu signierende Seite",
+    "pt": "Página para assinar"
+  },
+  "红底": {
+    "en": "Red background",
+    "ru": "Красный фон",
+    "ja": "赤背景",
+    "ko": "빨간 배경",
+    "es": "Fondo rojo",
+    "fr": "Fond rouge",
+    "de": "Roter Hintergrund",
+    "pt": "Fundo vermelho"
+  },
+  "绿底": {
+    "en": "Green background",
+    "ru": "Зелёный фон",
+    "ja": "緑背景",
+    "ko": "초록 배경",
+    "es": "Fondo verde",
+    "fr": "Fond vert",
+    "de": "Grüner Hintergrund",
+    "pt": "Fundo verde"
+  },
+  "缩放": {
+    "en": "Zoom",
+    "ru": "Масштаб",
+    "ja": "拡大縮小",
+    "ko": "확대/축소",
+    "es": "Zoom",
+    "fr": "Zoom",
+    "de": "Zoom",
+    "pt": "Zoom"
+  },
+  "背景颜色": {
+    "en": "Background color",
+    "ru": "Цвет фона",
+    "ja": "背景色",
+    "ko": "배경색",
+    "es": "Color de fondo",
+    "fr": "Couleur du fond",
+    "de": "Hintergrundfarbe",
+    "pt": "Cor de fundo"
+  },
+  "蓝底（标准）": {
+    "en": "Blue background (standard)",
+    "ru": "Синий фон (стандарт)",
+    "ja": "青背景（標準）",
+    "ko": "파란 배경(표준)",
+    "es": "Fondo azul (estándar)",
+    "fr": "Fond bleu (standard)",
+    "de": "Blauer Hintergrund (Standard)",
+    "pt": "Fundo azul (padrão)"
+  },
+  "行楷": {
+    "en": "KaiTi (calligraphy)",
+    "ru": "Кайти (каллиграфия)",
+    "ja": "行楷（書体）",
+    "ko": "행해체(서예체)",
+    "es": "KaiTi (caligrafía)",
+    "fr": "KaiTi (calligraphie)",
+    "de": "KaiTi (Kalligrafie)",
+    "pt": "KaiTi (caligrafia)"
+  },
+  "规格与底色": {
+    "en": "Size & background",
+    "ru": "Размер и фон",
+    "ja": "サイズと背景色",
+    "ko": "규격 및 배경색",
+    "es": "Tamaño y fondo",
+    "fr": "Format et fond",
+    "de": "Format & Hintergrund",
+    "pt": "Tamanho e fundo"
+  },
+  "证件照处理器": {
+    "en": "ID Photo Maker",
+    "ru": "Создание фото на документы",
+    "ja": "证件照作成",
+    "ko": "증명사진 제작",
+    "es": "Creador de fotos de documento",
+    "fr": "Créateur de photos d'identité",
+    "de": "Passfoto-Ersteller",
+    "pt": "Criador de fotos de documento"
+  },
+  "请先制作签名": {
+    "en": "Please create a signature first",
+    "ru": "Сначала создайте подпись",
+    "ja": "先に署名を作成してください",
+    "ko": "먼저 서명을 만들어 주세요",
+    "es": "Crea primero una firma",
+    "fr": "Créez d'abord une signature",
+    "de": "Erstellen Sie zuerst eine Signatur",
+    "pt": "Crie primeiro uma assinatura"
+  },
+  "输入你的姓名": {
+    "en": "Enter your name",
+    "ru": "Введите ваше имя",
+    "ja": "お名前を入力",
+    "ko": "이름을 입력하세요",
+    "es": "Introduce tu nombre",
+    "fr": "Saisissez votre nom",
+    "de": "Geben Sie Ihren Namen ein",
+    "pt": "Digite seu nome"
+  },
+  "输出压缩": {
+    "en": "Output compression",
+    "ru": "Сжатие результата",
+    "ja": "出力圧縮",
+    "ko": "출력 압축",
+    "es": "Compresión de salida",
+    "fr": "Compression de sortie",
+    "de": "Ausgabekomprimierung",
+    "pt": "Compactação de saída"
+  },
+  "选择签名图片（PNG 透明底最佳）": {
+    "en": "Select a signature image (transparent PNG works best)",
+    "ru": "Выберите изображение подписи (лучше PNG с прозрачным фоном)",
+    "ja": "署名画像を選択（透過 PNG が最適）",
+    "ko": "서명 이미지 선택(투명 PNG 권장)",
+    "es": "Selecciona una imagen de firma (mejor PNG transparente)",
+    "fr": "Sélectionnez une image de signature (PNG transparent conseillé)",
+    "de": "Signaturbild auswählen (transparentes PNG empfohlen)",
+    "pt": "Selecione uma imagem de assinatura (PNG transparente é ideal)"
+  },
+  "透明背景": {
+    "en": "Transparent background",
+    "ru": "Прозрачный фон",
+    "ja": "透過背景",
+    "ko": "투명 배경",
+    "es": "Fondo transparente",
+    "fr": "Fond transparent",
+    "de": "Transparenter Hintergrund",
+    "pt": "Fundo transparente"
+  },
+  "重排、拆分、提取、删除、旋转与插入空白页": {
+    "en": "Reorder, split, extract, delete, rotate and insert blank pages",
+    "ru": "Переупорядочивание, разделение, извлечение, удаление, поворот и вставка пустых страниц",
+    "ja": "並べ替え・分割・抽出・削除・回転・空白ページ挿入",
+    "ko": "재정렬, 분할, 추출, 삭제, 회전 및 빈 페이지 삽입",
+    "es": "Reordenar, dividir, extraer, eliminar, rotar e insertar páginas en blanco",
+    "fr": "Réorganiser, diviser, extraire, supprimer, pivoter et insérer des pages vierges",
+    "de": "Neu anordnen, teilen, extrahieren, löschen, drehen und Leerseiten einfügen",
+    "pt": "Reordenar, dividir, extrair, excluir, girar e inserir páginas em branco"
+  },
+  "重新选择": {
+    "en": "Choose another file",
+    "ru": "Выбрать другой файл",
+    "ja": "別のファイルを選択",
+    "ko": "다른 파일 선택",
+    "es": "Elegir otro archivo",
+    "fr": "Choisir un autre fichier",
+    "de": "Ander Datei wählen",
+    "pt": "Escolher outro arquivo"
+  },
+  "按范围拆分": {
+    "en": "Split by range",
+    "ru": "Разделить по диапазону",
+    "ja": "範囲で分割",
+    "ko": "범위로 분할",
+    "es": "Dividir por rango",
+    "fr": "Diviser par plage",
+    "de": "Nach Bereich teilen",
+    "pt": "Dividir por intervalo"
+  },
+  "按页码删除": {
+    "en": "Delete by page number",
+    "ru": "Удалить по номеру страницы",
+    "ja": "ページ番号で削除",
+    "ko": "페이지 번호로 삭제",
+    "es": "Eliminar por número de página",
+    "fr": "Supprimer par numéro de page",
+    "de": "Nach Seitenzahl löschen",
+    "pt": "Excluir por número de página"
+  },
+  "批量旋转": {
+    "en": "Batch rotate",
+    "ru": "Пакетный поворот",
+    "ja": "一括回転",
+    "ko": "일괄 회전",
+    "es": "Rotación por lotes",
+    "fr": "Rotation par lot",
+    "de": "Stapelweise drehen",
+    "pt": "Rotação em lote"
+  },
+  "批量替换与行处理": {
+    "en": "Batch replace & line processing",
+    "ru": "Пакетная замена и обработка строк",
+    "ja": "一括置換と行処理",
+    "ko": "일괄 치환 및 줄 처리",
+    "es": "Reemplazo masivo y procesamiento de líneas",
+    "fr": "Remplacement par lot et traitement des lignes",
+    "de": "Stapelersetzung & Zeilenverarbeitung",
+    "pt": "Substituição em lote e processamento de linhas"
+  },
+  "格式转换": {
+    "en": "Format conversion",
+    "ru": "Преобразование формата",
+    "ja": "形式変換",
+    "ko": "형식 변환",
+    "es": "Conversión de formato",
+    "fr": "Conversion de format",
+    "de": "Formatkonvertierung",
+    "pt": "Conversão de formato"
+  },
+  "拖入图片、PDF 或 Office 文件，或点击选择": {
+    "en": "Drop an image, PDF or Office file, or click to select",
+    "ru": "Перетащите изображение, PDF или Office-файл или нажмите для выбора",
+    "ja": "画像・PDF・Office ファイルをドラッグするかクリックして選択",
+    "ko": "이미지, PDF 또는 Office 파일을 끌어다 놓거나 클릭해 선택",
+    "es": "Arrastra una imagen, PDF u Office o haz clic para seleccionar",
+    "fr": "Déposez une image, un PDF ou un fichier Office ou cliquez pour sélectionner",
+    "de": "Bild-, PDF- oder Office-Datei ablegen oder zum Auswählen klicken",
+    "pt": "Arraste uma imagem, PDF ou arquivo Office ou clique para selecionar"
+  },
+  "检测并无损清除 EXIF / GPS / C2PA / XMP / 作者信息，自动按格式分流": {
+    "en": "Inspect and losslessly remove EXIF / GPS / C2PA / XMP / author info, auto-routed by format",
+    "ru": "Проверка и удаление EXIF / GPS / C2PA / XMP / сведений об авторе без потерь, автоматическое определение формата",
+    "ja": "EXIF / GPS / C2PA / XMP / 作者情報を検出して無劣化で削除し、形式に応じて自動振り分け",
+    "ko": "EXIF / GPS / C2PA / XMP / 작성자 정보를 검사하고 무손실 제거하며 형식별로 자동 분류",
+    "es": "Inspecciona y elimina sin pérdida EXIF / GPS / C2PA / XMP / autor, con derivación automática por formato",
+    "fr": "Inspecte et supprime sans perte EXIF / GPS / C2PA / XMP / auteur, avec aiguillage automatique par format",
+    "de": "EXIF / GPS / C2PA / XMP / Autorinformationen verlustfrei prüfen und entfernen, automatisch nach Format verteilt",
+    "pt": "Inspeciona e remove sem perda EXIF / GPS / C2PA / XMP / autor, roteando automaticamente por formato"
+  },
+  "拖入图片、音频或视频，或点击选择": {
+    "en": "Drop an image, audio or video file, or click to select",
+    "ru": "Перетащите изображение, аудио или видео или нажмите для выбора",
+    "ja": "画像・音声・動画ファイルをドラッグするかクリックして選択",
+    "ko": "이미지, 오디오 또는 비디오 파일을 끌어다 놓거나 클릭해 선택",
+    "es": "Arrastra una imagen, audio o vídeo, o haz clic para seleccionar",
+    "fr": "Déposez une image, un audio ou une vidéo ou cliquez pour sélectionner",
+    "de": "Bild-, Audio- oder Videodatei ablegen oder zum Auswählen klicken",
+    "pt": "Arraste uma imagem, áudio ou vídeo ou clique para selecionar"
+  },
+  "解析元数据与容器结构，识别 AI 生成痕迹并导出 JSON 报告，自动按格式分流": {
+    "en": "Inspect metadata and container structure, detect AI generation traces and export a JSON report, auto-routed by format",
+    "ru": "Анализ метаданных и структуры контейнера, поиск следов ИИ-генерации и экспорт JSON-отчёта с автоматическим определением формата",
+    "ja": "メタデータとコンテナ構造を解析し AI 生成の痕跡を判定して JSON レポートを出力、形式に応じて自動振り分け",
+    "ko": "메타데이터와 컨테이너 구조를 분석해 AI 생성 흔적을 판별하고 JSON 보고서를 내보내며 형식별로 자동 분류",
+    "es": "Analiza metadatos y estructura del contenedor, detecta indicios de IA y exporta un informe JSON, con derivación automática por formato",
+    "fr": "Analyse les métadonnées et la structure du conteneur, détecte les traces d'IA et exporte un rapport JSON, avec aiguillage automatique",
+    "de": "Metadaten und Containerstruktur analysieren, KI-Spuren erkennen und JSON-Bericht exportieren, automatisch nach Format verteilt",
+    "pt": "Analisa metadados e estrutura do contêiner, detecta sinais de IA e exporta relatório JSON, com roteamento automático por formato"
+  },
+  "请选择 JPG / PNG / WebP / GIF / PDF / DOCX / XLSX / PPTX 文件": {
+    "en": "Please select a JPG / PNG / WebP / GIF / PDF / DOCX / XLSX / PPTX file",
+    "ru": "Выберите файл JPG / PNG / WebP / GIF / PDF / DOCX / XLSX / PPTX",
+    "ja": "JPG / PNG / WebP / GIF / PDF / DOCX / XLSX / PPTX ファイルを選択してください",
+    "ko": "JPG / PNG / WebP / GIF / PDF / DOCX / XLSX / PPTX 파일을 선택하세요",
+    "es": "Selecciona un archivo JPG / PNG / WebP / GIF / PDF / DOCX / XLSX / PPTX",
+    "fr": "Veuillez sélectionner un fichier JPG / PNG / WebP / GIF / PDF / DOCX / XLSX / PPTX",
+    "de": "Bitte wählen Sie eine JPG- / PNG- / WebP- / GIF- / PDF- / DOCX- / XLSX- / PPTX-Datei aus",
+    "pt": "Selecione um arquivo JPG / PNG / WebP / GIF / PDF / DOCX / XLSX / PPTX"
+  },
+  "请选择 JPG / PNG / WebP / GIF 图片，或 MP3 / WAV / MP4 / MOV / WebM 音视频": {
+    "en": "Please select a JPG / PNG / WebP / GIF image, or an MP3 / WAV / MP4 / MOV / WebM media file",
+    "ru": "Выберите изображение JPG / PNG / WebP / GIF или аудио/видео MP3 / WAV / MP4 / MOV / WebM",
+    "ja": "JPG / PNG / WebP / GIF 画像、または MP3 / WAV / MP4 / MOV / WebM 音声・動画を選択してください",
+    "ko": "JPG / PNG / WebP / GIF 이미지 또는 MP3 / WAV / MP4 / MOV / WebM 미디어 파일을 선택하세요",
+    "es": "Selecciona una imagen JPG / PNG / WebP / GIF o un archivo MP3 / WAV / MP4 / MOV / WebM",
+    "fr": "Veuillez sélectionner une image JPG / PNG / WebP / GIF ou un média MP3 / WAV / MP4 / MOV / WebM",
+    "de": "Bitte wählen Sie ein JPG- / PNG- / WebP- / GIF-Bild oder eine MP3- / WAV- / MP4- / MOV- / WebM-Datei aus",
+    "pt": "Selecione uma imagem JPG / PNG / WebP / GIF ou um arquivo MP3 / WAV / MP4 / MOV / WebM"
+  },
+  "文件不出浏览器，图片 / PDF / 开发工具即开即用、无水印、免注册": {
+    "en": "Files never leave your browser - image, PDF and dev tools, ready instantly, no watermark, no sign-up",
+    "ru": "Файлы не покидают браузер - инструменты для изображений, PDF и разработки работают мгновенно, без водяных знаков и регистрации",
+    "ja": "ファイルはブラウザ外に出ません。画像・PDF・開発ツールをすぐに使え、透かしなし・登録不要",
+    "ko": "파일은 브라우저를 벗어나지 않습니다. 이미지·PDF·개발 도구를 즉시 사용, 워터마크 없이 가입 불필요",
+    "es": "Los archivos nunca salen del navegador: herramientas de imagen, PDF y desarrollo al instante, sin marca de agua ni registro",
+    "fr": "Vos fichiers ne quittent jamais le navigateur : outils image, PDF et dev instantanés, sans filigrane ni inscription",
+    "de": "Dateien verlassen den Browser nie - Bild-, PDF- und Entwicklerwerkzeuge sofort einsatzbereit, ohne Wasserzeichen und Anmeldung",
+    "pt": "Seus arquivos nunca saem do navegador: ferramentas de imagem, PDF e dev instantâneas, sem marca d'água nem cadastro"
+  },
+  "合同": {
+    "en": "Contract",
+    "ru": "Договор",
+    "ja": "契約",
+    "ko": "계약",
+    "es": "Contrato",
+    "fr": "Contrat",
+    "de": "Vertrag",
+    "pt": "Contrato"
+  },
+  "报名": {
+    "en": "Registration",
+    "ru": "Регистрация",
+    "ja": "申込",
+    "ko": "신청",
+    "es": "Inscripción",
+    "fr": "Inscription",
+    "de": "Anmeldung",
+    "pt": "Inscrição"
+  },
+  "按长度排序": {
+    "en": "Sort by length",
+    "ru": "Сортировка по длине",
+    "ja": "長さ順に並べ替え",
+    "ko": "길이순 정렬",
+    "es": "Ordenar por longitud",
+    "fr": "Trier par longueur",
+    "de": "Nach Länge sortieren",
+    "pt": "Ordenar por tamanho"
+  },
+  "换底色": {
+    "en": "Change background",
+    "ru": "Заменить фон",
+    "ja": "背景色を変更",
+    "ko": "배경색 변경",
+    "es": "Cambiar fondo",
+    "fr": "Changer le fond",
+    "de": "Hintergrund ändern",
+    "pt": "Trocar fundo"
+  },
+  "电子签名": {
+    "en": "E-signature",
+    "ru": "Электронная подпись",
+    "ja": "電子署名",
+    "ko": "전자 서명",
+    "es": "Firma electrónica",
+    "fr": "Signature électronique",
+    "de": "E-Signatur",
+    "pt": "Assinatura eletrônica"
+  },
+  "盖章": {
+    "en": "Stamp",
+    "ru": "Поставить печать",
+    "ja": "判子を押す",
+    "ko": "도장 찍기",
+    "es": "Sellar",
+    "fr": "Tamponner",
+    "de": "Stempeln",
+    "pt": "Carimbar"
+  },
+  "签名": {
+    "en": "Signature",
+    "ru": "Подпись",
+    "ja": "署名",
+    "ko": "서명",
+    "es": "Firma",
+    "fr": "Signature",
+    "de": "Signatur",
+    "pt": "Assinatura"
+  },
+  "PDF 处理、签名与 Office 文档互转": {
+    "en": "PDF processing, signing and Office conversion",
+    "ru": "Обработка и подпись PDF, конвертация Office",
+    "ja": "PDF 処理・署名・Office 文書相互変換",
+    "ko": "PDF 처리·서명 및 Office 문서 상호 변환",
+    "es": "Procesamiento y firma de PDF, conversión de Office",
+    "fr": "Traitement et signature PDF, conversion Office",
+    "de": "PDF-Verarbeitung, Signatur und Office-Konvertierung",
+    "pt": "Processamento e assinatura de PDF, conversão Office"
+  },
+  "重命名、分割合并、ZIP 与元数据清理": {
+    "en": "Rename, split & merge, ZIP and metadata cleaning",
+    "ru": "Переименование, разделение и объединение, ZIP и очистка метаданных",
+    "ja": "名前変更・分割結合・ZIP・メタデータ消去",
+    "ko": "이름 변경, 분할·병합, ZIP 및 메타데이터 정리",
+    "es": "Renombrar, dividir y combinar, ZIP y limpieza de metadatos",
+    "fr": "Renommer, diviser et fusionner, ZIP et nettoyage des métadonnées",
+    "de": "Umbenennen, Teilen & Zusammenführen, ZIP und Metadatenbereinigung",
+    "pt": "Renomear, dividir e mesclar, ZIP e limpeza de metadados"
   }
 };

@@ -475,7 +475,7 @@ function buildReport(rows){
   };
 }
 function makeTool(cfg){
-  L.register(cfg.id,root=>{
+  L.registerPart(cfg.id,root=>{
     let files=[],failSet=new Set();
     const cache=new Map();
     root.innerHTML=`
@@ -529,11 +529,13 @@ function makeTool(cfg){
       }
       renderOut();
     }
-    bindDrop(drop,input,fs=>{
+    const onFiles=fs=>{
       const ok=fs.filter(okFile);
       if(!ok.length){toast(cfg.wrongType);return;}
       files=files.concat(ok);renderList();analyzeNew(ok);
-    });
+    };
+    bindDrop(drop,input,onFiles);
+    root.__addFiles=onFiles;
     $('#clear',root).onclick=()=>{
       files=[];failSet.clear();cache.clear();clearPreviewURLs();
       renderList();out.innerHTML='';acts.style.display='none';

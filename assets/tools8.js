@@ -477,7 +477,7 @@ function cardHTML(r,thumb){
 }
 
 /* ---------- 工具注册 ---------- */
-L.register('img-ai-detect',root=>{
+L.registerPart('img-ai-detect',root=>{
   let files=[];
   const cache=new Map(),failSet=new Set();
   root.innerHTML=`
@@ -567,11 +567,13 @@ L.register('img-ai-detect',root=>{
     }
     renderOut();
   }
-  bindDrop(drop,input,fs=>{
+  const onFiles=fs=>{
     const ok=fs.filter(okFile);
     if(!ok.length){toast('请选择 JPG / PNG / WebP / GIF 图片');return;}
     files=files.concat(ok);renderList();analyzeNew(ok);
-  });
+  };
+  bindDrop(drop,input,onFiles);
+  root.__addFiles=onFiles;
   $('#clear',root).onclick=()=>{
     files=[];failSet.clear();cache.clear();clearPreviewURLs();
     renderList();out.innerHTML='';acts.style.display='none';

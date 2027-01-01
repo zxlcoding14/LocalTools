@@ -147,7 +147,7 @@ L.register('pdf-compress', root=>{
 });
 
 /* ============ PDF 旋转 ============ */
-L.register('pdf-rotate', root=>{
+L.registerPart('pdf-rotate', root=>{
   let file=null,pdf=null,pages=0;
   root.innerHTML=`
     ${dropHTML('拖入一个 PDF，或点击选择','批量旋转页面方向','application/pdf,.pdf')}
@@ -195,7 +195,7 @@ L.register('pdf-rotate', root=>{
 });
 
 /* ============ PDF 删除页面 ============ */
-L.register('pdf-delete', root=>{
+L.registerPart('pdf-delete', root=>{
   let file=null,pdf=null,pages=0;
   root.innerHTML=`
     ${dropHTML('拖入一个 PDF，或点击选择','按页码删除，保留其余页面','application/pdf,.pdf')}
