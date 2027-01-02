@@ -59,16 +59,16 @@ function inpaintDiffuse(data,w,h,bin){
         r+=D[sj];g+=D[sj+1];b+=D[sj+2];c++;m+=bin[si]?1:0;
       }
       const ci=y*cw+x,cj=ci*4;
-      CD[cj]=r/c;CD[cj+1]=g/c;CD[cj+2]=b/c;CM[ci]=m>c/2?1:0;
+      CD[cj]=r/c;CD[cj+1]=g/c;CD[cj+2]=b/c;      CM[ci]=m>0?1:0;
     }
-    solve(CD,cw,ch,CM,240);
+    solve(CD,cw,ch,CM,400);
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
       const i=y*w+x;if(!bin[i])continue;
       const cj=(Math.min(ch-1,(y/s)|0)*cw+Math.min(cw-1,(x/s)|0))*4,j=i*4;
       D[j]=CD[cj];D[j+1]=CD[cj+1];D[j+2]=CD[cj+2];
     }
   }
-  solve(D,w,h,bin,s>1?50:220);
+  solve(D,w,h,bin,s>1?120:260);
   const out=new Uint8ClampedArray(data);
   for(let i=0;i<n;i++)if(bin[i]){const j=i*4;out[j]=clamp(Math.round(D[j]),0,255);out[j+1]=clamp(Math.round(D[j+1]),0,255);out[j+2]=clamp(Math.round(D[j+2]),0,255);}
   return out;
@@ -160,6 +160,89 @@ function inpaintPatch(data,w,h,bin){
   return out;
 }
 
+/* ---------- 自动手写笔迹检测（纸面背景估计 + 差分阈值 + 连通域筛选） ---------- */
+function filter1D(a,W,H,r,horizontal,takeMax){
+  const dst=new Float32Array(a.length),idx=new Int32Array(horizontal?W:H);
+  const n=horizontal?W:H,m=horizontal?H:W,stride=horizontal?1:W;
+  for(let line=0;line<m;line++){
+    const off=horizontal?line*W:line;
+    let head=0,tail=0;
+    const push=k=>{
+      const v=a[off+k*stride];
+      if(takeMax){while(head<tail&&a[off+idx[tail-1]*stride]<=v)tail--;}
+      else{while(head<tail&&a[off+idx[tail-1]*stride]>=v)tail--;}
+      idx[tail++]=k;
+    };
+    for(let k=0;k<=Math.min(r,n-1);k++)push(k);
+    for(let i=0;i<n;i++){
+      dst[off+i*stride]=a[off+idx[head]*stride];
+      while(head<tail&&idx[head]<i-r)head++;
+      if(i+r<n)push(i+r);
+    }
+  }
+  return dst;
+}
+function paperBackground(gray,W,H,r){
+  /* 灰度先膨胀（去暗笔迹）再腐蚀，得到纸面背景估计 */
+  const hmax=filter1D(gray,W,H,r,true,true);
+  const dmax=filter1D(hmax,W,H,r,false,true);
+  const hmin=filter1D(dmax,W,H,r,true,false);
+  return filter1D(hmin,W,H,r,false,false);
+}
+function detectHandwriting(data,W,H,sensitivity,excludeRed){
+  const gray=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++){
+    const j=i*4;
+    gray[i]=data[j]*0.299+data[j+1]*0.587+data[j+2]*0.114;
+  }
+  const r=clamp(Math.round(Math.min(W,H)*0.012),5,14);
+  const bg=paperBackground(gray,W,H,r);
+  const thr=clamp(90-sensitivity*0.85,10,85);
+  const bin=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++){
+    if(bg[i]-gray[i]<thr||gray[i]>215)continue;
+    if(excludeRed){
+      const j=i*4,R=data[j],G=data[j+1],B=data[j+2];
+      if(R>90&&R>G*1.25&&R>B*1.25)continue;
+    }
+    bin[i]=1;
+  }
+  /* 连通域筛选：剔除噪点、大面积暗块与长边框 */
+  const seen=new Uint8Array(W*H),keep=new Uint8Array(W*H),stack=new Int32Array(W*H);
+  const minArea=Math.max(2,Math.round(W*H/45000)),maxArea=W*H*0.02;
+  for(let s=0;s<W*H;s++){
+    if(!bin[s]||seen[s])continue;
+    let top=0;stack[top++]=s;seen[s]=1;
+    let area=0,x0=W,y0=H,x1=0,y1=0;
+    while(top){
+      const i=stack[--top],x=i%W,y=(i/W)|0;
+      area++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+        if(!dx&&!dy)continue;
+        const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;
+        const ni=ny*W+nx;if(bin[ni]&&!seen[ni]){seen[ni]=1;stack[top++]=ni;}
+      }
+    }
+    const bw=x1-x0+1,bh=y1-y0+1,density=area/(bw*bh);
+    if(area<minArea||area>maxArea)continue;
+    if((bw>24||bh>24)&&density>0.55)continue;
+    if((x0===0&&x1===W-1&&bh<4)||(y0===0&&y1===H-1&&bw<4))continue;
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+      const i=y*W+x;if(bin[i])keep[i]=1;
+    }
+  }
+  /* 轻微膨胀覆盖抗锯齿边缘 */
+  const out=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(!keep[y*W+x])continue;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      const nx=x+dx,ny=y+dy;
+      if(nx>=0&&ny>=0&&nx<W&&ny<H)out[ny*W+nx]=1;
+    }
+  }
+  return out;
+}
+
 L.register('img-inpaint',root=>{
   let file=null,w=0,h=0,mask=null;
   let tool='rect',mode='diffuse',cloneSrc=null,cloneShift=null;
@@ -169,11 +252,17 @@ L.register('img-inpaint',root=>{
     ${dropHTML(T('拖入一张图片，或点击选择'),T('框选或涂抹水印、日期戳与瑕疵区域，纯本地修复，不上传图片'),'image/*')}
     <div class="panel" id="ctrl" style="display:none;margin-top:18px">
       <h2><span class="n">1</span>${T('标记修复区域')}</h2>
-      <div class="btn-row" style="margin-bottom:12px">
+      <div class="btn-row" style="margin-bottom:10px">
         <button type="button" class="btn primary" id="tRect">${T('矩形框选')}</button>
         <button type="button" class="btn" id="tBrush">${T('笔刷涂抹')}</button>
         <button type="button" class="btn" id="tClone">${T('克隆取样')}</button>
       </div>
+      <div class="btn-row" style="margin-bottom:10px">
+        <button type="button" class="btn" id="autoHand">${T('检测手写笔迹')}</button>
+        <span><label class="field" style="display:inline">${T('检测灵敏度')} <span id="hwV" style="color:var(--accent)">35</span></label> <input type="range" id="hwThresh" min="10" max="90" value="35" style="width:110px;vertical-align:middle" data-no-i18n></span>
+        <label class="chk"><input type="checkbox" id="hwRed" checked data-no-i18n> ${T('排除红色印章')}</label>
+      </div>
+      <div class="hint" style="margin-bottom:12px">${T('自动检测适合白纸与空白表单上的深色手写；压在印刷文字或表格线上时，建议再用笔刷微调选区。')}</div>
       <div class="row">
         <div class="field-wrap"><label class="field">${T('笔刷大小')} <span id="brV" style="color:var(--accent)">24</span> px</label><input type="range" id="brush" min="6" max="90" value="24" data-no-i18n></div>
         <div class="field-wrap"><label class="field">${T('边缘羽化')} <span id="ftV" style="color:var(--accent)">3</span> px</label><input type="range" id="feather" min="0" max="12" value="3" data-no-i18n></div>
@@ -207,9 +296,12 @@ L.register('img-inpaint',root=>{
   const hintRect='用矩形框选或笔刷涂抹水印区域，可多次叠加选区';
   const hintClone='克隆模式：按住 Alt 点击设置取样点，再拖动涂抹复制背景';
   const hintCloneSet='取样点已设置，现在拖动涂抹即可复制背景';
-  let hintSrc=hintRect,note=null;
+  let hintSrc=hintRect,hintArgs=null,note=null;
 
-  function setHint(src){hintSrc=src;hint.textContent=T(src);}
+  function setHint(src,args){
+    hintSrc=src;hintArgs=args||null;
+    hint.textContent=hintArgs?T(src).replace('{n}',String(hintArgs.n)):T(src);
+  }
   function renderNote(){
     if(!note){res.innerHTML='';return;}
     if(note.kind==='load'){
@@ -218,7 +310,7 @@ L.register('img-inpaint',root=>{
       res.innerHTML=`<div class="result"><div class="note privacy">✅ ${T('已修复 {w} × {h} px 区域').replace('{w}',String(note.w)).replace('{h}',String(note.h))} · ${fmtSize(note.size)}</div></div>`;
     }
   }
-  const onLangChange=()=>{setHint(hintSrc);renderNote();};
+  const onLangChange=()=>{setHint(hintSrc,hintArgs);renderNote();};
   window.addEventListener('lt-langchange',onLangChange);
 
   function setTool(next){
@@ -230,6 +322,36 @@ L.register('img-inpaint',root=>{
   $('#tRect',root).onclick=()=>setTool('rect');
   $('#tBrush',root).onclick=()=>setTool('brush');
   $('#tClone',root).onclick=()=>setTool('clone');
+  $('#hwThresh',root).oninput=e=>$('#hwV',root).textContent=e.target.value;
+  $('#autoHand',root).onclick=()=>{
+    if(!file){toast(T('请先选择一张图片'));return;}
+    if(busy)return;
+    const sens=Number($('#hwThresh',root).value),exRed=$('#hwRed',root).checked;
+    const scale=Math.min(1,1400/Math.max(w,h));
+    const aw=Math.max(1,Math.round(w*scale)),ah=Math.max(1,Math.round(h*scale));
+    const c=document.createElement('canvas');c.width=aw;c.height=ah;
+    const cx=c.getContext('2d',{willReadFrequently:true});
+    cx.drawImage(view,0,0,aw,ah);
+    const detected=detectHandwriting(cx.getImageData(0,0,aw,ah).data,aw,ah,sens,exRed);
+    c.width=c.height=0;
+    const prevMask=new Uint8Array(mask);
+    let count=0;
+    if(scale>=1){
+      for(let i=0;i<detected.length;i++)if(detected[i]){mask[i]=1;count++;}
+    }else{
+      for(let y=0;y<ah;y++)for(let x=0;x<aw;x++){
+        if(!detected[y*aw+x])continue;
+        const x0=Math.max(0,Math.floor(x/scale)),y0=Math.max(0,Math.floor(y/scale));
+        const x1=Math.min(w-1,Math.ceil((x+1)/scale)),y1=Math.min(h-1,Math.ceil((y+1)/scale));
+        for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++)if(!mask[yy*w+xx]){mask[yy*w+xx]=1;count++;}
+      }
+    }
+    if(!count){toast(T('未检测到手写笔迹，请调高灵敏度或改用笔刷涂抹'));return;}
+    pushUndo({type:'mask',mask:prevMask});
+    if(Number(feather.value)>1){feather.value='1';$('#ftV',root).textContent='1';}
+    rebuildBaseOverlay();syncOverlay();
+    setHint('已检测到 {n} px 手写笔迹，可继续框选或涂抹补充',{n:count});
+  };
   brush.oninput=e=>$('#brV',root).textContent=e.target.value;
   feather.oninput=e=>$('#ftV',root).textContent=e.target.value;
   modeSel.onchange=()=>{mode=modeSel.value;};
@@ -424,6 +546,4 @@ L.register('img-inpaint',root=>{
     view.width=view.height=ov.width=ov.height=ob.width=ob.height=0;mask=null;file=null;undoStack=[];note=null;
   });
 });
-
-window.LT.boot();
 })();

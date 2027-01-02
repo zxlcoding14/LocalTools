@@ -697,4 +697,6 @@ input[type=color]{width:64px;height:38px;padding:3px;border:1px solid var(--bord
 .inp-canvas-wrap{position:relative;display:inline-block;max-width:100%;line-height:0}
 .inp-canvas-wrap canvas{display:block;max-width:100%;height:auto}
 .inp-canvas-wrap #ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pvg-preview{display:flex;justify-content:center;align-items:center;margin-top:12px;padding:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;min-height:120px}
+.pvg-preview img{max-width:100%;max-height:360px;object-fit:contain}
 

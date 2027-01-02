@@ -13,6 +13,7 @@ const TOOLS = [
   {id:'img-rotate',   group:'image',  icon:'🔃', name:'旋转与翻转',   desc:'批量 90°/180° 旋转、水平与垂直翻转'},
   {id:'img-watermark',group:'image',  icon:'💧', name:'图片加水印',   desc:'文字水印支持中文，可调透明度与平铺'},
   {id:'img-inpaint',  group:'image',  icon:'🧽', name:'图片去水印',   desc:'框选或涂抹水印、日期戳与瑕疵区域，本地修复背景'},
+  {id:'img-png-svg',  group:'image',  icon:'✒️', name:'PNG 转 SVG',   desc:'位图轮廓矢量追踪与线稿二值化，可缩放不模糊'},
   {id:'img-grid',     group:'image',  icon:'🔲', name:'九宫格切图',   desc:'按行列均匀切割，一键打包 ZIP'},
   {id:'img-stitch',   group:'image',  icon:'🧵', name:'图片拼接',     desc:'多张图片纵向、横向或网格拼接为一张长图'},
   {id:'img-mosaic',   group:'image',  icon:'🪟', name:'图片打码',     desc:'框选区域加马赛克或模糊，保护隐私信息'},
@@ -97,7 +98,7 @@ const GROUPS = [
 const TOOL_META = {
   'img-compress':['批量','指定大小','预览'], 'img-convert':['批量','多格式'], 'img-resize':['批量','尺寸'],
   'id-photo':['证件照','一寸','二寸','换底色','报名','KB'], 'img-crop':['比例','证件照'], 'img-rotate':['批量','旋转'],
-  'img-watermark':['中文','批量'], 'img-inpaint':['去除水印','消除水印','去日期戳','瑕疵修复','局部修复','消除文字','inpaint'], 'img-grid':['切图','ZIP'], 'img-heic':['HEIC','批量'],
+  'img-watermark':['中文','批量'], 'img-inpaint':['去除水印','消除水印','去日期戳','瑕疵修复','局部修复','消除文字','inpaint'], 'img-png-svg':['位图转矢量','矢量图','线稿','JPG 转 SVG','矢量化'], 'img-grid':['切图','ZIP'], 'img-heic':['HEIC','批量'],
   'dev-json':['JSON','校验'], 'dev-base64':['编码','UTF-8'], 'dev-hash':['SHA','加密'],
   'dev-qrcode':['PNG','SVG'], 'dev-uuid':['批量','随机'], 'dev-timestamp':['UTC','ISO'],
   'dev-url':['编码','参数'], 'dev-regex':['实时','高亮'], 'dev-diff':['对比','高亮'],

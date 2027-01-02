@@ -19779,5 +19779,295 @@ window.LT_I18N_DICT = {
     "fr": "Effacer le texte",
     "de": "Text entfernen",
     "pt": "Remover texto"
+  },
+  "PNG 转 SVG": {
+    "en": "PNG to SVG",
+    "ru": "PNG в SVG",
+    "ja": "PNG を SVG に変換",
+    "ko": "PNG → SVG 변환",
+    "es": "PNG a SVG",
+    "fr": "PNG en SVG",
+    "de": "PNG zu SVG",
+    "pt": "PNG para SVG"
+  },
+  "位图轮廓矢量追踪与线稿二值化，可缩放不模糊": {
+    "en": "Vector tracing and line-art binarization, scalable without blur",
+    "ru": "Векторизация контуров и бинаризация штрихов, масштабирование без размытия",
+    "ja": "ビットマップの輪郭をベクター化、線画の二値化にも対応。拡大してもぼやけません",
+    "ko": "비트맵 윤곽 벡터화 및 선화 이진화, 확대해도 흐려지지 않음",
+    "es": "Trazado vectorial y binarización de trazos, escalable sin desenfoque",
+    "fr": "Vectorisation des contours et binarisation des traits, redimensionnable sans flou",
+    "de": "Konturen vektorisieren und Strichzeichnungen binarisieren, scharf skalierbar",
+    "pt": "Vetorização de contornos e binarização de traços, escalável sem borrão"
+  },
+  "位图转矢量": {
+    "en": "Bitmap to vector",
+    "ru": "Растр в вектор",
+    "ja": "ラスターからベクターへ",
+    "ko": "비트맵 → 벡터",
+    "es": "Mapa de bits a vector",
+    "fr": "Bitmap en vecteur",
+    "de": "Raster zu Vektor",
+    "pt": "Bitmap para vetor"
+  },
+  "矢量图": {
+    "en": "Vector",
+    "ru": "Вектор",
+    "ja": "ベクター画像",
+    "ko": "벡터 이미지",
+    "es": "Vector",
+    "fr": "Vecteur",
+    "de": "Vektor",
+    "pt": "Vetor"
+  },
+  "线稿": {
+    "en": "Line art",
+    "ru": "Контурный рисунок",
+    "ja": "線画",
+    "ko": "선화",
+    "es": "Dibujo de líneas",
+    "fr": "Trait",
+    "de": "Strichzeichnung",
+    "pt": "Arte de linhas"
+  },
+  "JPG 转 SVG": {
+    "en": "JPG to SVG",
+    "ru": "JPG в SVG",
+    "ja": "JPG を SVG に変換",
+    "ko": "JPG → SVG 변환",
+    "es": "JPG a SVG",
+    "fr": "JPG en SVG",
+    "de": "JPG zu SVG",
+    "pt": "JPG para SVG"
+  },
+  "矢量化": {
+    "en": "Vectorize",
+    "ru": "Векторизация",
+    "ja": "ベクター化",
+    "ko": "벡터화",
+    "es": "Vectorizar",
+    "fr": "Vectoriser",
+    "de": "Vektorisieren",
+    "pt": "Vetorizar"
+  },
+  "下载 SVG": {
+    "en": "Download SVG",
+    "ru": "Скачать SVG",
+    "ja": "SVG をダウンロード",
+    "ko": "SVG 다운로드",
+    "es": "Descargar SVG",
+    "fr": "Télécharger SVG",
+    "de": "SVG herunterladen",
+    "pt": "Baixar SVG"
+  },
+  "保真内嵌（照片兜底）": {
+    "en": "Embedded original (fallback for photos)",
+    "ru": "Встроенный оригинал (для фото)",
+    "ja": "元画像を埋め込み（写真向け）",
+    "ko": "원본 내장(사진용)",
+    "es": "Original incrustado (para fotos)",
+    "fr": "Original intégré (pour photos)",
+    "de": "Original eingebettet (für Fotos)",
+    "pt": "Original incorporado (para fotos)"
+  },
+  "去除纯色背景": {
+    "en": "Remove solid background",
+    "ru": "Удалить однотонный фон",
+    "ja": "単色背景を削除",
+    "ko": "단색 배경 제거",
+    "es": "Quitar fondo sólido",
+    "fr": "Supprimer le fond uni",
+    "de": "Einfarbigen Hintergrund entfernen",
+    "pt": "Remover fundo sólido"
+  },
+  "将 PNG / JPG 转为可缩放的 SVG 矢量路径，纯本地处理": {
+    "en": "Convert PNG / JPG to scalable SVG vector paths, entirely locally",
+    "ru": "Преобразовать PNG / JPG в масштабируемые векторные пути SVG локально",
+    "ja": "PNG / JPG を拡大可能な SVG ベクターパスに変換（ローカル処理）",
+    "ko": "PNG / JPG를 확대 가능한 SVG 벡터 경로로 로컬 변환",
+    "es": "Convierte PNG / JPG a rutas vectoriales SVG escalables, localmente",
+    "fr": "Convertir PNG / JPG en chemins vectoriels SVG redimensionnables, en local",
+    "de": "PNG / JPG lokal in skalierbare SVG-Vektorpfade umwandeln",
+    "pt": "Converter PNG / JPG em caminhos vetoriais SVG escaláveis, localmente"
+  },
+  "平滑曲线": {
+    "en": "Smooth curves",
+    "ru": "Сглаживать кривые",
+    "ja": "曲線を滑らかに",
+    "ko": "곡선 부드럽게",
+    "es": "Suavizar curvas",
+    "fr": "Lisser les courbes",
+    "de": "Kurven glätten",
+    "pt": "Suavizar curvas"
+  },
+  "彩色矢量追踪": {
+    "en": "Color vector tracing",
+    "ru": "Цветная векторизация",
+    "ja": "カラーベクター追跡",
+    "ko": "컬러 벡터 추적",
+    "es": "Trazado vectorial a color",
+    "fr": "Vectorisation en couleur",
+    "de": "Farbige Vektorisierung",
+    "pt": "Vetorização colorida"
+  },
+  "所有转换均在本地浏览器完成，图片不会上传；SVG 路径为位图轮廓拟合，不等同于原稿手工矢量化。": {
+    "en": "All conversion runs in your browser; images are never uploaded. SVG paths approximate bitmap outlines and are not equivalent to manual vectorization.",
+    "ru": "Все преобразования выполняются в браузере, изображения не отправляются на сервер. Пути SVG аппроксимируют контуры растрового изображения и не равнозначны ручной векторизации.",
+    "ja": "すべての変換はブラウザ内で行われ、画像はアップロードされません。SVG パスはビットマップ輪郭の近似であり、手作業のベクター化とは異なります。",
+    "ko": "모든 변환은 브라우저에서 실행되며 이미지는 업로드되지 않습니다. SVG 경로는 비트맵 윤곽의 근사치로 수작업 벡터화와 다릅니다.",
+    "es": "Toda la conversión se realiza en el navegador; las imágenes no se suben. Los trazados SVG aproximan los contornos del mapa de bits y no equivalen a una vectorización manual.",
+    "fr": "Toute la conversion s'effectue dans le navigateur ; les images ne sont jamais téléversées. Les tracés SVG approximent les contours du bitmap et ne remplacent pas une vectorisation manuelle.",
+    "de": "Die gesamte Umwandlung erfolgt im Browser; Bilder werden nicht hochgeladen. SVG-Pfade nähern die Bitmap-Konturen an und entsprechen nicht einer manuellen Vektorisierung.",
+    "pt": "Toda a conversão ocorre no navegador; as imagens não são enviadas. Os caminhos SVG aproximam os contornos do bitmap e não equivalem à vetorização manual."
+  },
+  "排除红色印章": {
+    "en": "Exclude red stamps",
+    "ru": "Исключить красные печати",
+    "ja": "赤いスタンプを除外",
+    "ko": "빨간 도장 제외",
+    "es": "Excluir sellos rojos",
+    "fr": "Exclure les tampons rouges",
+    "de": "Rote Stempel ausschließen",
+    "pt": "Excluir carimbos vermelhos"
+  },
+  "最大边长": {
+    "en": "Max side length",
+    "ru": "Макс. сторона",
+    "ja": "最大辺の長さ",
+    "ko": "최대 변 길이",
+    "es": "Lado máximo",
+    "fr": "Côté maximal",
+    "de": "Maximale Kantenlänge",
+    "pt": "Lado máximo"
+  },
+  "未检测到手写笔迹，请调高灵敏度或改用笔刷涂抹": {
+    "en": "No handwriting detected; increase sensitivity or paint the mask with the brush",
+    "ru": "Рукописный текст не найден: увеличьте чувствительность или отметьте область кистью",
+    "ja": "手書き文字を検出できませんでした。感度を上げるかブラシで塗ってください",
+    "ko": "필체를 감지하지 못했습니다. 감도를 높이거나 브러시로 칠해 주세요",
+    "es": "No se detectó escritura manual; suba la sensibilidad o pinte la máscara con el pincel",
+    "fr": "Aucune écriture manuscrite détectée ; augmentez la sensibilité ou peignez le masque au pinceau",
+    "de": "Keine Handschrift erkannt; Empfindlichkeit erhöhen oder Maske mit dem Pinsel markieren",
+    "pt": "Nenhuma caligrafia detectada; aumente a sensibilidade ou pinte a máscara com o pincel"
+  },
+  "检测手写笔迹": {
+    "en": "Detect handwriting",
+    "ru": "Найти рукописный текст",
+    "ja": "手書き文字を検出",
+    "ko": "필체 감지",
+    "es": "Detectar escritura manual",
+    "fr": "Détecter l'écriture manuscrite",
+    "de": "Handschrift erkennen",
+    "pt": "Detectar caligrafia"
+  },
+  "检测灵敏度": {
+    "en": "Detection sensitivity",
+    "ru": "Чувствительность",
+    "ja": "検出感度",
+    "ko": "감지 민감도",
+    "es": "Sensibilidad",
+    "fr": "Sensibilité",
+    "de": "Empfindlichkeit",
+    "pt": "Sensibilidade"
+  },
+  "背景容差": {
+    "en": "Background tolerance",
+    "ru": "Допуск фона",
+    "ja": "背景の許容差",
+    "ko": "배경 허용 오차",
+    "es": "Tolerancia del fondo",
+    "fr": "Tolérance du fond",
+    "de": "Hintergrundtoleranz",
+    "pt": "Tolerância do fundo"
+  },
+  "自动检测适合白纸与空白表单上的深色手写；压在印刷文字或表格线上时，建议再用笔刷微调选区。": {
+    "en": "Auto-detection works best for dark handwriting on blank paper or forms; when it overlaps printed text or table lines, refine the mask with the brush.",
+    "ru": "Автоопределение лучше работает для тёмной рукописи на чистой бумаге или бланках; при наложении на печатный текст или линии таблицы уточните маску кистью.",
+    "ja": "自動検出は白紙や空欄フォームの濃い手書きに適しています。印刷文字や罫線と重なる場合はブラシで領域を微調整してください。",
+    "ko": "자동 감지는 흰 종이나 빈 양식의 짙은 필체에 적합합니다. 인쇄 글자나 표 선과 겹치면 브러시로 영역을 다듬어 주세요.",
+    "es": "La detección automática funciona mejor con escritura oscura sobre papel o formularios en blanco; si se superpone a texto impreso o líneas de tabla, ajuste la máscara con el pincel.",
+    "fr": "La détection automatique convient à une écriture sombre sur papier ou formulaire vierge ; si elle recouvre du texte imprimé ou des lignes de tableau, affinez le masque au pinceau.",
+    "de": "Die automatische Erkennung eignet sich für dunkle Handschrift auf leerem Papier oder Formularen; bei Überlagerung mit Drucktext oder Tabellenlinien die Maske mit dem Pinsel nachbearbeiten.",
+    "pt": "A detecção automática funciona melhor para caligrafia escura em papel ou formulários em branco; quando sobrepõe texto impresso ou linhas de tabela, refine a máscara com o pincel."
+  },
+  "路径简化": {
+    "en": "Path simplification",
+    "ru": "Упрощение контура",
+    "ja": "パス簡略化",
+    "ko": "경로 단순화",
+    "es": "Simplificación de trazado",
+    "fr": "Simplification du tracé",
+    "de": "Pfadvereinfachung",
+    "pt": "Simplificação de caminho"
+  },
+  "转换模式": {
+    "en": "Conversion mode",
+    "ru": "Режим преобразования",
+    "ja": "変換モード",
+    "ko": "변환 모드",
+    "es": "Modo de conversión",
+    "fr": "Mode de conversion",
+    "de": "Umwandlungsmodus",
+    "pt": "Modo de conversão"
+  },
+  "颜色数量": {
+    "en": "Color count",
+    "ru": "Число цветов",
+    "ja": "色数",
+    "ko": "색상 수",
+    "es": "Número de colores",
+    "fr": "Nombre de couleurs",
+    "de": "Anzahl der Farben",
+    "pt": "Número de cores"
+  },
+  "黑白线稿二值化": {
+    "en": "Black-and-white line art",
+    "ru": "Чёрно-белая бинаризация",
+    "ja": "白黒線画の二値化",
+    "ko": "흑백 선화 이진화",
+    "es": "Binarización de línea en blanco y negro",
+    "fr": "Binarisation de trait noir et blanc",
+    "de": "Schwarzweiß-Strichzeichnung",
+    "pt": "Binarização de traço preto e branco"
+  },
+  "黑白阈值": {
+    "en": "Brightness threshold",
+    "ru": "Порог яркости",
+    "ja": "輝度しきい値",
+    "ko": "명암 임계값",
+    "es": "Umbral de brillo",
+    "fr": "Seuil de luminosité",
+    "de": "Helligkeitsschwelle",
+    "pt": "Limiar de brilho"
+  },
+  "{n} 条路径 · {size} · 原图 {ratio}": {
+    "en": "{n} paths · {size} · source {ratio}",
+    "ru": "{n} контуров · {size} · исходник {ratio}",
+    "ja": "{n} 本のパス · {size} · 元画像 {ratio}",
+    "ko": "{n}개 경로 · {size} · 원본 {ratio}",
+    "es": "{n} trazados · {size} · original {ratio}",
+    "fr": "{n} tracés · {size} · source {ratio}",
+    "de": "{n} Pfade · {size} · Original {ratio}",
+    "pt": "{n} caminhos · {size} · original {ratio}"
+  },
+  "内嵌位图 · {size}": {
+    "en": "Embedded bitmap · {size}",
+    "ru": "Встроенный растр · {size}",
+    "ja": "埋め込みビットマップ · {size}",
+    "ko": "내장 비트맵 · {size}",
+    "es": "Mapa de bits incrustado · {size}",
+    "fr": "Bitmap intégré · {size}",
+    "de": "Eingebettetes Bitmap · {size}",
+    "pt": "Bitmap incorporado · {size}"
+  },
+  "已检测到 {n} px 手写笔迹，可继续框选或涂抹补充": {
+    "en": "Detected {n} px of handwriting; you can add more with the rectangle or brush",
+    "ru": "Обнаружено {n} px рукописи; можно добавить область рамкой или кистью",
+    "ja": "手書き {n} px を検出しました。矩形選択やブラシで追加できます",
+    "ko": "필체 {n}px을 감지했습니다. 사각형이나 브러시로 추가할 수 있습니다",
+    "es": "Se detectaron {n} px de escritura manual; puede añadir más con el rectángulo o el pincel",
+    "fr": "{n} px d'écriture manuscrite détectés ; ajoutez des zones avec le rectangle ou le pinceau",
+    "de": "{n} px Handschrift erkannt; mit Rechteck oder Pinsel weitere Bereiche markieren",
+    "pt": "Detectados {n} px de caligrafia; você pode adicionar mais com o retângulo ou o pincel"
   }
 };
