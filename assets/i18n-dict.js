@@ -19429,5 +19429,355 @@ window.LT_I18N_DICT = {
     "fr": "Choisir une image de tampon",
     "de": "Stempelbild auswählen",
     "pt": "Selecionar imagem de carimbo"
+  },
+  "图片去水印": {
+    "en": "Image Watermark Removal",
+    "ru": "Удаление водяных знаков с изображений",
+    "ja": "画像の透かし削除",
+    "ko": "이미지 워터마크 제거",
+    "es": "Eliminar marcas de agua de imágenes",
+    "fr": "Supprimer le filigrane d'une image",
+    "de": "Bildwasserzeichen entfernen",
+    "pt": "Remover marca d'água de imagem"
+  },
+  "框选或涂抹水印、日期戳与瑕疵区域，本地修复背景": {
+    "en": "Select or paint over watermarks, date stamps and blemishes to rebuild the background locally",
+    "ru": "Выделите или закрасьте водяные знаки, даты и дефекты, чтобы локально восстановить фон",
+    "ja": "透かし・日付スタンプ・傷を範囲選択または塗りつぶし、背景をローカルで修復します",
+    "ko": "워터마크, 날짜 스탬프, 결함 영역을 선택하거나 칠해 배경을 로컬로 복원합니다",
+    "es": "Seleccione o pinte marcas de agua, fechas y defectos para reconstruir el fondo localmente",
+    "fr": "Sélectionnez ou peignez les filigranes, tampons de date et défauts pour reconstruire le fond localement",
+    "de": "Wasserzeichen, Datumsstempel und Makros auswählen oder überstreichen und den Hintergrund lokal rekonstruieren",
+    "pt": "Selecione ou pinte marcas d'água, carimbos de data e imperfeições para reconstruir o fundo localmente"
+  },
+  "框选或涂抹水印、日期戳与瑕疵区域，纯本地修复，不上传图片": {
+    "en": "Select or paint over watermarks, date stamps and blemishes; repaired locally, images are never uploaded",
+    "ru": "Выделите или закрасьте водяные знаки, даты и дефекты: восстановление локальное, изображения не загружаются",
+    "ja": "透かし・日付スタンプ・傷を範囲選択または塗りつぶし、画像をアップロードせずローカルで修復します",
+    "ko": "워터마크, 날짜 스탬프, 결함을 선택하거나 칠하세요. 업로드 없이 로컬로 복원합니다",
+    "es": "Seleccione o pinte marcas de agua, fechas y defectos; se repara localmente sin subir imágenes",
+    "fr": "Sélectionnez ou peignez les filigranes, tampons de date et défauts ; réparation locale, aucune image envoyée",
+    "de": "Wasserzeichen, Datumsstempel und Makros auswählen oder überstreichen; lokale Reparatur, keine Uploads",
+    "pt": "Selecione ou pinte marcas d'água, carimbos de data e imperfeições; reparo local, sem enviar imagens"
+  },
+  "标记修复区域": {
+    "en": "Mark the area to repair",
+    "ru": "Отметьте область для восстановления",
+    "ja": "修復する領域を指定",
+    "ko": "복원할 영역 표시",
+    "es": "Marque el área a reparar",
+    "fr": "Marquer la zone à réparer",
+    "de": "Zu reparierenden Bereich markieren",
+    "pt": "Marque a área a reparar"
+  },
+  "矩形框选": {
+    "en": "Rectangle select",
+    "ru": "Выделение прямоугольником",
+    "ja": "矩形選択",
+    "ko": "사각형 선택",
+    "es": "Selección rectangular",
+    "fr": "Sélection rectangulaire",
+    "de": "Rechteckauswahl",
+    "pt": "Seleção retangular"
+  },
+  "笔刷涂抹": {
+    "en": "Brush mask",
+    "ru": "Кисть",
+    "ja": "ブラシで塗る",
+    "ko": "브러시 칠하기",
+    "es": "Pincel",
+    "fr": "Pinceau",
+    "de": "Pinsel",
+    "pt": "Pincel"
+  },
+  "克隆取样": {
+    "en": "Clone stamp",
+    "ru": "Клонирование",
+    "ja": "クローンスタンプ",
+    "ko": "복제 스탬프",
+    "es": "Sello de clonación",
+    "fr": "Tampon de clonage",
+    "de": "Klonstempel",
+    "pt": "Carimbo de clonagem"
+  },
+  "笔刷大小": {
+    "en": "Brush size",
+    "ru": "Размер кисти",
+    "ja": "ブラシサイズ",
+    "ko": "브러시 크기",
+    "es": "Tamaño del pincel",
+    "fr": "Taille du pinceau",
+    "de": "Pinselgröße",
+    "pt": "Tamanho do pincel"
+  },
+  "边缘羽化": {
+    "en": "Edge feather",
+    "ru": "Растушёвка краёв",
+    "ja": "端のぼかし",
+    "ko": "가장자리 페더링",
+    "es": "Suavizado de bordes",
+    "fr": "Adoucissement des bords",
+    "de": "Kantenweichzeichnung",
+    "pt": "Suavização de bordas"
+  },
+  "修复方式": {
+    "en": "Repair method",
+    "ru": "Способ восстановления",
+    "ja": "修復方式",
+    "ko": "복원 방식",
+    "es": "Método de reparación",
+    "fr": "Méthode de réparation",
+    "de": "Reparaturmethode",
+    "pt": "Método de reparo"
+  },
+  "快速扩散（适合纯色 / 渐变背景）": {
+    "en": "Fast diffusion (best for solid / gradient backgrounds)",
+    "ru": "Быстрая диффузия (для однотонного или градиентного фона)",
+    "ja": "高速拡散（単色・グラデーション背景向け）",
+    "ko": "빠른 확산(단색·그라데이션 배경에 적합)",
+    "es": "Difusión rápida (ideal para fondos lisos o degradados)",
+    "fr": "Diffusion rapide (idéale pour fonds unis ou dégradés)",
+    "de": "Schnelle Diffusion (für einfarbige / verlaufende Hintergründe)",
+    "pt": "Difusão rápida (ideal para fundos sólidos / com gradiente)"
+  },
+  "纹理匹配（适合重复纹理背景）": {
+    "en": "Texture matching (best for repeating textures)",
+    "ru": "Подбор текстуры (для повторяющихся текстур)",
+    "ja": "テクスチャ照合（繰り返し模様の背景向け）",
+    "ko": "텍스처 매칭(반복 무늬 배경에 적합)",
+    "es": "Coincidencia de textura (ideal para fondos con patrones repetidos)",
+    "fr": "Correspondance de texture (idéale pour les motifs répétitifs)",
+    "de": "Texturanpassung (für wiederkehrende Muster)",
+    "pt": "Correspondência de textura (ideal para fundos com padrão repetido)"
+  },
+  "清除选区": {
+    "en": "Clear selection",
+    "ru": "Снять выделение",
+    "ja": "選択をクリア",
+    "ko": "선택 지우기",
+    "es": "Borrar selección",
+    "fr": "Effacer la sélection",
+    "de": "Auswahl löschen",
+    "pt": "Limpar seleção"
+  },
+  "重设取样点": {
+    "en": "Reset sample point",
+    "ru": "Сбросить точку образца",
+    "ja": "サンプル点をリセット",
+    "ko": "샘플 지점 초기화",
+    "es": "Restablecer punto de muestra",
+    "fr": "Réinitialiser le point d'échantillon",
+    "de": "Abtastpunkt zurücksetzen",
+    "pt": "Redefinir ponto de amostra"
+  },
+  "重新选图": {
+    "en": "Choose another image",
+    "ru": "Выбрать другое изображение",
+    "ja": "別の画像を選ぶ",
+    "ko": "다른 이미지 선택",
+    "es": "Elegir otra imagen",
+    "fr": "Choisir une autre image",
+    "de": "Anderes Bild wählen",
+    "pt": "Escolher outra imagem"
+  },
+  "开始修复": {
+    "en": "Start repair",
+    "ru": "Восстановить",
+    "ja": "修復を開始",
+    "ko": "복원 시작",
+    "es": "Iniciar reparación",
+    "fr": "Lancer la réparation",
+    "de": "Reparatur starten",
+    "pt": "Iniciar reparo"
+  },
+  "仅处理自有或已授权图片；像素级隐形水印（如 SynthID）不在支持范围内。": {
+    "en": "Only use images you own or are authorized to edit; pixel-level invisible watermarks (such as SynthID) are not supported.",
+    "ru": "Обрабатывайте только собственные или разрешённые изображения; невидимые пиксельные водяные знаки (например, SynthID) не поддерживаются.",
+    "ja": "所有または編集権限のある画像のみを処理してください。SynthID などのピクセル単位の不可視透かしには対応していません。",
+    "ko": "본인 소유 또는 편집 권한이 있는 이미지만 처리하세요. SynthID 등 픽셀 단위 보이지 않는 워터마크는 지원되지 않습니다.",
+    "es": "Procese solo imágenes propias o autorizadas; las marcas de agua invisibles a nivel de píxel (como SynthID) no son compatibles.",
+    "fr": "Traitez uniquement des images vous appartenant ou autorisées ; les filigranes invisibles au niveau des pixels (comme SynthID) ne sont pas pris en charge.",
+    "de": "Nur eigene oder zur Bearbeitung berechtigte Bilder verarbeiten; pixelbasierte unsichtbare Wasserzeichen (wie SynthID) werden nicht unterstützt.",
+    "pt": "Processe apenas imagens próprias ou autorizadas; marcas d'água invisíveis em nível de pixel (como SynthID) não são suportadas."
+  },
+  "用矩形框选或笔刷涂抹水印区域，可多次叠加选区": {
+    "en": "Use rectangle select or brush to mark the watermark area; selections can be combined",
+    "ru": "Выделите область водяного знака прямоугольником или кистью; области можно добавлять",
+    "ja": "矩形選択またはブラシで透かし領域を指定します。複数回重ねて選択できます",
+    "ko": "사각형 또는 브러시로 워터마크 영역을 표시하세요. 여러 번 겹쳐 선택할 수 있습니다",
+    "es": "Use la selección rectangular o el pincel para marcar el área de la marca de agua; se pueden acumular selecciones",
+    "fr": "Utilisez la sélection rectangulaire ou le pinceau pour marquer le filigrane ; les sélections peuvent s'additionner",
+    "de": "Markieren Sie den Wasserzeichenbereich mit Rechteck oder Pinsel; mehrere Auswählungen lassen sich kombinieren",
+    "pt": "Use a seleção retangular ou o pincel para marcar a marca d'água; é possível acumular seleções"
+  },
+  "克隆模式：按住 Alt 点击设置取样点，再拖动涂抹复制背景": {
+    "en": "Clone mode: Alt-click to set the sample point, then drag to copy background",
+    "ru": "Режим клонирования: Alt+клик задаёт точку образца, затем перетащите для копирования фона",
+    "ja": "クローンモード：Alt+クリックでサンプル点を設定し、ドラッグして背景をコピーします",
+    "ko": "복제 모드: Alt+클릭으로 샘플 지점을 정한 뒤 드래그해 배경을 복사합니다",
+    "es": "Modo clonación: Alt+clic para fijar el punto de muestra y arrastrar para copiar el fondo",
+    "fr": "Mode clonage : Alt+clic pour définir le point d'échantillon, puis glissez pour copier le fond",
+    "de": "Klonmodus: Alt+Klick setzt den Abtastpunkt, dann ziehen zum Kopieren des Hintergrunds",
+    "pt": "Modo clonagem: Alt+clique para definir o ponto de amostra e arraste para copiar o fundo"
+  },
+  "取样点已设置，现在拖动涂抹即可复制背景": {
+    "en": "Sample point set; drag to copy background",
+    "ru": "Точка образца задана: перетащите, чтобы копировать фон",
+    "ja": "サンプル点を設定しました。ドラッグして背景をコピーできます",
+    "ko": "샘플 지점이 설정되었습니다. 드래그해 배경을 복사하세요",
+    "es": "Punto de muestra establecido; arrastre para copiar el fondo",
+    "fr": "Point d'échantillon défini ; glissez pour copier le fond",
+    "de": "Abtastpunkt gesetzt; ziehen, um den Hintergrund zu kopieren",
+    "pt": "Ponto de amostra definido; arraste para copiar o fundo"
+  },
+  "请先选择一张图片": {
+    "en": "Please select an image first",
+    "ru": "Сначала выберите изображение",
+    "ja": "まず画像を選択してください",
+    "ko": "먼저 이미지를 선택하세요",
+    "es": "Seleccione primero una imagen",
+    "fr": "Veuillez d'abord sélectionner une image",
+    "de": "Bitte wählen Sie zuerst ein Bild",
+    "pt": "Selecione uma imagem primeiro"
+  },
+  "请先用矩形或笔刷标记要修复的区域": {
+    "en": "Mark the area to repair with rectangle select or brush first",
+    "ru": "Сначала отметьте область для восстановления прямоугольником или кистью",
+    "ja": "まず矩形選択またはブラシで修復領域を指定してください",
+    "ko": "먼저 사각형 또는 브러시로 복원할 영역을 표시하세요",
+    "es": "Marque primero el área a reparar con la selección rectangular o el pincel",
+    "fr": "Marquez d'abord la zone à réparer avec le rectangle ou le pinceau",
+    "de": "Markieren Sie zuerst den zu reparierenden Bereich mit Rechteck oder Pinsel",
+    "pt": "Marque primeiro a área a reparar com a seleção retangular ou o pincel"
+  },
+  "选区过大，请分多次小范围修复": {
+    "en": "Selection is too large; repair in smaller areas",
+    "ru": "Область слишком большая: восстанавливайте меньшими участками",
+    "ja": "選択範囲が大きすぎます。小さな範囲に分けて修復してください",
+    "ko": "선택 영역이 너무 큽니다. 작은 영역으로 나누어 복원하세요",
+    "es": "La selección es demasiado grande; repare en áreas más pequeñas",
+    "fr": "La sélection est trop grande ; réparez par petites zones",
+    "de": "Auswahl zu groß; in kleineren Bereichen reparieren",
+    "pt": "A seleção é muito grande; repare em áreas menores"
+  },
+  "正在修复…": {
+    "en": "Repairing…",
+    "ru": "Восстановление…",
+    "ja": "修復中…",
+    "ko": "복원 중…",
+    "es": "Reparando…",
+    "fr": "Réparation en cours…",
+    "de": "Wird repariert…",
+    "pt": "Reparando…"
+  },
+  "已修复 {w} × {h} px 区域": {
+    "en": "Repaired {w} × {h} px area",
+    "ru": "Восстановлена область {w} × {h} px",
+    "ja": "{w} × {h} px の領域を修復しました",
+    "ko": "{w} × {h} px 영역 복원 완료",
+    "es": "Área reparada de {w} × {h} px",
+    "fr": "Zone de {w} × {h} px réparée",
+    "de": "Bereich von {w} × {h} px repariert",
+    "pt": "Área de {w} × {h} px reparada"
+  },
+  "下载修复图片": {
+    "en": "Download repaired image",
+    "ru": "Скачать восстановленное изображение",
+    "ja": "修復した画像をダウンロード",
+    "ko": "복원된 이미지 다운로드",
+    "es": "Descargar imagen reparada",
+    "fr": "Télécharger l'image réparée",
+    "de": "Repariertes Bild herunterladen",
+    "pt": "Baixar imagem reparada"
+  },
+  "对比原图": {
+    "en": "Compare with original",
+    "ru": "Сравнить с оригиналом",
+    "ja": "元画像と比較",
+    "ko": "원본과 비교",
+    "es": "Comparar con el original",
+    "fr": "Comparer avec l'original",
+    "de": "Mit Original vergleichen",
+    "pt": "Comparar com o original"
+  },
+  "修复失败：": {
+    "en": "Repair failed: ",
+    "ru": "Не удалось восстановить: ",
+    "ja": "修復に失敗しました：",
+    "ko": "복원 실패: ",
+    "es": "Error al reparar: ",
+    "fr": "Échec de la réparation : ",
+    "de": "Reparatur fehlgeschlagen: ",
+    "pt": "Falha ao reparar: "
+  },
+  "已加载 {w} × {h} px 图片": {
+    "en": "Loaded {w} × {h} px image",
+    "ru": "Загружено изображение {w} × {h} px",
+    "ja": "{w} × {h} px の画像を読み込みました",
+    "ko": "{w} × {h} px 이미지 로드 완료",
+    "es": "Imagen cargada de {w} × {h} px",
+    "fr": "Image chargée : {w} × {h} px",
+    "de": "Bild geladen: {w} × {h} px",
+    "pt": "Imagem carregada: {w} × {h} px"
+  },
+  "去除水印": {
+    "en": "Remove watermark",
+    "ru": "Удалить водяной знак",
+    "ja": "透かしを削除",
+    "ko": "워터마크 제거",
+    "es": "Eliminar marca de agua",
+    "fr": "Supprimer le filigrane",
+    "de": "Wasserzeichen entfernen",
+    "pt": "Remover marca d'água"
+  },
+  "消除水印": {
+    "en": "Erase watermark",
+    "ru": "Стереть водяной знак",
+    "ja": "透かしを消去",
+    "ko": "워터마크 지우기",
+    "es": "Borrar marca de agua",
+    "fr": "Effacer le filigrane",
+    "de": "Wasserzeichen löschen",
+    "pt": "Apagar marca d'água"
+  },
+  "去日期戳": {
+    "en": "Remove date stamp",
+    "ru": "Удалить дату",
+    "ja": "日付スタンプを削除",
+    "ko": "날짜 스탬프 제거",
+    "es": "Quitar sello de fecha",
+    "fr": "Retirer le tampon de date",
+    "de": "Datumsstempel entfernen",
+    "pt": "Remover carimbo de data"
+  },
+  "瑕疵修复": {
+    "en": "Blemish repair",
+    "ru": "Устранение дефектов",
+    "ja": "傷を修復",
+    "ko": "결함 복원",
+    "es": "Reparar defectos",
+    "fr": "Réparer les défauts",
+    "de": "Makel reparieren",
+    "pt": "Reparar imperfeições"
+  },
+  "局部修复": {
+    "en": "Local repair",
+    "ru": "Локальное восстановление",
+    "ja": "部分修復",
+    "ko": "부분 복원",
+    "es": "Reparación local",
+    "fr": "Réparation locale",
+    "de": "Lokale Reparatur",
+    "pt": "Reparo local"
+  },
+  "消除文字": {
+    "en": "Remove text",
+    "ru": "Удалить текст",
+    "ja": "文字を消去",
+    "ko": "텍스트 지우기",
+    "es": "Eliminar texto",
+    "fr": "Effacer le texte",
+    "de": "Text entfernen",
+    "pt": "Remover texto"
   }
 };

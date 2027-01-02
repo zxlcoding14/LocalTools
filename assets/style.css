@@ -691,3 +691,10 @@ input[type=color]{width:64px;height:38px;padding:3px;border:1px solid var(--bord
 @media(max-width:520px){
   .lt-tab{height:32px;padding:0 11px;font-size:12px}
 }
+
+/* 图片去水印（选区修复） */
+.inp-stage{display:flex;justify-content:center;margin-top:14px;padding:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;overflow:auto}
+.inp-canvas-wrap{position:relative;display:inline-block;max-width:100%;line-height:0}
+.inp-canvas-wrap canvas{display:block;max-width:100%;height:auto}
+.inp-canvas-wrap #ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+

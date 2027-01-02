@@ -191,6 +191,4 @@ L.register('html-to-pdf',root=>{
     }
   };
 });
-
-window.LT.boot();
 })();
