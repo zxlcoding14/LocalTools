@@ -546,4 +546,7 @@ L.register('img-inpaint',root=>{
     view.width=view.height=ov.width=ov.height=ob.width=ob.height=0;mask=null;file=null;undoStack=[];note=null;
   });
 });
+
+/* 供一键去手写工具复用，保持同一套纯 JS 检测与修复核心 */
+window.LT_INPAINT_CORE={blurMask,inpaintDiffuse,inpaintPatch,detectHandwriting};
 })();

@@ -20069,5 +20069,295 @@ window.LT_I18N_DICT = {
     "fr": "{n} px d'écriture manuscrite détectés ; ajoutez des zones avec le rectangle ou le pinceau",
     "de": "{n} px Handschrift erkannt; mit Rechteck oder Pinsel weitere Bereiche markieren",
     "pt": "Detectados {n} px de caligrafia; você pode adicionar mais com o retângulo ou o pincel"
+  },
+  "一键去手写": {
+    "en": "One-click handwriting removal",
+    "ru": "Удаление рукописи в один клик",
+    "ja": "ワンクリック手書き消去",
+    "ko": "원클릭 필기 지우기",
+    "es": "Quitar manuscrito con un clic",
+    "fr": "Effacer l'écriture manuscrite en un clic",
+    "de": "Handschrift mit einem Klick entfernen",
+    "pt": "Remover caligrafia com um clique"
+  },
+  "一键转换": {
+    "en": "One-click conversion",
+    "ru": "Преобразование в один клик",
+    "ja": "ワンクリック変換",
+    "ko": "원클릭 변환",
+    "es": "Conversión con un clic",
+    "fr": "Conversion en un clic",
+    "de": "Konvertierung mit einem Klick",
+    "pt": "Conversão com um clique"
+  },
+  "下载去手写图片": {
+    "en": "Download cleaned image",
+    "ru": "Скачать очищенное изображение",
+    "ja": "手書き消去後の画像をダウンロード",
+    "ko": "필기 지운 이미지 다운로드",
+    "es": "Descargar imagen limpia",
+    "fr": "Télécharger l'image nettoyée",
+    "de": "Bereinigtes Bild herunterladen",
+    "pt": "Baixar imagem limpa"
+  },
+  "仅用于自有或已授权的照片与表单，不用于涂改签名、票据或凭证；超大图片会自动缩放到 1600 px 处理以保持流畅。": {
+    "en": "Only for your own or authorized photos and forms; not for altering signatures, receipts or certificates. Very large images are automatically scaled to 1600 px for smooth processing.",
+    "ru": "Только для собственных или разрешённых фото и форм; не для подделки подписей, чеков и документов. Очень большие изображения автоматически уменьшаются до 1600 px.",
+    "ja": "自有または許可を得た写真・帳票のみにご利用ください。署名・領収書・証明書の改ざんには使用しないでください。巨大画像は処理を円滑にするため 1600 px に自動縮小されます。",
+    "ko": "본인 소유 또는 승인된 사진·서식에만 사용하세요. 서명·영수증·증명서 위조에는 사용할 수 없습니다. 초대형 이미지는 원활한 처리를 위해 1600 px로 자동 축소됩니다.",
+    "es": "Solo para fotos y formularios propios o autorizados; no para alterar firmas, recibos ni documentos. Las imágenes muy grandes se escalan automáticamente a 1600 px.",
+    "fr": "Uniquement pour vos propres photos et formulaires ou autorisés ; pas pour altérer des signatures, reçus ou documents. Les très grandes images sont automatiquement redimensionnées à 1600 px.",
+    "de": "Nur für eigene oder autorisierte Fotos und Formulare; nicht zum Verfälschen von Unterschriften, Belegen oder Dokumenten. Sehr große Bilder werden für flüssige Verarbeitung automatisch auf 1600 px skaliert.",
+    "pt": "Apenas para fotos e formulários próprios ou autorizados; não para alterar assinaturas, recibos ou documentos. Imagens muito grandes são reduzidas automaticamente para 1600 px."
+  },
+  "将 PNG / JPG 一键批量转为可缩放的 SVG 矢量路径，纯本地处理": {
+    "en": "Batch convert PNG / JPG into scalable SVG vector paths with one click, entirely locally",
+    "ru": "Пакетное преобразование PNG / JPG в масштабируемые векторные пути SVG в один клик, полностью локально",
+    "ja": "PNG / JPG をワンクリックで一括変換し、拡大可能な SVG ベクターパスにします。すべてローカル処理です",
+    "ko": "PNG / JPG를 원클릭으로 일괄 변환해 확대 가능한 SVG 벡터 경로로 만듭니다. 전부 로컬 처리입니다",
+    "es": "Convierte PNG / JPG en lotes a rutas vectoriales SVG escalables con un clic, todo localmente",
+    "fr": "Convertissez PNG / JPG en lot en chemins vectoriels SVG redimensionnables en un clic, entièrement en local",
+    "de": "PNG / JPG per Klick stapelweise in skalierbare SVG-Vektorpfade umwandeln, vollständig lokal",
+    "pt": "Converta PNG / JPG em lote para caminhos vetoriais SVG escaláveis com um clique, totalmente local"
+  },
+  "拖入一张或多张图片，或点击选择": {
+    "en": "Drop one or more images, or click to select",
+    "ru": "Перетащите одно или несколько изображений или нажмите для выбора",
+    "ja": "画像を 1 枚以上ドラッグするか、クリックして選択",
+    "ko": "이미지를 한 장 이상 끌어다 놓거나 클릭하여 선택",
+    "es": "Arrastra una o varias imágenes, o haz clic para seleccionar",
+    "fr": "Déposez une ou plusieurs images, ou cliquez pour sélectionner",
+    "de": "Ein oder mehrere Bilder ablegen oder zum Auswählen klicken",
+    "pt": "Arraste uma ou mais imagens ou clique para selecionar"
+  },
+  "正在检测手写笔迹…": {
+    "en": "Detecting handwriting…",
+    "ru": "Обнаружение рукописного текста…",
+    "ja": "手書き文字を検出中…",
+    "ko": "필기 흔적 감지 중…",
+    "es": "Detectando manuscrito…",
+    "fr": "Détection de l'écriture manuscrite…",
+    "de": "Handschrift wird erkannt…",
+    "pt": "Detectando caligrafia…"
+  },
+  "自动检测手写笔迹并修复纸面背景，一键去手写": {
+    "en": "Automatically detect handwriting and restore the paper background with one click",
+    "ru": "Автоматически находит рукописный текст и восстанавливает фон бумаги в один клик",
+    "ja": "手書きを自動検出して紙面の背景を復元、ワンクリックで消去",
+    "ko": "필기를 자동 감지해 종이 배경을 복원하는 원클릭 지우기",
+    "es": "Detecta el manuscrito automáticamente y restaura el fondo del papel con un clic",
+    "fr": "Détecte automatiquement l'écriture manuscrite et restaure le fond du papier en un clic",
+    "de": "Erkennt Handschrift automatisch und stellt den Papierhintergrund mit einem Klick wieder her",
+    "pt": "Detecta a caligrafia automaticamente e restaura o fundo do papel com um clique"
+  },
+  "自动检测适合白纸与空白表单上的深色手写；压在印刷文字或表格线上时，建议手动涂抹选区。": {
+    "en": "Auto-detection works best for dark handwriting on white paper and blank forms; when it overlaps printed text or table lines, mark the area manually instead.",
+    "ru": "Автоопределение лучше всего подходит для тёмной рукописи на белой бумаге и пустых бланках; при наложении на печатный текст или линии таблицы отметьте область вручную.",
+    "ja": "自動検出は白紙や空欄フォームの濃い手書きに向いています。印刷文字や罫線と重なる場合は手動で領域を指定してください。",
+    "ko": "자동 감지는 흰 종이나 빈 양식의 짙은 필기에 적합합니다. 인쇄된 글자나 표 선과 겹치면 직접 영역을 지정하세요.",
+    "es": "La detección automática funciona mejor con manuscrito oscuro sobre papel blanco y formularios en blanco; si se superpone a texto impreso o líneas de tabla, marque la zona manualmente.",
+    "fr": "La détection automatique convient à l'écriture sombre sur papier blanc et formulaires vierges ; si elle chevauche du texte imprimé ou des lignes de tableau, marquez la zone manuellement.",
+    "de": "Die automatische Erkennung eignet sich für dunkle Handschrift auf weißem Papier und leeren Formularen; bei Überschneidung mit Drucktext oder Tabellenlinien den Bereich manuell markieren.",
+    "pt": "A detecção automática funciona melhor para caligrafia escura em papel branco e formulários em branco; se sobrepor texto impresso ou linhas de tabela, marque a área manualmente."
+  },
+  "重新处理": {
+    "en": "Reprocess",
+    "ru": "Обработать снова",
+    "ja": "再処理",
+    "ko": "다시 처리",
+    "es": "Procesar de nuevo",
+    "fr": "Retraiter",
+    "de": "Erneut verarbeiten",
+    "pt": "Reprocessar"
+  },
+  "重新转换": {
+    "en": "Convert again",
+    "ru": "Преобразовать снова",
+    "ja": "再変換",
+    "ko": "다시 변환",
+    "es": "Convertir de nuevo",
+    "fr": "Reconvertir",
+    "de": "Erneut konvertieren",
+    "pt": "Converter novamente"
+  },
+  "高级设置（调整参数后自动重新转换）": {
+    "en": "Advanced settings (auto-reconvert after changing options)",
+    "ru": "Расширенные настройки (повторное преобразование при изменении параметров)",
+    "ja": "詳細設定（変更後に自動で再変換）",
+    "ko": "고급 설정(옵션 변경 시 자동 재변환)",
+    "es": "Ajustes avanzados (reconversión automática al cambiar opciones)",
+    "fr": "Paramètres avancés (reconversion automatique après modification)",
+    "de": "Erweiterte Einstellungen (nach Änderung automatisch neu konvertieren)",
+    "pt": "Configurações avançadas (reconversão automática ao alterar opções)"
+  },
+  "高级设置（调整后自动重新处理）": {
+    "en": "Advanced settings (auto-reprocess after changes)",
+    "ru": "Расширенные настройки (повторная обработка при изменении параметров)",
+    "ja": "詳細設定（変更後に自動で再処理）",
+    "ko": "고급 설정(변경 시 자동 재처리)",
+    "es": "Ajustes avanzados (reprocesamiento automático al cambiar opciones)",
+    "fr": "Paramètres avancés (retraitement automatique après modification)",
+    "de": "Erweiterte Einstellungen (nach Änderung automatisch neu verarbeiten)",
+    "pt": "Configurações avançadas (reprocessamento automático ao alterar opções)"
+  },
+  "已去除 {n} px 手写笔迹，纸面背景已修复": {
+    "en": "Removed {n} px of handwriting; paper background restored",
+    "ru": "Удалено {n} px рукописи, фон бумаги восстановлен",
+    "ja": "{n} px の手書きを除去し、紙面の背景を復元しました",
+    "ko": "{n} px의 필기를 제거하고 종이 배경을 복원했습니다",
+    "es": "Se eliminaron {n} px de manuscrito y se restauró el fondo del papel",
+    "fr": "{n} px d'écriture manuscrite supprimés, fond du papier restauré",
+    "de": "{n} px Handschrift entfernt, Papierhintergrund wiederhergestellt",
+    "pt": "{n} px de caligrafia removidos; fundo do papel restaurado"
+  },
+  "已缩放到 {w} × {h} px": {
+    "en": "Scaled to {w} × {h} px",
+    "ru": "Масштабировано до {w} × {h} px",
+    "ja": "{w} × {h} px に縮小しました",
+    "ko": "{w} × {h} px로 축소됨",
+    "es": "Escalado a {w} × {h} px",
+    "fr": "Redimensionné à {w} × {h} px",
+    "de": "Auf {w} × {h} px skaliert",
+    "pt": "Redimensionado para {w} × {h} px"
+  },
+  "已转换 {n} 张图片": {
+    "en": "Converted {n} images",
+    "ru": "Преобразовано изображений: {n}",
+    "ja": "{n} 枚の画像を変換しました",
+    "ko": "{n}장의 이미지 변환 완료",
+    "es": "Se convirtieron {n} imágenes",
+    "fr": "{n} images converties",
+    "de": "{n} Bilder konvertiert",
+    "pt": "{n} imagens convertidas"
+  },
+  "正在转换… ({i} / {n})": {
+    "en": "Converting… ({i} / {n})",
+    "ru": "Преобразование… ({i} / {n})",
+    "ja": "変換中… ({i} / {n})",
+    "ko": "변환 중… ({i} / {n})",
+    "es": "Convirtiendo… ({i} / {n})",
+    "fr": "Conversion… ({i} / {n})",
+    "de": "Konvertierung… ({i} / {n})",
+    "pt": "Convertendo… ({i} / {n})"
+  },
+  "未检测到手写笔迹，可在高级设置中调高灵敏度或改用「图片去水印」手动涂抹。": {
+    "en": "No handwriting detected. Increase sensitivity in advanced settings, or use Image Inpainting to mark the area manually.",
+    "ru": "Рукописный текст не обнаружен. Повысьте чувствительность в расширенных настройках или отметьте область вручную в «Удалении водяных знаков».",
+    "ja": "手書きが検出されませんでした。詳細設定で感度を上げるか、「画像ウォーターマーク消去」で手動指定してください。",
+    "ko": "필기가 감지되지 않았습니다. 고급 설정에서 감도를 높이거나 '이미지 워터마크 제거'에서 직접 지정하세요.",
+    "es": "No se detectó manuscrito. Aumente la sensibilidad en ajustes avanzados o marque la zona manualmente en Eliminar marca de agua.",
+    "fr": "Aucune écriture manuscrite détectée. Augmentez la sensibilité dans les paramètres avancés ou marquez la zone manuellement avec Suppression de filigrane.",
+    "de": "Keine Handschrift erkannt. Erhöhen Sie die Empfindlichkeit in den erweiterten Einstellungen oder markieren Sie den Bereich manuell bei Wasserzeichen entfernen.",
+    "pt": "Nenhuma caligrafia detectada. Aumente a sensibilidade nas configurações avançadas ou marque a área manualmente em Remover marca d'água."
+  },
+  "检测到的深色区域过大，可能不是手写笔迹；请降低灵敏度或改用「图片去水印」手动涂抹。": {
+    "en": "The detected dark area is too large and may not be handwriting. Lower sensitivity or use Image Inpainting to mark the area manually.",
+    "ru": "Обнаруженная тёмная область слишком велика и может не быть рукописью. Снизьте чувствительность или отметьте область вручную в «Удалении водяных знаков».",
+    "ja": "検出された濃い領域が大きすぎ、手書きではない可能性があります。感度を下げるか、「画像ウォーターマーク消去」で手動指定してください。",
+    "ko": "감지된 어두운 영역이 너무 커서 필기가 아닐 수 있습니다. 감도를 낮추거나 '이미지 워터마크 제거'에서 직접 지정하세요.",
+    "es": "El área oscura detectada es demasiado grande y quizá no sea manuscrito. Reduzca la sensibilidad o marque la zona manualmente en Eliminar marca de agua.",
+    "fr": "La zone sombre détectée est trop grande et n'est peut-être pas de l'écriture manuscrite. Réduisez la sensibilité ou marquez la zone manuellement avec Suppression de filigrane.",
+    "de": "Der erkannte dunkle Bereich ist zu groß und可能是 keine Handschrift. Verringern Sie die Empfindlichkeit oder markieren Sie den Bereich manuell bei Wasserzeichen entfernen.",
+    "pt": "A área escura detectada é grande demais e pode não ser caligrafia. Reduza a sensibilidade ou marque a área manualmente em Remover marca d'água."
+  },
+  "一键自动检测并擦除手写笔迹，保留纸面背景": {
+    "en": "Auto-detect and erase handwriting in one click while preserving the paper background",
+    "ru": "Автоматически находит и стирает рукопись в один клик, сохраняя фон бумаги",
+    "ja": "手書きを自動検出してワンクリックで消去、紙面の背景をそのまま保持",
+    "ko": "필기를 자동 감지해 원클릭으로 지우고 종이 배경을 유지",
+    "es": "Detecta y borra el manuscrito automáticamente con un clic, conservando el fondo del papel",
+    "fr": "Détecte et efface automatiquement l'écriture manuscrite en un clic tout en préservant le fond du papier",
+    "de": "Erkennt und entfernt Handschrift mit einem Klick und bewahrt den Papierhintergrund",
+    "pt": "Detecta e apaga a caligrafia automaticamente com um clique, preservando o fundo do papel"
+  },
+  "一键批量将 PNG/JPG 转为 SVG 矢量路径，可缩放不模糊": {
+    "en": "Batch convert PNG/JPG to scalable, crisp SVG vector paths with one click",
+    "ru": "Пакетно преобразует PNG/JPG в масштабируемые чёткие векторные пути SVG в один клик",
+    "ja": "PNG/JPG をワンクリックで一括変換、拡大してもぼやけない SVG ベクターパスに",
+    "ko": "PNG/JPG를 원클릭으로 일괄 변환해 확대해도 흐려지지 않는 SVG 벡터 경로로",
+    "es": "Convierte PNG/JPG en lote a rutas vectoriales SVG nítidas y escalables con un clic",
+    "fr": "Convertit PNG/JPG en lot en chemins vectoriels SVG nets et redimensionnables en un clic",
+    "de": "PNG/JPG stapelweise mit einem Klick in scharfe, skalierbare SVG-Vektorpfade umwandeln",
+    "pt": "Converte PNG/JPG em lote para caminhos vetoriais SVG nítidos e escaláveis com um clique"
+  },
+  "去除手写": {
+    "en": "Remove handwriting",
+    "ru": "Удалить рукопись",
+    "ja": "手書きを消去",
+    "ko": "필기 지우기",
+    "es": "Eliminar manuscrito",
+    "fr": "Supprimer l'écriture manuscrite",
+    "de": "Handschrift entfernen",
+    "pt": "Remover caligrafia"
+  },
+  "擦除手写": {
+    "en": "Erase handwriting",
+    "ru": "Стереть рукопись",
+    "ja": "手書きを消す",
+    "ko": "필기 지우기",
+    "es": "Borrar manuscrito",
+    "fr": "Effacer l'écriture manuscrite",
+    "de": "Handschrift löschen",
+    "pt": "Apagar caligrafia"
+  },
+  "去笔迹": {
+    "en": "Remove pen marks",
+    "ru": "Удалить следы пера",
+    "ja": "ペン跡を消去",
+    "ko": "펜 자국 지우기",
+    "es": "Quitar trazos de bolígrafo",
+    "fr": "Supprimer les traces de stylo",
+    "de": "Spuren von Stift und Feder entfernen",
+    "pt": "Remover marcas de caneta"
+  },
+  "手写消除": {
+    "en": "Handwriting eraser",
+    "ru": "Ластик для рукописи",
+    "ja": "手書き消去",
+    "ko": "필기 지우개",
+    "es": "Borrador de manuscrito",
+    "fr": "Gomme à écriture manuscrite",
+    "de": "Radiergummi für Handschrift",
+    "pt": "Borracha de caligrafia"
+  },
+  "笔记去字": {
+    "en": "Erase notes",
+    "ru": "Стереть записи",
+    "ja": "メモの文字を消去",
+    "ko": "메모 글자 지우기",
+    "es": "Borrar notas",
+    "fr": "Effacer les notes",
+    "de": "Notentext entfernen",
+    "pt": "Apagar anotações"
+  },
+  "图片转 SVG": {
+    "en": "Image to SVG",
+    "ru": "Изображение в SVG",
+    "ja": "画像を SVG に変換",
+    "ko": "이미지 → SVG",
+    "es": "Imagen a SVG",
+    "fr": "Image en SVG",
+    "de": "Bild zu SVG",
+    "pt": "Imagem para SVG"
+  },
+  "批量转 SVG": {
+    "en": "Batch to SVG",
+    "ru": "Пакетно в SVG",
+    "ja": "一括 SVG 変換",
+    "ko": "일괄 SVG 변환",
+    "es": "Lote a SVG",
+    "fr": "Lot en SVG",
+    "de": "Stapelweise zu SVG",
+    "pt": "Lote para SVG"
+  },
+  "照片去手写": {
+    "en": "Handwriting Removal",
+    "ru": "Удаление рукописи",
+    "ja": "手書き消去",
+    "ko": "필기 지우기",
+    "es": "Eliminar manuscrito",
+    "fr": "Suppression de l'écriture manuscrite",
+    "de": "Handschrift entfernen",
+    "pt": "Remoção de caligrafia"
   }
 };

@@ -137,7 +137,7 @@ function detectBg(data,w,h){
 }
 
 L.register('img-png-svg',root=>{
-  let file=null,lastSVG=null,previewURL=null,pathCount=0,info=null;
+  let file=null,files=[],lastSVG=null,previewURL=null,pathCount=0,info=null;
   let opts={mode:'trace',colors:8,simplify:1.0,maxSide:512,smooth:true,removeBg:false,bgTol:24,bwThresh:160};
   const hintKeys={
     trace:'位图转矢量是轮廓近似；适合 Logo、图标、线稿、印章与少色图，复杂照片请选择保真内嵌',
@@ -147,10 +147,13 @@ L.register('img-png-svg',root=>{
   let hintSrc=hintKeys.trace;
 
   root.innerHTML=`
-    ${dropHTML(T('拖入一张图片，或点击选择'),T('将 PNG / JPG 转为可缩放的 SVG 矢量路径，纯本地处理'),'image/*,.png,.jpg,.jpeg,.webp')}
+    ${dropHTML(T('拖入一张或多张图片，或点击选择'),T('将 PNG / JPG 一键批量转为可缩放的 SVG 矢量路径，纯本地处理'),'image/*,.png,.jpg,.jpeg,.webp')}
     <div class="panel" id="ctrl" style="display:none;margin-top:18px">
-      <h2><span class="n">1</span>${T('转换设置')}</h2>
-      <div class="row">
+      <h2><span class="n">1</span>${T('一键转换')}</h2>
+      <div id="res" data-no-i18n></div>
+      <details class="meta-details" id="adv" style="margin-top:12px">
+        <summary>${T('高级设置（调整参数后自动重新转换）')}</summary>
+        <div class="row" style="margin-top:10px">
         <div class="field-wrap"><label class="field">${T('转换模式')}</label><select id="mode">
           <option value="trace">${T('彩色矢量追踪')}</option>
           <option value="bw">${T('黑白线稿二值化')}</option>
@@ -163,18 +166,18 @@ L.register('img-png-svg',root=>{
           <option value="256">256 px</option><option value="512" selected>512 px</option>
           <option value="800">800 px</option><option value="1200">1200 px</option>
         </select></div>
-      </div>
-      <div class="btn-row" style="margin-top:8px" id="optRow">
+        </div>
+        <div class="btn-row" style="margin-top:8px" id="optRow">
         <label class="chk"><input type="checkbox" id="smooth" checked data-no-i18n> ${T('平滑曲线')}</label>
         <label class="chk"><input type="checkbox" id="rmBg" data-no-i18n> ${T('去除纯色背景')}</label>
         <span id="bgTolWrap" style="display:none"><label class="field" style="display:inline">${T('背景容差')} <span id="bgTolV" style="color:var(--accent)">24</span></label> <input type="range" id="bgTol" min="0" max="80" value="24" style="width:120px;vertical-align:middle" data-no-i18n></span>
-      </div>
-      <div class="btn-row" style="margin-top:14px">
-        <button class="btn primary" id="run">${T('开始转换')}</button>
+        </div>
+        <div class="btn-row" style="margin-top:14px">
+        <button class="btn primary" id="run">${T('重新转换')}</button>
         <button class="btn" id="reopen">${T('重新选图')}</button>
-      </div>
-      <div class="note privacy" id="hint" style="margin-top:10px" data-no-i18n></div>
-      <div id="res" data-no-i18n></div>
+        </div>
+        <div class="note privacy" id="hint" style="margin-top:10px" data-no-i18n></div>
+      </details>
       <div class="meta-disclaimer" style="margin-top:14px">${T('所有转换均在本地浏览器完成，图片不会上传；SVG 路径为位图轮廓拟合，不等同于原稿手工矢量化。')}</div>
     </div>`;
 
@@ -208,9 +211,15 @@ L.register('img-png-svg',root=>{
     $('#bgTolWrap',root).style.display=opts.removeBg&&!embed?'':'none';
     if(hintKeys[opts.mode])setHint(hintKeys[opts.mode]);
   }
+  let seq=0,timer=null;
+  function schedule(){
+    ++seq; /* 参数一变立刻作废在途转换，避免旧参数结果覆盖新结果 */
+    if(timer)clearTimeout(timer);
+    timer=setTimeout(()=>{timer=null;if(files.length)convert();},220);
+  }
   [modeSel,colorsR,simpR,sideSel,threshR,smoothC,rmBgC,bgTolR].forEach(el=>{
-    el.addEventListener('input',syncOpts);
-    el.addEventListener('change',syncOpts);
+    el.addEventListener('input',()=>{syncOpts();schedule();});
+    el.addEventListener('change',()=>{syncOpts();schedule();});
   });
   $('#reopen',root).onclick=()=>$('#file',root).click();
 
@@ -300,51 +309,78 @@ L.register('img-png-svg',root=>{
   }
 
   bindDrop($('#drop',root),$('#file',root),async fs=>{
-    const f=fs.find(x=>x.type.startsWith('image/'))||fs[0];if(!f)return;
-    const im=await L.loadImageFile(f);
-    file=f;lastSVG=null;info=null;
+    const imgs=fs.filter(x=>x.type.startsWith('image/'));
+    const picked=imgs.length?imgs:fs;
+    if(!picked.length)return;
+    files=picked;file=files[0];lastSVG=null;info=null;
     ctrl.style.display='block';
     syncOpts();
-    info={srcSize:f.size,size:0,svgSize:0};
-    res.innerHTML=`<div class="note privacy">${T('已加载 {w} × {h} px 图片').replace('{w}',String(im.naturalWidth)).replace('{h}',String(im.naturalHeight))} · <span data-no-i18n>${esc(f.name)}</span></div>`;
+    convert();
   });
 
-  $('#run',root).onclick=async()=>{
-    if(!file){toast(T('请先选择一张图片'));return;}
+  async function convertOne(f){
+    const im=await L.loadImageFile(f);
+    let w=im.naturalWidth,h=im.naturalHeight,embeddedDataURL=null;
+    if(opts.mode==='embed'){
+      embeddedDataURL=await new Promise((resolve,reject)=>{
+        const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(fr.error);fr.readAsDataURL(f);
+      });
+    }else{
+      const scale=Math.min(1,opts.maxSide/Math.max(w,h));
+      if(scale<1){w=Math.max(1,Math.round(w*scale));h=Math.max(1,Math.round(h*scale));}
+    }
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    const ctx=c.getContext('2d',{willReadFrequently:true});
+    ctx.clearRect(0,0,w,h);ctx.drawImage(im,0,0,w,h);
+    const data=ctx.getImageData(0,0,w,h).data;
+    c.width=c.height=0;
+    const svg=makeSVG(data,w,h,embeddedDataURL);
+    const paths=pathCount;
+    const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+    return {svg,blob,paths,w,h};
+  }
+
+  async function convert(){
+    if(!files.length){toast(T('请先选择一张图片'));return;}
+    const my=++seq;
     res.innerHTML=`<div class="note">${T('正在转换…')}</div>`;
     await new Promise(r=>setTimeout(r,30));
     try{
-      const im=await L.loadImageFile(file);
-      let w=im.naturalWidth,h=im.naturalHeight,embeddedDataURL=null;
-      if(opts.mode==='embed'){
-        embeddedDataURL=await new Promise((resolve,reject)=>{
-          const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(fr.error);fr.readAsDataURL(file);
-        });
-      }else{
-        const scale=Math.min(1,opts.maxSide/Math.max(w,h));
-        if(scale<1){w=Math.max(1,Math.round(w*scale));h=Math.max(1,Math.round(h*scale));}
+      if(files.length===1){
+        const f=files[0],r=await convertOne(f);
+        if(my!==seq)return;
+        lastSVG=r.svg;
+        if(previewURL)URL.revokeObjectURL(previewURL);
+        previewURL=URL.createObjectURL(r.blob);
+        info={srcSize:f.size,size:r.blob.size,svgSize:r.blob.size,w:r.w,h:r.h};
+        pathCount=r.paths;
+        renderResult();
+        return;
       }
-      const c=document.createElement('canvas');c.width=w;c.height=h;
-      const ctx=c.getContext('2d',{willReadFrequently:true});
-      ctx.clearRect(0,0,w,h);ctx.drawImage(im,0,0,w,h);
-      const data=ctx.getImageData(0,0,w,h).data;
-      c.width=c.height=0;
-      const svg=makeSVG(data,w,h,embeddedDataURL);
-      lastSVG=svg;
-      const svgBlob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+      const rows=[],failed=[];
+      for(let i=0;i<files.length;i++){
+        if(my!==seq)return;
+        const f=files[i];
+        res.innerHTML=`<div class="note">${T('正在转换… ({i} / {n})').replace('{i}',String(i+1)).replace('{n}',String(files.length))} · <span data-no-i18n>${esc(f.name)}</span></div>`;
+        try{
+          const r=await convertOne(f);
+          rows.push({name:outName(f.name.replace(/\.[^.]+$/,''),'img-png-svg')+'.svg',blob:r.blob,orig:f});
+        }catch(e){failed.push(`${f.name}: ${e.message||'转换失败'}`);}
+      }
+      if(my!==seq)return;
       if(previewURL)URL.revokeObjectURL(previewURL);
-      previewURL=URL.createObjectURL(svgBlob);
-      info={srcSize:file.size,size:svgBlob.size,svgSize:svgBlob.size,w,h};
-      renderResult();
-    }catch(e){res.innerHTML=`<div class="note" style="color:var(--danger)">${esc(T('转换失败：')+(e.message||''))}</div>`;}
-  };
+      previewURL=null;info=null;
+      L.batchResult(res,rows,failed,outName('batch','img-png-svg')+'.zip',
+        T('已转换 {n} 张图片').replace('{n}',String(rows.length)));
+    }catch(e){if(my===seq)res.innerHTML=`<div class="note" style="color:var(--danger)">${esc(T('转换失败：')+(e.message||''))}</div>`;}
+  }
+  $('#run',root).onclick=()=>convert();
 
   onLeave(()=>{
     window.removeEventListener('lt-langchange',onLangChange);
+    if(timer)clearTimeout(timer);
     if(previewURL)URL.revokeObjectURL(previewURL);
-    previewURL=null;lastSVG=null;file=null;info=null;
+    previewURL=null;lastSVG=null;file=null;files=[];info=null;
   });
 });
-
-window.LT.boot();
 })();
